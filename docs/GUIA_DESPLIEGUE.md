@@ -1,6 +1,6 @@
 # Publicación y operación
 
-GitHub configurado: repositorio público `emdam/ofcourse`, remoto local `github`, y Pages mediante GitHub Actions en `https://emdam.github.io/ofcourse/`. La integración de Gitea y Mercurio todavía está pendiente. Los archivos de infraestructura local son una preparación revisable.
+GitHub configurado: repositorio público `emdam/ofcourse`, remoto local `github`, y Pages mediante GitHub Actions en `https://emdam.github.io/ofcourse/`. Gitea contiene el repositorio privado `dmercuri/ofcourse` y despliega en Mercurio mediante su runner existente. La ruta local es `https://192.168.1.59/ofcourse/`. La copia pública de GitHub se mantiene mediante el remoto `github`; no se configuró una réplica automática con credenciales de escritura.
 
 ## Desarrollo
 
@@ -8,7 +8,7 @@ Usar Node.js 24 LTS. Ejecutar `npm ci`, `npm run dev`. Para probar offline usar 
 
 ## GitHub Pages
 
-El repositorio público ya está creado y Pages tiene GitHub Actions como origen. Los pushes a `master` o `main` ejecutan pruebas, construyen y publican. La sincronización desde Gitea se configurará en la siguiente etapa. `.github/workflows/pages.yml` construye con el prefijo informado por Pages. La configuración pública tiene IA desactivada. GitHub Free requiere repositorio público para Pages. No subir `.env` ni claves. Revisar también la visibilidad deseada del código y los activos de marca.
+El repositorio público ya está creado y Pages tiene GitHub Actions como origen. Los pushes al remoto `github` en `master` o `main` ejecutan pruebas, construyen y publican. El remoto `origin` apunta a Gitea y sus pushes despliegan Mercurio. `.github/workflows/pages.yml` construye con el prefijo informado por Pages. La configuración pública tiene IA desactivada. GitHub Free requiere repositorio público para Pages. No subir `.env` ni claves. Revisar también la visibilidad deseada del código y los activos de marca.
 
 ## Mercurio
 
@@ -16,7 +16,7 @@ La preparación específica está en `compose.mercurio.yaml`. Usa el prefijo `/o
 
 El checkout se ubica en `/home/dmercuri/server/www/ofcourse`; la configuración mutable queda afuera, en `/home/dmercuri/server/data/ofcourse/.env` y `config.json`. Las plantillas están en `deploy/mercurio.env.example` y `deploy/config.mercurio.example.json`. No se modifica `public/config.json`: GitHub conserva la IA apagada.
 
-El modelo inicial propuesto y probado es `mistral:latest`, mediante Ollama. Se puede cambiar `AI_MODEL` en el archivo del servidor y recrear el backend.
+La integración usa Ollama. Se puede cambiar `AI_MODEL` en el archivo del servidor y recrear el backend; el modelo elegido y las pruebas reales se registran en `docs/VALIDACION.md`.
 
 La entrada prevista es `https://192.168.1.59/ofcourse/`, dentro del sitio HTTPS existente. Caddy quita el prefijo y envía solo esa ruta a OfCourse; el sitio principal conserva su destino. El HTTPS usa la CA interna de Mercurio: cada dispositivo debe confiar en esa CA para instalar la PWA sin advertencias.
 
@@ -48,3 +48,15 @@ Actualizar checkout limpio, construir y recrear con Compose; comprobar salud y f
 ## IA externa
 
 Bedrock usa el SDK oficial y su cadena de credenciales del servidor. La API compatible necesita una URL base que incluya el prefijo del proveedor, por ejemplo `/v1`. Para acceso desde fuera de casa, configurar HTTPS público, autenticación y cuotas. No exponer directamente el motor de IA ni guardar claves de proveedor en el frontend.
+
+
+## Configuración activa en Mercurio
+
+- Gitea privado: `http://192.168.1.59:3001/dmercuri/ofcourse`.
+- Runner: `mercurio-runner`, ya registrado a nivel de instancia; no se cambió su alcance.
+- Secreto: `OFCOURSE_DEPLOY_TOKEN`, token específico con alcance `read:repository`, creado con aprobación explícita del usuario. Sus valores no se guardan en el código.
+- Servicios: `ofcourse-web-1` y `ofcourse-api-1`, con comprobaciones de salud.
+- Caddy: ruta `/ofcourse/` dentro del sitio HTTPS existente; se conservó el proxy del sitio raíz. Hay un backup `Caddyfile.before-ofcourse-*` junto al archivo original.
+- La configuración activa y las credenciales quedan en el directorio externo de datos; el checkout puede actualizarse sin sobrescribirlas.
+
+Para una recuperación, revisar primero los logs y la configuración externa. Si hace falta revertir código, seleccionar una versión anterior en el checkout y ejecutar Compose. Para retirar la ruta, restaurar la sección de Caddy desde el backup y validar antes de recargar, conservando cambios posteriores ajenos a OfCourse.

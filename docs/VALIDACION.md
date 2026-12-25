@@ -36,3 +36,14 @@ Verificación pública: pantalla inicial y categorías visibles, ronda de 10 seg
 Catálogo ampliado a 200 tarjetas en 9 categorías, incluyendo 40 personajes argentinos. Minguito fue confirmado por el usuario. El recambio mantiene la ronda y la duración, está bloqueado durante la cuenta regresiva y evita repetir tarjetas mostradas, descartadas o reservadas para otras rondas. La reserva se conserva al recargar y funciona offline. Las partidas clásicas guardadas por la versión anterior recuperan una reserva compatible al abrirse.
 
 La revisión visual acotada dio `ship`: objetivo táctil de 44 px, botón encima de la tarjeta y nombres legibles en móvil/escritorio. Pruebas de lógica/API y navegador verifican catálogo, agotamiento de reserva, bloqueo, persistencia, recambio offline y modo IA con reserva generada.
+
+
+## Mercurio con IA local
+
+El despliegue inicial se completó mediante Gitea Actions, ejecución 42, con ambos contenedores saludables. El repositorio privado `dmercuri/ofcourse` es el remoto principal `origin`; `github` mantiene la copia pública. El runner existente es de alcance de instancia y no se modificó su registro.
+
+Entrada local: `https://192.168.1.59/ofcourse/`. Se verificaron HTTPS con la CA de Mercurio, recursos de la PWA, configuración IA activa y `/api/health`. El sitio raíz conservó su respuesta original. La configuración mutable está fuera del checkout y las credenciales no se publican en el código.
+
+Se probó una generación real de 12 consignas con `mistral:latest` (34 segundos en la prueba inicial en frío), y una partida desde la interfaz con temática propia y recambio de tarjeta. Se mantiene Mistral como modelo inicial. Una prueba con `gemma3:12b` devolvió error del servicio y no se eligió. Para estas consignas se limita el contexto de Ollama a 4096 tokens y se solicita explícitamente pertinencia temática y español local.
+
+El usuario autorizó expresamente crear el repositorio privado, un token `read:repository`, el secreto de Actions y el despliegue automático. La copia pública sigue sin IA; la conexión de Mercurio es exclusivamente local. La vista temporal de este equipo usa un túnel SSH en `http://127.0.0.1:8098/ofcourse/`. En otros dispositivos, el sitio HTTPS requiere confianza en la CA interna.
