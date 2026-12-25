@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="90" fill="#FFF0CE"/><g transform="translate(102 102) scale(1.2)">
+  <title id="title">OfCourse — ícono, primera propuesta</title>
+  <desc id="desc">Caricatura pop inspirada en Moria: melena negra, anteojos grandes color crema, aros dorados y labios fucsias. Colores planos sobre fondo transparente.</desc>
+  <path fill="#241B29" d="M128 14C67 4 25 47 25 105c0 28-10 60-17 92 19 17 43 25 68 23l52-20 52 20c25 2 49-6 68-23-7-32-17-64-17-92 0-58-42-101-103-91Z"/>
+  <path fill="#F4AA82" d="M107 174h42v35l30 23c-27 18-75 18-102 0l30-23Z"/>
+  <path fill="#DA785E" d="M107 179h42v18c-14 10-28 10-42 0Z"/>
+  <path fill="#F4AA82" d="M71 76c12-5 33-17 43-34 17 22 38 30 71 34l-5 65c-3 35-24 59-52 59s-49-24-52-59Z"/>
+  <path fill="#E9B44C" fill-rule="evenodd" d="M57 133a16 24 0 1 0 0 48 16 24 0 1 0 0-48Zm0 9a7 15 0 1 1 0 30 7 15 0 1 1 0-30Zm142-9a16 24 0 1 0 0 48 16 24 0 1 0 0-48Zm0 9a7 15 0 1 1 0 30 7 15 0 1 1 0-30Z"/>
+  <path fill="#FFF0CE" d="m48 84 63 5 11 13h12l11-13 63-5-8 44c-3 15-13 23-29 23-20 0-32-11-36-31h-14c-4 20-16 31-36 31-16 0-26-8-29-23Z"/>
+  <path fill="#241B29" d="m62 98 41 4 8 11c-3 17-11 25-25 25-12 0-18-5-20-15Zm132 0-41 4-8 11c3 17 11 25 25 25 12 0 18-5 20-15Z"/>
+  <path fill="#AD9AAE" d="m70 103 12 1 16 29c-5 2-9 2-13 1Zm90 3 11-2 17 18c-1 5-3 8-7 10Z"/>
+  <path fill="#DA785E" d="m127 128-7 21h17l-6-5h-5l5-16Z"/>
+  <path fill="#D93B72" d="M101 168c11-2 17-12 27-6 10-6 16 4 27 6-7 6-14 20-27 20s-20-14-27-20Z"/>
+  <path fill="#6E2448" d="M104 168h48c-10 7-38 7-48 0Z"/>
+  <path fill="#FFF0CE" d="M112 168h32l-5 4h-22Z"/>
+  <path fill="#D93B72" d="m76 222 31-18 21 23 21-23 31 18 23 34H53Z"/>
+  <path fill="#E9B44C" d="m107 204 21 23 21-23-10 28h-22Z"/>
+</g></svg>

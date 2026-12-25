@@ -1,0 +1,31 @@
+{
+  "name": "ofcourse",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node scripts/make-pdf.mjs && vite build && node scripts/build-sw.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "server": "node --env-file-if-exists=.env server/index.js",
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "playwright test",
+    "pdf": "node scripts/make-pdf.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "pdf-lib": "^1.17.1",
+    "vite": "^8.4.6",
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/fraunces": "^5.3.2"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1197.0",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/rate-limit": "^11.3.1",
+    "fastify": "^5.12.10"
+  }
+}

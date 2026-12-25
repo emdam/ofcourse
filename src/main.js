@@ -1,0 +1,450 @@
+import "./style.css";
+import { chooseCards, remainingSeconds, validSession } from "./game.js";
+
+const base = import.meta.env.BASE_URL;
+const app = document.querySelector("#app");
+const escape = (value) =>
+  String(value).replace(
+    /[&<>"']/g,
+    (char) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        char
+      ],
+  );
+const icons = {
+  arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+  back: '<path d="M19 12H5m6-6-6 6 6 6"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pencil: '<path d="m15 4 5 5M4 20l5-1L20 8a2.2 2.2 0 0 0-5-5L4 14Z"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
+  play: '<path d="m9 5 11 7-11 7Z"/>',
+};
+const icon = (name) =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.check}</svg>`;
+let storageOk = true;
+function read(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+function write(key, value) {
+  try {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    storageOk = false;
+  }
+}
+let prefs = read("ofcourse-preferences", {});
+if (!prefs || typeof prefs !== "object" || Array.isArray(prefs)) prefs = {};
+let session = read("ofcourse-session", null);
+if (!validSession(session)) session = null;
+let catalog;
+let configuration = { ai: { enabled: false } };
+let offlineReady = false;
+let offlineFailed = false;
+let swRegistration;
+let installPrompt;
+let pendingUpdate = false;
+let aiBusy = false;
+let mode = "classic";
+let finishCards = [];
+let view = location.hash.slice(1) || "home";
+const persistSession = () => write("ofcourse-session", session);
+function durationValue() {
+  return Number.isInteger(prefs.duration) &&
+    prefs.duration >= 10 &&
+    prefs.duration <= 600
+    ? prefs.duration
+    : 60;
+}
+function selectedCategories() {
+  return Array.isArray(prefs.categories)
+    ? prefs.categories.filter((id) =>
+        catalog.categories.some((c) => c.id === id),
+      )
+    : catalog.categories.map((c) => c.id);
+}
+function go(next) {
+  if (location.hash === `#${next}`) render();
+  else location.hash = next;
+}
+const back = () =>
+  `<a class="back-link" href="#${session ? "game" : "home"}">${icon("back")}${session ? "Volver a la partida" : "Volver al inicio"}</a>`;
+function chrome(body) {
+  return `<header class="site-header"><a class="brand" href="#home" aria-label="OfCourse, inicio"><img src="${base}icons/face.svg" alt="" width="39" height="42"><span class="wordmark">OfCourse</span></a><nav class="site-nav" aria-label="Principal"><a href="#rules">Cómo se juega</a><a href="#print">La planilla</a></nav></header>
+  ${!storageOk ? '<p class="storage-warning" role="status">Tu navegador no permite guardar la partida. Mantené la app abierta mientras juegan.</p>' : ""}
+  ${pendingUpdate && !session ? '<div class="update-banner"><span>Hay una nueva versión. ¿La estrenamos?</span><button id="update-app">Actualizar</button></div>' : ""}
+  ${body}
+  <footer class="site-footer"><span class="offline-state ${offlineReady ? "offline-ready" : ""}" id="offline-status" role="status"><i class="status-dot" aria-hidden="true"></i><span>${offlineLabel()}</span></span><button class="install-button" id="install-app">${icon("download")}Instalar app</button><small>Coincidir suma. Obvio.</small></footer>
+  <details class="install-help" id="install-help" hidden><summary>Cómo instalar OfCourse</summary><p>En iPhone o iPad: abrí el menú Compartir y elegí «Agregar a inicio». En Android: buscá «Instalar aplicación» o «Agregar a pantalla principal» en el menú del navegador. También podés seguir jugando desde esta web.</p><p>Esperá el mensaje «Lista para jugar sin conexión» antes de desconectarte. El navegador puede liberar datos si falta espacio; revisá este estado antes de una juntada.</p></details>`;
+}
+function offlineLabel() {
+  if (offlineReady)
+    return navigator.onLine
+      ? "Lista para jugar sin conexión"
+      : "Sin conexión · lista para jugar";
+  if (offlineFailed)
+    return "No se pudo preparar el modo offline. Reconectá e intentá de nuevo.";
+  if (!import.meta.env.PROD)
+    return "Vista de desarrollo · offline disponible en la versión publicada";
+  return "Preparando el modo sin conexión…";
+}
+function home() {
+  const selected = selectedCategories();
+  return `<main id="main" class="content"><div class="home-layout"><section class="home-left" aria-labelledby="home-title">
+  <h1 class="hero-title" id="home-title" tabindex="-1">Pensá como<br><em>tu gente.</em></h1>
+  <p class="intro">Una tarjeta. Seis palabras. El talento es coincidir.<br>Agarrá papel y lápiz: lo demás lo ponemos acá.</p>
+  <div class="inline-facts"><span>${icon("pencil")}Se juega en papel</span><span>${icon("clock")}3 rondas, cero vueltas</span></div>
+  ${session ? '<div class="note">Tenés una partida en curso. <a href="#game">Retomar partida</a></div>' : ""}
+  <form id="setup-form" class="setup">
+  ${configuration.ai?.enabled ? `<div class="mode-switch" aria-label="Origen de las tarjetas"><button type="button" data-mode="classic" aria-pressed="${mode === "classic"}">Mazo incluido</button><button type="button" data-mode="ai" aria-pressed="${mode === "ai"}">Crear con IA</button></div>` : ""}
+  ${mode === "classic" ? `<fieldset style="border:0;padding:0;margin:0"><legend class="field-heading">¿De qué hablamos? <span>Elegí una o varias</span></legend><div class="categories">${catalog.categories.map((c) => `<label class="chip"><input type="checkbox" name="category" value="${escape(c.id)}" ${selected.includes(c.id) ? "checked" : ""}><span>${icon("check")}${escape(c.name)}</span></label>`).join("")}</div></fieldset>` : `<div class="ai-form"><label for="ai-category">Inventá tu categoría</label><input id="ai-category" type="text" name="theme" maxlength="100" minlength="2" placeholder="Por ejemplo: verano argentino" required><label for="ai-token">Clave de acceso <small>(si tu servidor la pide)</small></label><input id="ai-token" type="password" name="token" autocomplete="off" placeholder="No se guarda en el dispositivo"><p class="fine-print">Necesita conexión con tu servicio de IA.</p></div>`}
+  <div class="duration-row"><label for="duration">Tiempo por ronda</label><div class="duration-control">${icon("clock")}<input id="duration" name="duration" type="number" min="10" max="600" step="1" value="${durationValue()}" required inputmode="numeric"><span>seg.</span></div></div>
+  <button class="button button-primary button-wide" type="submit" ${aiBusy ? "disabled" : ""}>${aiBusy ? "La IA está preparando las tarjetas…" : "Que empiece la coincidencia"}${icon("arrow")}</button>
+  <p class="fine-print">${mode === "classic" ? `${catalog.categories.reduce((sum, c) => sum + c.cards.length, 0)} tarjetas · sin cuentas · sin complicaciones` : "Tres tarjetas nuevas para esta partida. El mazo público no se modifica."}</p><p class="error" id="setup-error" role="alert"></p>
+  </form></section>
+  <aside class="poster" aria-label="OfCourse. Coincidir suma."><img src="${base}icons/face.svg" width="190" height="190" alt="Caricatura de diva con anteojos enormes y aros dorados"><p class="poster-logo">OfCourse</p><p class="poster-tag">Coincidir suma.</p><div class="ticket"><strong>Sobremesa</strong><p>Una tarjeta de ejemplo. ¿Qué pondría tu gente?</p></div></aside>
+  </div></main>`;
+}
+function game() {
+  if (!session) return home();
+  const card = session.cards[session.round];
+  const seconds =
+    session.phase === "ready"
+      ? session.duration
+      : session.phase === "expired"
+        ? 0
+        : remainingSeconds(session.deadline);
+  const expired = session.phase === "expired";
+  return `<main id="main" class="content game-content ${expired ? "time-up" : ""}"><div class="game-topline"><span>Ronda ${session.round + 1} de 3</span><div class="round-dots" aria-hidden="true">${[0, 1, 2].map((n) => `<i class="${n <= session.round ? "active" : ""}"></i>`).join("")}</div><button class="text-button" id="leave-game">Salir de la partida</button></div>
+  <section class="playing-card" aria-label="Tarjeta de la ronda"><span class="card-category">${escape(card.category)}</span><h1 class="card-word" tabindex="-1">${escape(card.word)}</h1><p class="card-rule">6 respuestas · una palabra por respuesta</p></section>
+  <div class="timer-panel"><span class="timer" id="countdown" role="timer" aria-label="Tiempo restante" aria-live="off">${formatTime(seconds)}</span><div class="timer-info"><strong id="timer-title">${expired ? "¡Tiempo, mi amor!" : session.phase === "ready" ? "¿Todo el mundo listo?" : "Pensá. Escribí. Coincidí."}</strong><span>${expired ? "Lápices abajo. Comparen lo que pusieron." : session.phase === "ready" ? "Arrancamos cuando ustedes digan." : "Sin pistas y sin espiar el papel de al lado."}</span></div></div>
+  <div class="game-actions">${session.phase === "ready" ? `<button id="start-timer" class="button button-primary button-wide">${icon("play")}Iniciar tiempo</button>` : expired ? `<button id="next-round" class="button button-primary button-wide">${session.round === 2 ? "Terminar partida" : "Siguiente ronda"}${icon("arrow")}</button>` : '<p class="note">El tiempo está corriendo. Escriban en papel.</p>'}</div>
+  <p class="game-hint">${expired ? "Por cada palabra, anotá 1 punto por cada otra persona que coincidió con vos. Avancen después de sumar." : "No vale la palabra de la tarjeta ni sus derivados. Si sale Luna, lunar no vale."}</p><div id="game-announcement" role="status" class="fine-print"></div></main>`;
+}
+function rules() {
+  return `<main id="main" class="content read-content">${back()}<h1 tabindex="-1">Coincidir suma.<br>Así de simple.</h1><p>Acá gana quien piensa como el resto. Un celular compartido, papel y lápiz para cada persona, y ganas de descubrir qué tienen en la cabeza.</p>
+ <h2>Antes de arrancar</h2><p>Elijan las categorías y acuerden el tiempo por ronda. Configuren los segundos en la app. La partida tiene <strong>3 rondas</strong>, cada una con una tarjeta distinta.</p>
+ <h2>Una ronda, paso a paso</h2><ol><li>Muestren la tarjeta y lean la consigna para todos.</li><li>Cuando estén listos, pulsen <strong>Iniciar tiempo</strong>.</li><li>Cada persona escribe en secreto <strong>hasta 6 palabras</strong> relacionadas con la consigna. Sin pistas ni miradas al papel ajeno.</li><li>Cuando la cuenta llega a cero, <strong>todos dejan de escribir</strong>.</li><li>Lean las respuestas, comparen y anoten los puntos en papel.</li><li>Cuando terminen de sumar, pasen a la siguiente ronda.</li></ol>
+ <h2>Qué vale y qué no</h2><ul><li><strong>Una sola palabra por respuesta.</strong> Nada de frases ni expresiones de varias palabras.</li><li>La palabra tiene que estar relacionada con la tarjeta.</li><li>No vale la palabra de la tarjeta ni sus derivados: si sale <strong>Luna</strong>, no vale <strong>lunar</strong>.</li><li>Repetir una palabra en tu lista no suma otra vez. Los espacios vacíos valen cero.</li></ul>
+ <h2>¿Cuándo coinciden?</h2><p>Cuando escribieron la misma palabra. No importan el orden, las mayúsculas ni las tildes. Los sinónimos y las formas distintas se cuentan por separado: <strong>auto/coche</strong> y <strong>perro/perros</strong> no coinciden.</p><p>Las dudas sobre validez y errores de escritura las resuelve el grupo antes de sumar. La app no evalúa respuestas.</p>
+ <h2>Los puntos van al lado</h2><p>Cada palabra válida vale <strong>1 punto por cada otra persona</strong> que escribió lo mismo que vos.</p><div class="score-example"><div><strong>0</strong><span>La pusiste solo vos</span></div><div><strong>1</strong><span>Vos y otra persona</span></div><div><strong>2</strong><span>Vos y otras dos</span></div></div><p>Si tres personas pusieron «noche», cada una anota <strong>2</strong> al lado de esa palabra. Las respuestas inválidas valen cero.</p>
+ <h2>Y la victoria es para…</h2><p>Después de las tres rondas, sumen todos sus puntos. Gana quien tenga más. Si hay empate, comparten la victoria. Estaban en la misma.</p><a class="button button-secondary" href="#print">Conseguí la planilla${icon("arrow")}</a></main>`;
+}
+function printView() {
+  return `<main id="main" class="content read-content">${back()}<h1 tabindex="-1">El papel también<br>juega.</h1><p>Una planilla por persona, una partida completa. Imprimí en <strong>A4, blanco y negro, a tamaño real (100 %)</strong>: salen dos planillas por hoja. Cortá por la línea del medio y repartí.</p><a class="button button-primary" href="${base}planilla-ofcourse-a4.pdf" download="OfCourse-planilla-A4.pdf">${icon("download")}Descargar planilla PDF</a>
+ <div class="print-sample" aria-label="Vista previa de la estructura de una planilla"><h3>OfCourse <small style="font:400 .75rem 'DM Sans',sans-serif">Coincidir suma.</small></h3><p style="font-size:.8rem">Nombre: __________________________</p><div class="print-rounds">${[1, 2, 3].map((r) => `<section><h4>RONDA ${r} · PALABRA / PTS.</h4>${[1, 2, 3, 4, 5, 6].map((n) => `<div class="print-line"><span>${n}.</span><span></span></div>`).join("")}<p style="font-size:.7rem;margin:12px 0 0">Subtotal: ______</p></section>`).join("")}</div><div class="print-total">TOTAL: __________</div></div>
+ <h2>¿No tenés impresora?</h2><p>No pasa nada. En cualquier papel:</p><ol><li>Escribí tu nombre y dibujá tres columnas, una por ronda.</li><li>En cada columna, dejá seis renglones para tus palabras.</li><li>Reservá un espacio al lado de cada palabra para su puntaje.</li><li>Abajo de cada columna, anotá el subtotal. Al final, sumá los tres.</li></ol><p class="note">Para cada palabra: un punto por cada otra persona que coincidió con vos. Si nadie la puso, cero.</p></main>`;
+}
+function finish() {
+  return `<main id="main" class="content finish"><img src="${base}icons/face.svg" alt="" width="110" height="110"><h1 tabindex="-1">¿Estaban en<br>la misma?</h1><p>Sumen los puntos de sus tres rondas.<br>La mente más coincidente se lleva la gloria.</p><ul class="finish-list">${finishCards.map((c, i) => `<li><small>Ronda ${i + 1}</small><strong>${escape(c.word)}</strong></li>`).join("")}</ul><p class="fine-print" style="margin-bottom:25px">Si empatan, comparten la victoria. Of course.</p><a class="button button-primary button-wide" href="#home">Otra, obvio${icon("arrow")}</a></main>`;
+}
+function formatTime(seconds) {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+}
+function render(focus = true) {
+  if (!catalog) return;
+  if (mode === "ai" && !configuration.ai?.enabled) mode = "classic";
+  const actual = ["home", "game", "rules", "print", "finish"].includes(view)
+    ? view
+    : "home";
+  app.innerHTML = chrome(
+    actual === "game"
+      ? game()
+      : actual === "rules"
+        ? rules()
+        : actual === "print"
+          ? printView()
+          : actual === "finish" && finishCards.length
+            ? finish()
+            : home(),
+  );
+  bind();
+  if (focus) {
+    document.querySelector("main h1")?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+}
+function bind() {
+  document.querySelector("#setup-form")?.addEventListener("submit", startGame);
+  document.querySelectorAll("[data-mode]").forEach((button) =>
+    button.addEventListener("click", () => {
+      capturePreferences();
+      mode = button.dataset.mode;
+      render(false);
+    }),
+  );
+  document
+    .querySelector("#setup-form")
+    ?.addEventListener("change", capturePreferences);
+  document.querySelector("#start-timer")?.addEventListener("click", () => {
+    session.phase = "running";
+    session.deadline = Date.now() + session.duration * 1000;
+    persistSession();
+    render(false);
+  });
+  document.querySelector("#next-round")?.addEventListener("click", () => {
+    if (session.round === 2) {
+      finishCards = session.cards;
+      session = null;
+      persistSession();
+      go("finish");
+    } else {
+      session.round++;
+      session.phase = "ready";
+      session.deadline = null;
+      persistSession();
+      render();
+    }
+  });
+  document.querySelector("#leave-game")?.addEventListener("click", () => {
+    if (
+      confirm(
+        "¿Terminar esta partida? Los puntos que anotaron en papel se conservan.",
+      )
+    ) {
+      session = null;
+      persistSession();
+      go("home");
+    }
+  });
+  document
+    .querySelector("#install-app")
+    ?.addEventListener("click", async () => {
+      if (installPrompt) {
+        await installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null;
+      } else {
+        const help = document.querySelector("#install-help");
+        help.hidden = false;
+        help.open = true;
+        help.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+  document
+    .querySelector("#update-app")
+    ?.addEventListener("click", () =>
+      swRegistration?.waiting?.postMessage({ type: "SKIP_WAITING" }),
+    );
+}
+function capturePreferences() {
+  const form = document.querySelector("#setup-form");
+  if (!form) return;
+  const values = new FormData(form);
+  const duration = Number(values.get("duration"));
+  if (mode === "classic") prefs.categories = values.getAll("category");
+  if (Number.isInteger(duration) && duration >= 10 && duration <= 600)
+    prefs.duration = duration;
+  write("ofcourse-preferences", prefs);
+}
+async function startGame(event) {
+  event.preventDefault();
+  if (aiBusy) return;
+  const form = event.currentTarget;
+  const values = new FormData(form);
+  const error = document.querySelector("#setup-error");
+  if (
+    session &&
+    !confirm("¿Reemplazar la partida que está en curso por una nueva?")
+  )
+    return;
+  const duration = Number(values.get("duration"));
+  if (!Number.isInteger(duration) || duration < 10 || duration > 600) {
+    error.textContent = "Elegí entre 10 y 600 segundos por ronda.";
+    return;
+  }
+  capturePreferences();
+  try {
+    let cards;
+    if (mode === "classic")
+      cards = chooseCards(catalog.categories, values.getAll("category"));
+    else {
+      if (!navigator.onLine)
+        throw new Error(
+          "La generación con IA necesita conexión. Podés jugar con el mazo incluido.",
+        );
+      aiBusy = true;
+      const submit = form.querySelector("[type=submit]");
+      submit.disabled = true;
+      submit.textContent = "La IA está preparando las tarjetas…";
+      const endpoint = new URL(configuration.ai.endpoint, location.origin);
+      if (
+        !["https:", "http:"].includes(endpoint.protocol) ||
+        (location.protocol === "https:" && endpoint.protocol !== "https:")
+      )
+        throw new Error("La dirección del servicio de IA no es válida.");
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(values.get("token")
+            ? { Authorization: `Bearer ${values.get("token")}` }
+            : {}),
+        },
+        body: JSON.stringify({
+          category: values.get("theme").trim(),
+          count: 3,
+        }),
+        signal: AbortSignal.timeout(60000),
+        cache: "no-store",
+      });
+      const body = await response.json();
+      if (!response.ok)
+        throw new Error(
+          body.message ||
+            "No pudimos generar las tarjetas. Probá otra vez o usá el mazo incluido.",
+        );
+      if (
+        !Array.isArray(body.cards) ||
+        body.cards.length !== 3 ||
+        body.cards.some(
+          (w) => typeof w !== "string" || !w.trim() || w.length > 100,
+        )
+      )
+        throw new Error(
+          "El servicio devolvió tarjetas inválidas. Probá otra vez.",
+        );
+      cards = body.cards.map((word) => ({
+        word,
+        category: values.get("theme").trim(),
+      }));
+    }
+    session = { cards, round: 0, duration, phase: "ready", deadline: null };
+    persistSession();
+    go("game");
+  } catch (cause) {
+    if (document.querySelector("#setup-error"))
+      document.querySelector("#setup-error").textContent =
+        cause.name === "TimeoutError"
+          ? "La IA tardó demasiado. Probá de nuevo o elegí el mazo incluido."
+          : cause.message;
+  } finally {
+    aiBusy = false;
+    const submit = document.querySelector("#setup-form [type=submit]");
+    if (submit) {
+      submit.disabled = false;
+      submit.innerHTML = `Que empiece la coincidencia${icon("arrow")}`;
+    }
+  }
+}
+function tick() {
+  if (!session || session.phase !== "running") return;
+  const seconds = remainingSeconds(session.deadline);
+  const counter = document.querySelector("#countdown");
+  if (counter) counter.textContent = formatTime(seconds);
+  if (seconds === 0) {
+    session.phase = "expired";
+    persistSession();
+    if (view === "game") {
+      render(false);
+      document.querySelector("#game-announcement").textContent =
+        "Terminó el tiempo. Dejen de escribir y comparen sus respuestas.";
+    }
+  }
+}
+setInterval(tick, 250);
+document.addEventListener("visibilitychange", tick);
+window.addEventListener("hashchange", () => {
+  view = location.hash.slice(1) || "home";
+  tick();
+  render();
+});
+window.addEventListener("online", updateOfflineStatus);
+window.addEventListener("offline", updateOfflineStatus);
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+});
+function updateOfflineStatus() {
+  const node = document.querySelector("#offline-status");
+  if (node) {
+    node.classList.toggle("offline-ready", offlineReady);
+    node.querySelector("span").textContent = offlineLabel();
+  }
+}
+async function prepareOffline() {
+  if (!import.meta.env.PROD) return;
+  if (!("serviceWorker" in navigator)) {
+    offlineFailed = true;
+    updateOfflineStatus();
+    return;
+  }
+  try {
+    swRegistration = await navigator.serviceWorker.register(`${base}sw.js`, {
+      scope: base,
+    });
+    const checkReady = () => {
+      if (!navigator.serviceWorker.controller) return;
+      const channel = new MessageChannel();
+      channel.port1.onmessage = (event) => {
+        if (event.data?.type === "OFFLINE_STATUS") {
+          offlineReady = event.data.ready;
+          offlineFailed = !event.data.ready;
+          updateOfflineStatus();
+        }
+      };
+      navigator.serviceWorker.controller.postMessage(
+        { type: "CHECK_OFFLINE", repair: navigator.onLine },
+        [channel.port2],
+      );
+    };
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      checkReady();
+      if (pendingUpdate && !session && !refreshing) {
+        refreshing = true;
+        location.reload();
+      }
+    });
+    await navigator.serviceWorker.ready;
+    checkReady();
+    if (swRegistration.waiting) {
+      pendingUpdate = true;
+      render(false);
+    }
+    swRegistration.addEventListener("updatefound", () => {
+      const worker = swRegistration.installing;
+      worker?.addEventListener("statechange", () => {
+        if (
+          worker.state === "installed" &&
+          navigator.serviceWorker.controller
+        ) {
+          pendingUpdate = true;
+          render(false);
+        }
+        if (worker.state === "redundant" && !offlineReady) {
+          offlineFailed = true;
+          updateOfflineStatus();
+        }
+      });
+    });
+  } catch {
+    offlineFailed = true;
+    updateOfflineStatus();
+  }
+}
+async function init() {
+  try {
+    const response = await fetch(`${base}data/catalog.json`);
+    if (!response.ok) throw new Error("catalog");
+    catalog = await response.json();
+    try {
+      const configResponse = await fetch(`${base}config.json`, {
+        cache: "no-cache",
+      });
+      if (configResponse.ok) configuration = await configResponse.json();
+    } catch {}
+    tick();
+    render(false);
+    prepareOffline();
+  } catch {
+    app.innerHTML = `<main class="content read-content" id="main"><h1>No pudimos abrir el mazo.</h1><p>Conectate a internet para descargar OfCourse por primera vez.</p><button class="button button-primary" id="retry">Reintentar</button></main>`;
+    document.querySelector("#retry").addEventListener("click", init);
+  }
+}
+init();

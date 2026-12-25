@@ -1,0 +1,34 @@
+# Publicación y operación
+
+Todavía no hay repositorios remotos creados ni despliegues. Los archivos de infraestructura son una preparación revisable.
+
+## Desarrollo
+
+Usar Node.js 24 LTS. Ejecutar `npm ci`, `npm run dev`. Para probar offline usar `npm run build` y `npm run preview`; el servidor de desarrollo no instala el service worker. `npm test` prueba la lógica y el contrato API. `npm run test:e2e` prueba el build con Chrome (`CHROME_BIN` configurable).
+
+## GitHub Pages
+
+Crear repositorio y sincronizar desde Gitea después de revisar el código. En GitHub, Settings > Pages > Source: GitHub Actions. `.github/workflows/pages.yml` construye con el prefijo informado por Pages. La configuración pública tiene IA desactivada. GitHub Free requiere repositorio público para Pages. No subir `.env` ni claves. Revisar también la visibilidad deseada del código y los activos de marca.
+
+## Mercurio
+
+1. Copiar `.env.example` a `.env`; IA puede permanecer desactivada. Para activarla definir proveedor, modelo y URL. En Docker, `localhost` apunta al contenedor: para IA en el host usar una dirección accesible desde el contenedor, por ejemplo `host.docker.internal`, verificando la escucha del servicio.
+2. Cambiar `deploy/config.local.json` a `enabled: true` solo cuando la API esté configurada.
+3. Verificar que el puerto propuesto 8097 esté libre; cambiar `WEB_PORT` si hace falta.
+4. Validar con `docker compose config --quiet` y construir. Arrancar con `docker compose -p ofcourse up -d --build` después de aprobación.
+5. Integrar la entrada con la infraestructura Caddy existente y un nombre con HTTPS confiable. No alcanza con `http://ofcourse.local` para instalar desde el celular. Si Caddy está en Docker, revisar su conectividad real hacia el upstream antes de elegir loopback o una red compartida.
+6. Verificar `/api/health`, juego, PDF, instalación en el teléfono y desconexión.
+
+Para empezar, el puerto del frontend se publica solo en `127.0.0.1`; la API no publica puertos al host. El Caddy del proyecto enruta `/api/*` al contenedor. No se modifica el Caddy central automáticamente.
+
+## Automatización local
+
+El workflow Gitea incluido solo valida. Antes de agregar despliegue automático: confirmar alcance del runner existente, checkout en `/home/dmercuri/server/www/ofcourse`, secreto específico de lectura para el pull y permisos. Mantener remoto sin credenciales, `git pull --ff-only` y proyecto Compose `ofcourse`. No ejecutar comandos de despliegue desde cada commit antes de verificar esta preparación.
+
+## Actualizaciones, logs y recuperación
+
+Actualizar checkout limpio, construir y recrear con Compose; comprobar salud y frontend. Ver logs con `docker compose -p ofcourse logs --tail=100 web api`. Para volver atrás, usar una versión previamente etiquetada y reconstruir. Antes de actualizar conservar copia segura de `.env` y de la configuración local; no hay datos de jugadores en el servidor. Las partidas residen en cada teléfono.
+
+## IA externa
+
+Bedrock usa el SDK oficial y su cadena de credenciales del servidor. La API compatible necesita una URL base que incluya el prefijo del proveedor, por ejemplo `/v1`. Para acceso desde fuera de casa, configurar HTTPS público, autenticación y cuotas. No exponer directamente el motor de IA ni guardar claves de proveedor en el frontend.

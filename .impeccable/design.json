@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T14:28:15.606409+00:00",
+  "title": "Design System: OfCourse",
+  "extensions": {
+    "shadows": [
+      {
+        "name": "print-preview",
+        "value": "0 8px 26px #3821340a",
+        "purpose": "Vista previa del papel"
+      }
+    ],
+    "motion": [
+      {
+        "name": "card-deal",
+        "value": ".45s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Entrada de la tarjeta; se desactiva con movimiento reducido"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-header",
+        "value": "360px"
+      },
+      {
+        "name": "mobile-layout",
+        "value": "760px"
+      },
+      {
+        "name": "wide-layout",
+        "value": "1000px"
+      }
+    ]
+  },
+  "narrative": {
+    "northStar": "Diva retro, juego claro",
+    "overview": "El celular es el mazo de una juntada; la pantalla invita a escribir en papel.",
+    "dos": [
+      "Consigna y cronómetro legibles",
+      "Avance manual después de puntuar"
+    ],
+    "donts": [
+      "Credenciales en frontend",
+      "Respuestas o puntajes digitales"
+    ]
+  }
+}
