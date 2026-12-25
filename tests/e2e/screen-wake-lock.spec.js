@@ -41,9 +41,9 @@ async function startTimer(page) {
   await page.goto("./");
   await page.getByLabel("Tiempo por ronda").fill("10");
   await page
-    .getByRole("button", { name: "Que empiece la coincidencia" })
+    .getByRole("button", { name: "Jugar" })
     .click();
-  await page.getByRole("button", { name: "Iniciar tiempo" }).click();
+  await page.getByRole("button", { name: "Iniciar" }).click();
 }
 
 test("mantiene la pantalla encendida al iniciar y la libera al terminar el cronómetro", async ({
@@ -55,10 +55,10 @@ test("mantiene la pantalla encendida al iniciar y la libera al terminar el cron�
   await page.goto("./");
   await page.getByLabel("Tiempo por ronda").fill("10");
   await page
-    .getByRole("button", { name: "Que empiece la coincidencia" })
+    .getByRole("button", { name: "Jugar" })
     .click();
   expect(await page.evaluate(() => window.screenLockEvents)).toEqual([]);
-  await page.getByRole("button", { name: "Iniciar tiempo" }).click();
+  await page.getByRole("button", { name: "Iniciar" }).click();
   await expect(page.locator("#screen-wake-status")).toContainText(
     "se mantiene encendida",
   );
@@ -70,14 +70,14 @@ test("mantiene la pantalla encendida al iniciar y la libera al terminar el cron�
     fullPage: true,
   });
   await page.clock.fastForward(11000);
-  await expect(page.getByText("¡Tiempo, mi amor!")).toBeVisible();
+  await expect(page.getByText("¡Tiempo!")).toBeVisible();
   expect(await page.evaluate(() => window.screenLockEvents)).toEqual([
     "request:screen",
     "release",
   ]);
   await expect(page.locator("#screen-wake-status")).toBeHidden();
   await page.getByRole("button", { name: "Siguiente ronda" }).click();
-  await page.getByRole("button", { name: "Iniciar tiempo" }).click();
+  await page.getByRole("button", { name: "Iniciar" }).click();
   await expect(page.locator("#screen-wake-status")).toContainText(
     "se mantiene encendida",
   );
@@ -120,7 +120,7 @@ test("recupera el bloqueo al volver a la app y al restaurar una ronda, sin mante
   await page.evaluate(() => window.setPageVisible(false));
   await page.clock.fastForward(11000);
   await page.evaluate(() => window.setPageVisible(true));
-  await expect(page.getByText("¡Tiempo, mi amor!")).toBeVisible();
+  await expect(page.getByText("¡Tiempo!")).toBeVisible();
   expect(await page.evaluate(() => window.screenLockEvents)).toEqual([
     "request:screen",
     "release",
@@ -138,7 +138,7 @@ for (const behavior of ["deny", "unsupported"]) {
       "no pudo mantener",
     );
     await page.clock.fastForward(11000);
-    await expect(page.getByText("¡Tiempo, mi amor!")).toBeVisible();
+    await expect(page.getByText("¡Tiempo!")).toBeVisible();
     await expect(
       page.getByRole("button", { name: "Siguiente ronda" }),
     ).toBeVisible();

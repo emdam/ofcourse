@@ -32,7 +32,7 @@ Propuesta de flujo para concretar ese alcance:
 1. Inicio con la marca y las acciones «Jugar» y «Cómo se juega».
 2. Antes de la primera ronda, el grupo configura la duración del tiempo de respuesta.
 3. La primera tarjeta muestra la consigna en tamaño grande, el indicador «Ronda 1 de 3» y la cuenta regresiva junto a la tarjeta. Su ubicación exacta (arriba, abajo o al costado) se resolverá en el diseño según el espacio disponible.
-4. Una persona pulsa «Iniciar tiempo» cuando todos están listos. El grupo escribe mientras corre la cuenta regresiva.
+4. Una persona pulsa «Iniciar» cuando todos están listos. El grupo escribe mientras corre la cuenta regresiva.
 5. Al llegar a cero, la app muestra «¡Tiempo!». El grupo compara y puntúa en papel. La tarjeta permanece visible hasta que una persona avanza manualmente.
 6. «Siguiente ronda» muestra una tarjeta nueva y prepara el cronómetro con la duración elegida. No se repiten tarjetas dentro de la misma partida.
 7. Después de la tercera tarjeta, «Terminar partida» lleva a un cierre que invita a sumar los puntos en papel y permite volver a jugar.
@@ -89,3 +89,12 @@ Cada ronda tiene «Cambiar tarjeta» arriba de la consigna. Solo funciona con el
 La app solicita Screen Wake Lock mientras corre una ronda y la página está visible. Lo libera al terminar, salir de la partida, ocultar la app o abandonar la página. Al volver a una ronda vigente o restaurarla después de recargar, vuelve a solicitar el bloqueo. Nunca prolonga una ronda vencida.
 
 El estado se informa junto al juego: confirmación de pantalla encendida o aviso si el navegador/sistema no admite la solicitud. Requiere un contexto seguro (HTTPS o localhost); el sistema puede rechazarlo por sus políticas de energía. No se modifican los ajustes globales del celular.
+
+
+## Interfaz simplificada aprobada
+
+Inicio compacto con marca y «Coincidir suma», resumen de categorías elegidas, Configurar, duración y Jugar. Configurar abre un panel lateral con cambios en borrador, confirmación con Listo y selección mínima de una categoría.
+
+La carta de papel ocupa el centro de la ronda; el reloj se ubica debajo, sin instrucciones al costado. Cambiar permanece disponible únicamente con el reloj detenido y reserva disponible. Las instrucciones completas se consultan en Reglas.
+
+Las confirmaciones y errores se integran al estilo de la app. Estado offline e instalación quedan disponibles en Opciones de la app; los fallos importantes siguen visibles. Ilustraciones propias del catálogo representan solo la consigna y están incluidas para uso offline. No se generan imágenes durante la partida; el resto de cartas conserva una versión tipográfica.

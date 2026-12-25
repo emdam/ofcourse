@@ -54,3 +54,12 @@ El usuario autorizó expresamente crear el repositorio privado, un token `read:r
 Se incorporó Screen Wake Lock con adquisición al iniciar o restaurar un cronómetro vigente, liberación al vencer/salir/ocultar la página y recuperación al volver visible. Las solicitudes se serializan para liberar permisos tardíos y evitar bucles ante rechazos. La app informa si el bloqueo está activo o no disponible.
 
 Verificación: 20 pruebas de lógica/API y 14 de navegador aprobadas. Los casos de Wake Lock simulan concesión, rechazo, falta de soporte, cambio de visibilidad, restauración, fin de ronda y solicitudes pendientes. También se revisó la captura móvil con el estado activo. La comprobación automática verifica el ciclo de vida de la API; el apagado físico de un teléfono no se midió desde este entorno.
+
+
+## Interfaz simplificada y cartas ilustradas
+
+Se aplicó la propuesta interactiva aprobada: marca compacta con Coincidir suma, preparación en una columna, categorías en panel lateral, carta de papel y reloj centrado debajo. Se eliminaron instrucciones repetidas y cartel decorativo. Reglas, planilla, instalación y estado offline siguen accesibles. Las confirmaciones usan diálogos HTML con estilo propio; los errores permanecen en contexto.
+
+Se incluyeron ocho ilustraciones vectoriales originales con coincidencia exacta de consigna y fallback tipográfico. No se agregó un proveedor de imágenes ni dependencia de red. La selección de categorías se confirma con Listo y se descarta al cerrar; las preferencias y partidas siguen persistiendo.
+
+Verificación local: build de producción aprobado, 20 pruebas de lógica/API y 17 pruebas E2E aprobadas. Se verificó selección vacía, borrador/cancelación/confirmación y foco del panel, salida integrada con vencimiento del cronómetro detrás del diálogo, ilustraciones y recambio offline, IA opcional, partida completa y ciclo de Screen Wake Lock. Se revisaron capturas en móvil y escritorio y no hubo overflow. El revisor final dio ship para el código y las capturas evaluadas. Se completó la documentación del sistema implementado en DESIGN.md y su sidecar.
