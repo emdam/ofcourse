@@ -81,6 +81,14 @@ test("abre y juega offline con catálogo, fuentes y PDF ya descargados", async (
   });
   expect(result.ok).toBe(true);
   expect(result.size).toBeGreaterThan(1000);
+  for (const asset of ["brand/diva-party.png", "brand/ribbon.svg"]) {
+    const response = await page.evaluate(async (asset) => {
+      const response = await fetch(new URL(asset, document.baseURI));
+      return { ok: response.ok, size: (await response.arrayBuffer()).byteLength };
+    }, asset);
+    expect(response.ok).toBe(true);
+    expect(response.size).toBeGreaterThan(100);
+  }
 });
 test("selección vacía muestra error y reglas contienen restricciones y PDF", async ({
   page,
@@ -116,6 +124,8 @@ test("capturas móvil y escritorio, sin overflow ni errores del navegador", asyn
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+  await page.setViewportSize({ width: 1024, height: 1536 });
+  await page.screenshot({ path: ".impeccable/review/party-comp.png", fullPage: true });
   await page.setViewportSize({ width: 1366, height: 950 });
   await page.screenshot({
     path: ".impeccable/review/desktop.png",
@@ -188,6 +198,7 @@ test("pantalla pequeña y modo clásico público sin opción IA", async ({
 }) => {
   await page.setViewportSize({ width: 320, height: 650 });
   await page.goto("./");
+  await page.screenshot({ path: ".impeccable/review/party-320.png", fullPage: true });
   await expect(page.getByRole("button", { name: "Crear con IA" })).toHaveCount(
     0,
   );
@@ -353,4 +364,19 @@ test("las ilustraciones exactas funcionan offline y los conceptos abstractos con
   await expect(page.locator(".card-word")).toHaveText("Insomnio");
   await expect(page.locator(".card-art")).toHaveCount(0);
   await expect(page.locator(".type-card")).toBeVisible();
+});
+
+
+test("el pie queda abajo en pantallas altas y no tapa el contenido largo", async ({ page }) => {
+  for (const size of [{ width: 390, height: 844 }, { width: 1440, height: 1100 }]) {
+    await page.setViewportSize(size);
+    await page.goto("./");
+    const bounds = await page.locator(".site-footer").boundingBox();
+    expect(Math.abs(bounds.y + bounds.height - size.height)).toBeLessThanOrEqual(1);
+  }
+  await page.getByRole("link", { name: "Reglas", exact: true }).click();
+  await expect(page.getByRole("heading", { name: /Así de simple/ })).toBeVisible();
+  const footer = await page.locator(".site-footer").boundingBox();
+  const main = await page.locator("main").boundingBox();
+  expect(footer.y).toBeGreaterThanOrEqual(main.y + main.height - 1);
 });

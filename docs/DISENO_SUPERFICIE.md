@@ -1,27 +1,25 @@
 # Superficie de juego
 
-Modo: Operate. Celular compartido sobre una mesa, bajo luz interior variable. Se mantienen el reglamento, las respuestas en papel y la IA opcional.
+Modo: Operate. Celular compartido sobre una mesa. Se conservan reglamento, respuestas en papel, PWA offline y servicio de IA opcional.
 
 ## Direction contract
 
-THESIS: La carta es el centro de la ronda; preparar la partida requiere categorías, duración y una acción.
+THESIS: OfCourse se presenta como la tapa de un juego de mesa retro argentino; preparar la partida sigue requiriendo categorías, duración y Jugar.
 
-OWN-WORLD: Crema y vino, papel claro con marco fino, acentos rosa y mostaza en ilustraciones geométricas propias. Se conservan Fraunces, DM Sans y el ícono de diva ya aprobado.
+OWN-WORLD: Dirección Imprenta party elegida por el usuario. Verde petróleo, coral, mostaza, crema y tinta berenjena. Grandes bloques de color, globos de imprenta, marcos de tinta y la diva propia. Se mantienen las fuentes locales y los controles HTML accesibles.
 
-STORY: Ver cuántas categorías están elegidas, configurarlas en un panel lateral con borrador y confirmación, fijar segundos y jugar. Durante la ronda se mira la carta y el reloj. Reglas, planilla e instalación siguen accesibles.
+STORY: Reconocer el juego por su marca, configurar categorías en panel lateral y segundos, iniciar tres rondas. Carta y reloj conservan protagonismo durante el juego; reglas, papel, instalación y errores siguen disponibles.
 
-FIRST VIEWPORT: Marca compacta con «Coincidir suma» al lado. Inicio de una columna con resumen de categorías, duración y Jugar. Ronda con salir, número y Cambiar; carta de papel, reloj centrado debajo y acción manual. Sin cartel, hero ni instrucciones repetidas.
+FIRST VIEWPORT: Encabezado verde de borde a borde con cartel coral, diva sobre sello crema y OfCourse grande. Coincidir suma en un globo mostaza más pequeño. Categorías y Tiempo por ronda en rótulos verdes; Configurar mostaza, Jugar coral con marco de tinta. Pie mostaza pegado al borde inferior cuando el contenido es corto, en flujo normal cuando la página requiere desplazamiento. Contenido compacto con escala adaptable. En la partida, encabezado reducido para no empujar carta ni reloj.
 
-FORM: seed: none (pinned). Propuesta interactiva aprobada por el usuario con «Dale, aplicalo y luego iteramos»: categorías en panel lateral, reloj debajo, avisos integrados y cartas con ilustración cuando esté disponible. No se modifica el juego ni se agrega una espera para generar imágenes.
+FORM: seed: none (pinned). El usuario eligió «El 2», el boceto Imprenta party, tras comparar tres propuestas visuales. Referencia aprobada: exec-424177d2-82d0-4181-8ef4-cea5559fde4c.png. Se mantiene su composición y se adapta a controles reales y tamaños de dispositivo; no se usa el boceto como captura ni como fondo de una interfaz falsa.
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance".
 
-## Interacción
+## Función conservada
 
-El panel de categorías conserva las preferencias hasta pulsar Listo; cerrar, Escape y fondo descartan el borrador. No se puede confirmar una selección vacía. Los diálogos nativos de HTML mantienen el foco dentro del panel y devuelven el foco al control que lo abrió. Las confirmaciones de salida y nueva partida tienen el estilo del juego. Un vencimiento de reloj se conserva aunque haya un diálogo abierto.
+Categorías usa borrador y confirmación con Listo; cerrar o Escape descartan. El reloj tiene inicio y avance manual; Cambiar se bloquea mientras corre. Partidas y preferencias persisten. Los errores son contextuales, el estado offline y la instalación se consultan en Opciones y los fallos importantes siguen visibles. Wake Lock conserva su ciclo de vida.
 
-Los avisos de éxito obvios se omiten visualmente. El cambio de carta se anuncia a lectores de pantalla. Los errores permanecen junto al control y no se ocultan en mensajes efímeros. La instalación y el estado offline quedan en Opciones de la app; un fallo offline se muestra también fuera de ese menú. Wake Lock activo usa un indicador de teléfono con descripción accesible; su fallo permanece visible durante la ronda.
+## Cartas e ilustraciones
 
-## Ilustraciones
-
-Ocho placas vectoriales originales incluidas en el bundle: Luna, Mate, Pelota, Llave, Anteojos, Reloj, Helado y Paraguas. Cada una representa únicamente la consigna. La asociación es exacta tras normalizar tildes y mayúsculas, también para tarjetas de IA. El resto usa composición tipográfica. No hay generación de imágenes ni llamadas adicionales; las placas funcionan offline.
+Se mantienen las ocho placas vectoriales propias y su coincidencia exacta de consigna, con fallback tipográfico. La nueva paleta y los marcos se aplican al mazo. No se generan imágenes durante una partida ni se agregan respuestas sugeridas.

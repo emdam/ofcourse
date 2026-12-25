@@ -22,6 +22,7 @@ const escape = (value) =>
 const icons = {
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
   settings: '<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="var(--cream)"/><circle cx="15" cy="17" r="3" fill="var(--cream)"/>',
+  star: '<path d="m12 1 2.5 7.5L23 7l-6 6 4 8-8-4-6 6 1.5-8.5L1 12l8-2Z" fill="currentColor" stroke="none"/>',
   phone: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/>',
   arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
   back: '<path d="M19 12H5m6-6-6 6 6 6"/>',
@@ -124,14 +125,15 @@ function go(next) {
 const back = () =>
   `<a class="back-link" href="#${session ? "game" : "home"}">${icon("back")}${session ? "Volver a la partida" : "Volver al inicio"}</a>`;
 function chrome(body) {
-  return `<header class="site-header"><a class="brand" href="#home" aria-label="OfCourse, inicio"><img src="${base}icons/face.svg" alt="" width="39" height="42"><span class="wordmark">OfCourse</span><span class="brand-tagline">Coincidir suma</span></a></header>
+  const compact = view === "game" && session;
+  return `<header class="site-header ${compact ? "compact-header" : ""}"><div class="header-art"><span class="header-spark spark-one" aria-hidden="true">${icon("star")}</span><span class="header-spark spark-two" aria-hidden="true">${icon("star")}</span><span class="header-spark spark-three" aria-hidden="true">${icon("star")}</span><a class="brand" href="#home" aria-label="OfCourse, inicio"><img class="brand-diva" src="${base}brand/diva-party.png" alt="" width="1254" height="1254"><span class="brand-ribbon"><span class="wordmark">OfCourse</span></span><span class="brand-tagline">Coincidir suma</span></a></div></header>
   ${!storageOk ? '<p class="storage-warning" role="status">No se puede guardar la partida en este navegador. Mantené la app abierta.</p>' : ""}
   ${pendingUpdate && !session ? '<div class="update-banner"><span>Nueva versión disponible</span><button id="update-app">Actualizar</button></div>' : ""}
   ${body}
+  <p id="offline-error" class="offline-error" role="status" ${offlineFailed ? "" : "hidden"}>${offlineFailed ? offlineLabel() : ""}</p>
   <footer class="site-footer"><nav class="site-nav" aria-label="Ayuda"><a href="#rules">Reglas</a><a href="#print">Planilla</a></nav>
   <details class="app-tools"><summary aria-label="Opciones de la app">${icon("settings")}</summary><div class="app-tools-panel"><p class="offline-state ${offlineReady ? "offline-ready" : ""}" id="offline-status" role="status"><i class="status-dot" aria-hidden="true"></i><span>${offlineLabel()}</span></p><button class="install-button" id="install-app">${icon("download")}Instalar app</button>
-  <div class="install-help" id="install-help" hidden><p>En iPhone o iPad: Compartir → Agregar a inicio. En Android: menú del navegador → Instalar aplicación o Agregar a pantalla principal.</p><p>Antes de desconectarte, comprobá que diga «Lista para jugar sin conexión». El navegador puede liberar datos si falta espacio.</p></div></div></details></footer>
-  <p id="offline-error" class="offline-error" role="status" ${offlineFailed ? "" : "hidden"}>${offlineFailed ? offlineLabel() : ""}</p>`;
+  <div class="install-help" id="install-help" hidden><p>En iPhone o iPad: Compartir → Agregar a inicio. En Android: menú del navegador → Instalar aplicación o Agregar a pantalla principal.</p><p>Antes de desconectarte, comprobá que diga «Lista para jugar sin conexión». El navegador puede liberar datos si falta espacio.</p></div></div></details></footer>`;
 }
 function offlineLabel() {
   if (offlineReady)
@@ -150,10 +152,10 @@ function home() {
   ${session ? '<a class="resume-link" href="#game">Retomar partida en curso' + icon("arrow") + '</a>' : ""}
   <form id="setup-form" class="setup">
   ${configuration.ai?.enabled ? `<div class="mode-switch" aria-label="Origen de las tarjetas"><button type="button" data-mode="classic" aria-pressed="${mode === "classic"}">Mazo incluido</button><button type="button" data-mode="ai" aria-pressed="${mode === "ai"}">Crear con IA</button></div>` : ""}
-  ${mode === "classic" ? `<section class="category-summary" aria-label="Categorías"><div><h2>Categorías</h2><p id="category-count">${selected.length} de ${catalog.categories.length} elegidas</p></div><button type="button" class="configure-button" id="configure-categories" aria-haspopup="dialog">Configurar${icon("arrow")}</button></section>` : `<div class="ai-form"><label for="ai-category">Inventá tu categoría</label><input id="ai-category" type="text" name="theme" maxlength="100" minlength="2" placeholder="Por ejemplo: verano argentino" required><label for="ai-token">Clave de acceso <small>(si tu servidor la pide)</small></label><input id="ai-token" type="password" name="token" autocomplete="off" placeholder="No se guarda en el dispositivo"><p class="fine-print">Necesita conexión con tu servicio de IA.</p></div>`}
-  <div class="duration-row"><label for="duration">Tiempo por ronda</label><div class="duration-control"><input id="duration" name="duration" type="number" min="10" max="600" step="1" value="${durationValue()}" required inputmode="numeric"><span>seg.</span></div></div>
+  ${mode === "classic" ? `<section class="category-summary" aria-label="Categorías"><div><h2><span>Categorías</span></h2><p id="category-count">${selected.length} de ${catalog.categories.length} elegidas</p></div><button type="button" class="configure-button" id="configure-categories" aria-haspopup="dialog">Configurar${icon("arrow")}</button></section>` : `<div class="ai-form"><label for="ai-category">Inventá tu categoría</label><input id="ai-category" type="text" name="theme" maxlength="100" minlength="2" placeholder="Por ejemplo: verano argentino" required><label for="ai-token">Clave de acceso <small>(si tu servidor la pide)</small></label><input id="ai-token" type="password" name="token" autocomplete="off" placeholder="No se guarda en el dispositivo"><p class="fine-print">Necesita conexión con tu servicio de IA.</p></div>`}
+  <div class="duration-row"><label for="duration"><span>Tiempo por ronda</span></label><div class="duration-control"><input id="duration" name="duration" type="number" min="10" max="600" step="1" value="${durationValue()}" required inputmode="numeric"><span>seg.</span></div></div>
   <p class="error" id="setup-error" role="alert"></p>
-  <button class="button button-primary button-wide" type="submit" ${aiBusy ? "disabled" : ""}>${aiBusy ? "Generando…" : "Jugar"}</button>
+  <button class="button button-primary button-wide" type="submit" ${aiBusy ? "disabled" : ""}>${icon("star")}<span>${aiBusy ? "Generando…" : "Jugar"}</span>${icon("star")}</button>
   </form></main>`;
 }
 function game() {
@@ -198,6 +200,7 @@ function render(focus = true) {
   const actual = ["home", "game", "rules", "print", "finish"].includes(view)
     ? view
     : "home";
+  app.dataset.screen = actual === "game" && !session ? "home" : actual;
   app.innerHTML = chrome(
     actual === "game"
       ? game()
@@ -457,7 +460,7 @@ async function startGame(event) {
     const submit = document.querySelector("#setup-form [type=submit]");
     if (submit) {
       submit.disabled = false;
-      submit.textContent = "Jugar";
+      submit.innerHTML = `${icon("star")}<span>Jugar</span>${icon("star")}`;
       submit.form.removeAttribute("aria-busy");
     }
   }

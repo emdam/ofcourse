@@ -63,3 +63,15 @@ Se aplicó la propuesta interactiva aprobada: marca compacta con Coincidir suma,
 Se incluyeron ocho ilustraciones vectoriales originales con coincidencia exacta de consigna y fallback tipográfico. No se agregó un proveedor de imágenes ni dependencia de red. La selección de categorías se confirma con Listo y se descarta al cerrar; las preferencias y partidas siguen persistiendo.
 
 Verificación local: build de producción aprobado, 20 pruebas de lógica/API y 17 pruebas E2E aprobadas. Se verificó selección vacía, borrador/cancelación/confirmación y foco del panel, salida integrada con vencimiento del cronómetro detrás del diálogo, ilustraciones y recambio offline, IA opcional, partida completa y ciclo de Screen Wake Lock. Se revisaron capturas en móvil y escritorio y no hubo overflow. El revisor final dio ship para el código y las capturas evaluadas. Se completó la documentación del sistema implementado en DESIGN.md y su sidecar.
+
+
+## Identidad Imprenta party
+
+Se aplicó la dirección visual 2 elegida por el usuario: encabezado verde con cartel coral, diva en sello crema, bajada mostaza, rótulos en globos, botón Jugar coral y pie mostaza. El encabezado se reduce durante una ronda. La marca y los controles siguen siendo texto y HTML accesibles; el boceto no se usa como una pantalla estática.
+
+Se produjo una placa transparente propia para la diva y un cartel geométrico SVG. La procedencia y el prompt están en public/brand/PROVENANCE.md y el PNG tiene sus metadatos embebidos. El control de procedencia detectó un raster y ningún prompt faltante. Se excluyeron de Git las capturas aportadas y archivos de trabajo de medición.
+
+Verificación: build de producción, 20 pruebas de lógica/API y 18 E2E aprobadas; el caso offline comprueba también la nueva placa PNG y el cartel SVG. La preparación y su acción principal entran y funcionan en 390×844 y 1440×900. Se revisaron inicio, ronda, carta ilustrada y panel lateral. La revisión detectó que el rótulo de tiempo debía medir al menos 19px en 320px para mantener contraste de texto grande; se aplicó ese mínimo y se volvió a comprobar el ajuste en 320px, móvil y escritorio.
+
+
+El pie mostaza queda al borde inferior en pantallas con contenido corto mediante un contenedor flex con altura mínima de viewport; en Reglas y otras páginas largas conserva su lugar después del contenido, sin superponerlo. Una prueba verifica el borde inferior en 390×844 y 1440×1100 y la separación respecto de Reglas. El contenido conserva ancho explícito para no encoger la carta al usar flex.

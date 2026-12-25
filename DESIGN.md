@@ -1,19 +1,22 @@
 ---
 name: OfCourse
-description: Coincidir suma. Diva retro argentina, carta de papel y juego claro.
+description: Coincidir suma. Imprenta party argentina, bloques de color y carta de papel.
 colors:
   cream: "#fff0ce"
-  ink: "#382134"
-  wine: "#69243d"
-  pink: "#e59ca9"
-  yellow: "#edbd57"
+  ink: "#320a2a"
+  wine: "#320a2a"
+  teal: "#088683"
+  teal-dark: "#08736f"
+  coral: "#f44848"
+  pink: "#f0b0a7"
+  yellow: "#f8c51e"
   paper: "#fff9ed"
-  muted: "#705060"
-  line: "#cdbca3"
-  control-border: "#ac8c8e"
+  muted: "#68434e"
+  line: "#af8e79"
+  control-border: "#320a2a"
   focus: "#9e2f59"
   error: "#922036"
-  wine-hover: "#50172d"
+  coral-hover: "#d92e35"
 typography:
   display:
     fontFamily: "Fraunces, Georgia, serif"
@@ -23,7 +26,7 @@ typography:
     letterSpacing: "-0.035em"
   wordmark:
     fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "1.65rem"
+    fontSize: "calc(var(--u) * 154)"
     fontWeight: 800
     letterSpacing: "-0.04em"
   card-word:
@@ -44,7 +47,8 @@ typography:
     letterSpacing: "-0.035em"
 rounded:
   compact: "7px"
-  control: "9px"
+  input: "9px"
+  control: "12px"
   tools: "12px"
   playing-card: "14px"
 spacing:
@@ -54,26 +58,28 @@ spacing:
   content-top: "32px"
 components:
   button-primary:
-    backgroundColor: "{colors.wine}"
+    backgroundColor: "{colors.coral}"
     textColor: "{colors.cream}"
     rounded: "{rounded.control}"
     padding: "13px 22px"
   button-primary-hover:
-    backgroundColor: "{colors.wine-hover}"
+    backgroundColor: "{colors.coral-hover}"
   button-secondary:
+    backgroundColor: "{colors.yellow}"
     textColor: "{colors.ink}"
     rounded: "{rounded.control}"
     padding: "13px 22px"
   playing-card:
     backgroundColor: "{colors.paper}"
-    textColor: "{colors.wine}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.playing-card}"
     padding: "38px 26px 30px"
     width: "100%"
   duration-control:
     backgroundColor: "{colors.paper}"
-    rounded: "{rounded.control}"
-    padding: "10px"
+    textColor: "{colors.ink}"
+    rounded: "calc(var(--u) * 40)"
+    padding: "calc(var(--u) * 20) calc(var(--u) * 15)"
   category-drawer:
     backgroundColor: "{colors.cream}"
     textColor: "{colors.ink}"
@@ -85,18 +91,18 @@ components:
 
 ## Overview
 
-**Creative North Star: "Diva retro, juego claro"**
+**Creative North Star: "Imprenta party"**
 
-La identidad confirmada de OfCourse es vintage bizarra argentina: humor de diva televisiva, desparpajo y glamour exagerado, con Moria como referencia explícita. El nombre se escribe junto, con O y C mayúsculas; «Coincidir suma» acompaña la marca de forma sutil.
+OfCourse adopta la dirección Imprenta party elegida por el usuario: tapa de juego de mesa retro argentino, grandes bloques de color, globos de imprenta, marcos de tinta y una diva propia. Verde petróleo, coral, mostaza y crema intensifican su origen vintage bizarro argentino. El nombre se escribe junto, con O y C mayúsculas; «Coincidir suma» acompaña la marca en un globo mostaza más pequeño.
 
-El celular es el mazo de una juntada alrededor de una mesa. La carta de papel y el reloj concentran la atención; la preparación se resuelve con categorías, duración y una acción. La expresión teatral vive en Fraunces, el ícono y las placas vectoriales, con controles claros y poco ruido visual.
+La teatralidad se concentra en la cabecera y la preparación. Categorías, duración y Jugar siguen siendo controles reales, accesibles y directos. Durante la ronda, la cabecera se reduce y la carta de papel con reloj debajo recupera el protagonismo; las respuestas y los puntajes siguen en papel.
 
 **Key Characteristics:**
 
-- Crema y vino con carta de papel claro.
-- Una columna para preparar y jugar, también en escritorio.
-- Reloj debajo de la carta y avance manual.
-- Ilustraciones vectoriales propias, exactas y disponibles offline.
+- Cabecera verde de borde a borde, cartel coral inclinado y diva sobre sello crema.
+- Fraunces de gran tamaño, contornos de tinta y mostaza para acciones secundarias.
+- Preparación en una columna con escala de tablero adaptable.
+- Carta de papel y reloj debajo, con cabecera compacta durante el juego.
 
 ### Dirección y voz de marca
 
@@ -104,7 +110,7 @@ Voz cómplice, argentina y teatral. «Obvio, mi amor», «Están en la misma» y
 
 ### Primer boceto del ícono
 
-`assets/ofcourse-icon.svg` documenta el origen: caricatura vectorial inspirada en Moria, con melena voluminosa, anteojos enormes, aros dorados y labios protagonistas. Formas planas, fondo transparente y sin degradados. La referencia no implica participación ni respaldo de Moria. La marca compacta actual usa `public/icons/face.svg`.
+`assets/ofcourse-icon.svg` documenta el origen: caricatura vectorial inspirada en Moria, con melena voluminosa, anteojos enormes, aros dorados y labios protagonistas. Formas planas, fondo transparente y sin degradados. La referencia no implica participación ni respaldo de Moria. La marca anterior usaba `public/icons/face.svg`. La cabecera actual incorpora `public/brand/diva-party.png`: diva sobre sello crema, derivada de la dirección visual aprobada Imprenta party. El cartel coral propio es `public/brand/ribbon.svg`. La procedencia del PNG y del SVG se registra en `public/brand/PROVENANCE.md`. La referencia seleccionada por el usuario es `exec-424177d2-82d0-4181-8ef4-cea5559fde4c.png`; el ícono inicial se conserva como origen de marca, no como descripción de la cabecera actual.
 
 ### Paleta del ícono
 
@@ -112,67 +118,73 @@ La ilustración conserva su paleta propia: tinta berenjena `#241B29`, crema `#FF
 
 ## Colors
 
-Una paleta cálida de crema, tinta berenjena y vino, con rosa y mostaza reservados a detalles e ilustraciones.
+Verde petróleo, coral y mostaza contrastan con crema y tinta berenjena: color pleno, marcos fuertes y espíritu de juego de mesa impreso.
 
-- **Vino** (`wine`): acción principal, consigna, marco exterior y trazos de ilustración; `wine-hover` intensifica el botón al pasar el puntero.
-- **Crema y papel** (`cream`, `paper`): fondo general y carta o campos claros, respectivamente.
-- **Tinta y tinta suave** (`ink`, `muted`): lectura principal y metadatos, bajada de marca o navegación secundaria.
-- **Rosa y mostaza** (`pink`, `yellow`): placas geométricas y apoyos puntuales; mostaza también comunica fallos de almacenamiento u offline en avisos persistentes.
-- **Líneas y controles** (`line`, `control-border`): separadores, marco interior y borde de campos o acciones secundarias.
-- **Foco y error** (`focus`, `error`): contorno de foco y errores legibles junto al control.
+- **Verde petróleo** (`teal`): cabecera de borde a borde y rótulos de preparación. `teal-dark` mantiene legibilidad en selección nativa y selector de modo activo.
+- **Coral** (`coral`, `coral-hover`): cartel de marca y acción principal; el hover del botón intensifica el coral.
+- **Mostaza** (`yellow`): globo de bajada, Configurar, acciones secundarias, indicador de ronda y pie.
+- **Tinta berenjena** (`ink`): contornos, lectura y consigna. `wine` es un alias de implementación con el mismo valor, ya no un color vino independiente.
+- **Crema y papel** (`cream`, `paper`): fondo cálido, marca y carta clara. `pink` apoya ilustraciones y el ejemplo de puntuación.
+- **Lectura auxiliar y bordes** (`muted`, `line`, `control-border`): metadatos y separadores, con tinta para bordes de controles.
+- **Foco y error** (`focus`, `error`): contorno de foco y errores persistentes junto a la acción.
 
 ## Typography
 
-Fraunces 800 aporta carácter de cartel retro; DM Sans 400/600/700 sostiene lectura y controles. Fraunces 600 italic está disponible para énfasis. Las fuentes se distribuyen localmente y entran en la caché offline.
+Fraunces 800 es la voz visible del juego; Fraunces 600 italic compone «Coincidir suma». DM Sans 400/600/700 sostiene controles, lectura y reloj. Las fuentes son locales y se incluyen en la caché offline.
 
-- **Marca:** `wordmark`, con bajada DM Sans de .7rem; a 360px o menos pasa a 1.45rem y .65rem, respectivamente.
-- **Títulos de lectura:** `display`; subtítulos de 1.65rem, interlínea 1.15.
-- **Consigna:** `card-word`; las cartas sin placa amplían a `clamp(2.3rem, 8vw, 3.4rem)`. Centrada, balanceada y con corte de palabras largas para evitar desbordes.
-- **Reloj:** `timer`, números tabulares; «¡Tiempo!» pasa a 2.2rem en vino.
-- **Etiquetas:** categoría .65rem, controles compactos .75–.8rem, duración .9rem. El menor tamaño se reserva a información secundaria.
+- **Marca:** Fraunces 800, tamaño `calc(var(--u) * 154)`, interlínea 1, tracking −.04em, inclinación −5°, contorno y sombra de tinta. En juego se reduce a 2rem.
+- **Bajada:** Fraunces 600 italic, tamaño `calc(var(--u) * 44)`, interlínea 1.1; en juego .65rem y en pantalla baja .6rem.
+- **Rótulos:** Categorías usa Fraunces 800 con 78 unidades del tablero; Tiempo por ronda usa `max(19px, calc(var(--u) * 59))`, preservando el mínimo de lectura en pantallas angostas. Jugar usa 144, interlínea 1. Estos tamaños escalan con `--u`.
+- **Lectura:** títulos `display`; subtítulos de 1.65rem con interlínea 1.15; párrafos DM Sans con interlínea 1.6.
+- **Consigna:** `card-word`; sin placa aumenta a `clamp(2.3rem, 8vw, 3.4rem)`, centrada y con ajuste de palabras largas.
+- **Reloj:** `timer`, números tabulares; «¡Tiempo!» pasa a 2.2rem en tinta. Categoría .7rem y controles compactos .75–.8rem.
 
 ## Layout
 
-Composición mobile first de una columna: inicio y juego hasta 448px, encabezado hasta 640px y pie hasta 592px. El escritorio conserva la columna centrada; no amplía el inicio a dos columnas. Contenido con laterales de 24px y cabecera con áreas seguras; a 360px o menos los laterales pasan a 20px. Las páginas de reglas y planilla admiten hasta 780px.
+La preparación conserva una columna, pero adopta escala de tablero: `--board-width: min(100vw, calc(100svh * .666667), 1024px)` y `--u: calc(var(--board-width) / 1024)`. El contenido central, la ilustración de cabecera y sus rótulos escalan juntos; cabecera y pie de color ocupan todo el ancho. En pantallas de hasta 680px de alto el tablero usa `min(100vw, 430px)`.
 
-El inicio muestra resumen de categorías con Configurar, duración en segundos y Jugar. La cabecera agrupa ícono de 30×34px, marca y «Coincidir suma» en una línea. La partida ordena salir, ronda y Cambiar; carta; reloj centrado debajo; acción manual. La carta ocupa el ancho disponible hasta 330px y tiene altura mínima base de 330px. A 360px o menos la mínima baja a 300px; en pantallas de hasta 740px de alto y más de 360px de ancho baja a 280px. Estas excepciones preservan la acción visible.
+La cabecera inicial mide 457 unidades del tablero; el contenido usa rellenos de 45/33/67 unidades. La sección de categorías presenta resumen y Configurar; después aparecen duración y Jugar. La partida conserva ancho máximo 448px y laterales de 24px, reducidos a 20px hasta 360px. Su cabecera tiene 84px de alto, o 72px en pantallas de hasta 680px; el arte compacto se limita a 448px. Las páginas de lectura admiten hasta 780px.
+
+La carta ocupa el ancho disponible hasta 330px y altura mínima base de 330px. Hasta 360px de ancho la mínima baja a 300px; en pantallas de hasta 740px de alto y más de 360px de ancho baja a 280px. El reloj queda centrado debajo y las acciones avanzan manualmente. Se respetan áreas seguras en cabecera, pie y panel lateral. El contenedor de la app ocupa al menos la altura de la ventana (`100vh` con `100dvh` como valor moderno) y usa flex vertical. El contenido principal no se comprime; el pie de ancho completo queda abajo con margen superior automático cuando sobra espacio y continúa en el flujo después del contenido largo, sin superponerse. El error offline aparece antes del pie, que es el último elemento.
 
 ## Elevation & Depth
 
-Superficies planas de color sólido: carta y controles se distinguen por bordes, sin sombras. El panel de opciones se superpone desde el pie. Los diálogos usan un fondo `#38213466` para separar el contexto.
+La profundidad tiene carácter de tinta impresa: contornos sólidos, globo mostaza con cola, cartel coral inclinado y sombra desplazada de la marca. La carta se distingue por sus marcos; no lleva sombra.
 
-**Shadow Vocabulary:** `0 8px 26px #3821340a` se reserva a la vista previa de la planilla, no a la carta de juego.
+**Shadow Vocabulary:** Jugar en inicio usa `0 calc(var(--u) * 13) 0 var(--ink)`; la marca usa `calc(var(--u) * 5) calc(var(--u) * 9) 0 var(--ink)` como sombra de texto, reducida a `1px 2px 0 var(--ink)` en juego. La planilla conserva `0 8px 26px #3821340a`. Los diálogos separan el contexto con fondo `#38213466`.
 
-La carta entra con un desplazamiento de 8px y giro de −1° en .3s; el panel lateral entra desde la derecha en .25s. Ambos usan `cubic-bezier(.16,1,.3,1)`. Movimiento reducido desactiva animaciones y transiciones.
+La carta entra desde 8px y −1° en .3s; el panel lateral desde la derecha en .25s. Ambos usan `cubic-bezier(.16,1,.3,1)`. Movimiento reducido desactiva animaciones y transiciones.
 
 ## Shapes
 
-Controles de 9px, acciones compactas de 7px, panel de opciones de 12px y carta o confirmación de 14px. La carta lleva borde vino de 2px y un marco interior de 1px a 7px del borde, con radio de 7px. Las categorías son filas con checkbox nativo, no píldoras. El panel lateral llega hasta los bordes verticales, sin esquinas flotantes.
+Marcos de tinta de 3px en botones y carta; en preparación los bordes escalan con un mínimo de 2–3px. Botones generales de 12px de radio, campos IA de 9px, acciones compactas de 7px y carta o confirmación de 14px. Configurar, duración y Jugar usan radios de 32, 40 y 67 unidades del tablero. Rótulos verdes sesgados `skew(-8deg, -2deg)` y globo mostaza `skewY(-5deg)` refuerzan la composición impresa.
+
+La carta lleva marco interior verde de 1px a 7px del borde, con radio de 7px. Las categorías son filas con checkbox nativo. El panel lateral llega a los bordes verticales y conserva solo el borde izquierdo de tinta.
 
 ## Components
 
-- **Botones:** principal vino y crema, mínimo 50px de alto; secundario transparente con borde de control y hover `#f4e0b9`. Acciones compactas con mínimo 44px y hover `#69243d0c`. Deshabilitados al 45% de opacidad. Foco de 3px en `focus`, separado 4px. No hay variante visual propia de pulsación: se conserva el comportamiento nativo.
-- **Duración y temática IA:** campos sobre papel con borde de control y radio de 9px. Duración numérica con unidad «seg» al lado; temática de ancho completo y mínimo 48px. Errores persistentes junto al formulario. El selector de modo opcional usa `aria-pressed` y vino para el modo activo.
-- **Categorías:** diálogo HTML nativo a la derecha, ancho máximo 400px y alto 100dvh. Filas de al menos 52px, checkbox de 19px, lista desplazable y Listo al pie. La selección es borrador hasta confirmar; cerrar, Escape o fondo lo descartan. La selección vacía deshabilita Listo y muestra un error. El foco queda dentro del diálogo y vuelve al disparador al cerrar.
-- **Carta de papel:** categoría discreta arriba, placa opcional de 185×170px y consigna centrada. Ocho placas vectoriales originales: Luna, Mate, Pelota, Llave, Anteojos, Reloj, Helado y Paraguas. Asociación exacta tras normalizar tildes y mayúsculas, también con IA; el resto usa composición tipográfica. Las placas representan solo la consigna, funcionan offline y no requieren generación raster.
-- **Reloj y estado:** debajo de la carta. Iniciar comienza manualmente; al vencer aparece «¡Tiempo!» y el avance permanece manual. Cambiar se deshabilita mientras corre el reloj. El teléfono pequeño junto al reloj confirma pantalla encendida con descripción accesible; el fallo de Wake Lock permanece como texto visible durante la ronda.
-- **Avisos integrados:** los errores permanecen cerca de la acción; el cambio de carta se anuncia a lectores de pantalla. No se muestran avisos de éxito obvios. La instalación y el estado offline viven en el menú nativo `details` «Opciones de la app» del pie; el fallo offline también queda visible fuera del menú. Actualizar se ofrece fuera de partidas.
-- **Confirmaciones:** diálogo nativo con el estilo crema y vino del juego, foco contenido y acciones Seguir/confirmar. Un vencimiento del reloj se conserva aunque haya un diálogo abierto.
+- **Cabecera de marca:** verde petróleo, recorte mostaza en la esquina, cartel coral propio, PNG de diva sobre sello crema y estrellas vectoriales. OfCourse mantiene contorno de tinta y «Coincidir suma» queda en un globo mostaza menor. La edición compacta se activa en juego, sin desplazar carta ni reloj.
+- **Botones:** principal coral y crema, secundario mostaza y tinta; ambos con borde de tinta de 3px y mínimo 50px. En inicio Jugar crece a `max(76px, calc(var(--u) * 235))` y usa sombra sólida. Configurar mantiene al menos 44px. Hover principal `#d92e35`, secundario `#ffda57`; deshabilitados al 45%. Foco de 3px en `focus`, separado 4px. No se define una variante visual propia de pulsación.
+- **Preparación:** Categorías y Tiempo por ronda son globos verdes de imprenta, con lectura crema y borde de tinta. Configurar es mostaza. Duración usa papel, marco fuerte, número centrado y unidad «seg.»; su entrada mide al menos 34px de alto. La temática IA permanece como campo real de ancho completo, mínimo 48px. El estado Generando usa DM Sans 700 de 1.25rem.
+- **Categorías:** diálogo HTML nativo a la derecha, hasta 400px de ancho y 100dvh, con borde izquierdo de tinta y separador fuerte bajo el título. Filas de al menos 52px y checkbox de 19px con acento `teal-dark`. Lista desplazable y Listo coral al pie. El borrador se confirma con Listo; cerrar, Escape o fondo lo descartan. La selección vacía impide confirmar y muestra error. Foco contenido y retorno al disparador.
+- **Carta de papel:** categoría arriba, placa opcional de 185×170px y consigna centrada. Ocho placas vectoriales propias: Luna, Mate, Pelota, Llave, Anteojos, Reloj, Helado y Paraguas. Asociación exacta tras normalizar tildes y mayúsculas, también con IA; el resto usa composición tipográfica. Representan solo la consigna y funcionan offline.
+- **Reloj y estado:** reloj debajo de la carta, inicio y avance manual. Cambiar se deshabilita durante la cuenta regresiva; al vencer aparece «¡Tiempo!» sin retirar la consigna. El indicador de teléfono confirma pantalla encendida con descripción accesible; un fallo de Wake Lock permanece visible durante la ronda.
+- **Pie y avisos:** pie mostaza con Reglas, Planilla y Opciones de la app. El menú nativo `details` contiene instalación y estado offline; un fallo offline también permanece visible fuera. Errores contextuales persistentes; los cambios de carta se anuncian a lectores de pantalla. Actualizar se ofrece fuera de partidas. Confirmaciones nativas crema y tinta con acciones coral/mostaza; un diálogo no pierde el vencimiento del reloj.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** conservar la carta visible al vencer el reloj para comparar y puntuar en papel.
-- **Do** usar selección nativa con marca de verificación y errores junto al control.
-- **Do** mantener foco visible de 3px, controles principales de al menos 50px y acciones compactas de 44px.
-- **Do** conservar la identidad de diva retro en marca, tipografía e ilustraciones, con «Coincidir suma» discreto.
+- **Do** conservar el verde petróleo, coral y mostaza como bloques visibles de la dirección Imprenta party.
+- **Do** reducir la cabecera a 84px durante el juego y a 72px en pantallas de hasta 680px de alto.
+- **Do** mantener la carta visible al vencer el reloj para comparar y puntuar en papel.
+- **Do** usar selección nativa, foco visible de 3px y errores persistentes junto al control.
 - **Do** comprobar la caché antes de anunciar disponibilidad offline y ofrecer actualizaciones fuera de partidas.
 
 ### Don't:
 
-- **Don't** reintroducir un hero, cartel decorativo o dos columnas en el inicio.
-- **Don't** convertir la carta de papel en una superficie vino ni agregar decoración que compita con la consigna.
+- **Don't** volver a una cabecera neutra o reducir la identidad a pequeños acentos de color.
+- **Don't** usar el boceto aprobado como fondo de una interfaz falsa ni rasterizar los controles.
+- **Don't** convertir la carta de papel en un bloque oscuro ni competir con la consigna durante la ronda.
 - **Don't** ocultar errores en mensajes efímeros ni depender solo del color para comunicar selección.
-- **Don't** agregar respuestas o puntajes digitales ni mostrar contenido del catálogo o IA como HTML.
-- **Don't** generar imágenes durante la partida ni ilustrar asociaciones que sugieran respuestas.
+- **Don't** agregar respuestas o puntajes digitales ni generar imágenes durante la partida.

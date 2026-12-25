@@ -98,3 +98,10 @@ Inicio compacto con marca y «Coincidir suma», resumen de categorías elegidas,
 La carta de papel ocupa el centro de la ronda; el reloj se ubica debajo, sin instrucciones al costado. Cambiar permanece disponible únicamente con el reloj detenido y reserva disponible. Las instrucciones completas se consultan en Reglas.
 
 Las confirmaciones y errores se integran al estilo de la app. Estado offline e instalación quedan disponibles en Opciones de la app; los fallos importantes siguen visibles. Ilustraciones propias del catálogo representan solo la consigna y están incluidas para uso offline. No se generan imágenes durante la partida; el resto de cartas conserva una versión tipográfica.
+
+
+## Identidad Imprenta party
+
+El usuario eligió el segundo boceto para devolver carácter a la app: verde petróleo, coral, mostaza, crema y marcos de tinta. El inicio usa un encabezado de imprenta con la diva propia, rótulos en globos y una acción Jugar dominante. Durante la ronda el encabezado se compacta para preservar carta y reloj. No cambia el alcance del juego ni la selección de categorías. Los recursos visuales se incluyen en la descarga offline.
+
+El pie de navegación permanece al borde inferior cuando sobra espacio y sigue al contenido cuando la página es más larga, sin taparlo.

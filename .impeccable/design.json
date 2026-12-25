@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-25T20:35:21.095576+00:00",
+  "generatedAt": "2026-12-25T21:26:47.995052+00:00",
   "title": "Design System: OfCourse",
   "extensions": {
     "colorMeta": {
@@ -22,61 +22,106 @@
       "ink": {
         "role": "neutral",
         "displayName": "ink",
-        "canonical": "#382134",
+        "canonical": "#320a2a",
         "tonalRamp": [
-          "oklch(15% 0.0164 333.19)",
-          "oklch(27% 0.0282 333.19)",
-          "oklch(38% 0.0399 333.19)",
-          "oklch(50% 0.0470 333.19)",
-          "oklch(62% 0.0470 333.19)",
-          "oklch(74% 0.0376 333.19)",
-          "oklch(85% 0.0235 333.19)",
-          "oklch(95% 0.0070 333.19)"
+          "oklch(15% 0.0273 336.78)",
+          "oklch(27% 0.0467 336.78)",
+          "oklch(38% 0.0662 336.78)",
+          "oklch(50% 0.0779 336.78)",
+          "oklch(62% 0.0779 336.78)",
+          "oklch(74% 0.0623 336.78)",
+          "oklch(85% 0.0389 336.78)",
+          "oklch(95% 0.0117 336.78)"
         ]
       },
       "wine": {
-        "role": "primary",
+        "role": "neutral",
         "displayName": "wine",
-        "canonical": "#69243d",
+        "canonical": "#320a2a",
         "tonalRamp": [
-          "oklch(15% 0.0356 0.88)",
-          "oklch(27% 0.0611 0.88)",
-          "oklch(38% 0.0866 0.88)",
-          "oklch(50% 0.1018 0.88)",
-          "oklch(62% 0.1018 0.88)",
-          "oklch(74% 0.0815 0.88)",
-          "oklch(85% 0.0509 0.88)",
-          "oklch(95% 0.0153 0.88)"
+          "oklch(15% 0.0273 336.78)",
+          "oklch(27% 0.0467 336.78)",
+          "oklch(38% 0.0662 336.78)",
+          "oklch(50% 0.0779 336.78)",
+          "oklch(62% 0.0779 336.78)",
+          "oklch(74% 0.0623 336.78)",
+          "oklch(85% 0.0389 336.78)",
+          "oklch(95% 0.0117 336.78)"
+        ]
+      },
+      "teal": {
+        "role": "primary",
+        "displayName": "teal",
+        "canonical": "#088683",
+        "tonalRamp": [
+          "oklch(15% 0.0332 191.99)",
+          "oklch(27% 0.0569 191.99)",
+          "oklch(38% 0.0807 191.99)",
+          "oklch(50% 0.0949 191.99)",
+          "oklch(62% 0.0949 191.99)",
+          "oklch(74% 0.0759 191.99)",
+          "oklch(85% 0.0474 191.99)",
+          "oklch(95% 0.0142 191.99)"
+        ]
+      },
+      "teal-dark": {
+        "role": "accent",
+        "displayName": "teal-dark",
+        "canonical": "#08736f",
+        "tonalRamp": [
+          "oklch(15% 0.0297 190.51)",
+          "oklch(27% 0.0509 190.51)",
+          "oklch(38% 0.0721 190.51)",
+          "oklch(50% 0.0848 190.51)",
+          "oklch(62% 0.0848 190.51)",
+          "oklch(74% 0.0679 190.51)",
+          "oklch(85% 0.0424 190.51)",
+          "oklch(95% 0.0127 190.51)"
+        ]
+      },
+      "coral": {
+        "role": "primary",
+        "displayName": "coral",
+        "canonical": "#f44848",
+        "tonalRamp": [
+          "oklch(15% 0.0731 25.14)",
+          "oklch(27% 0.1253 25.14)",
+          "oklch(38% 0.1775 25.14)",
+          "oklch(50% 0.2088 25.14)",
+          "oklch(62% 0.2088 25.14)",
+          "oklch(74% 0.1670 25.14)",
+          "oklch(85% 0.1044 25.14)",
+          "oklch(95% 0.0313 25.14)"
         ]
       },
       "pink": {
         "role": "accent",
         "displayName": "pink",
-        "canonical": "#e59ca9",
+        "canonical": "#f0b0a7",
         "tonalRamp": [
-          "oklch(15% 0.0310 7.66)",
-          "oklch(27% 0.0531 7.66)",
-          "oklch(38% 0.0753 7.66)",
-          "oklch(50% 0.0886 7.66)",
-          "oklch(62% 0.0886 7.66)",
-          "oklch(74% 0.0709 7.66)",
-          "oklch(85% 0.0443 7.66)",
-          "oklch(95% 0.0133 7.66)"
+          "oklch(15% 0.0268 27.88)",
+          "oklch(27% 0.0459 27.88)",
+          "oklch(38% 0.0651 27.88)",
+          "oklch(50% 0.0766 27.88)",
+          "oklch(62% 0.0766 27.88)",
+          "oklch(74% 0.0612 27.88)",
+          "oklch(85% 0.0383 27.88)",
+          "oklch(95% 0.0115 27.88)"
         ]
       },
       "yellow": {
-        "role": "accent",
+        "role": "primary",
         "displayName": "yellow",
-        "canonical": "#edbd57",
+        "canonical": "#f8c51e",
         "tonalRamp": [
-          "oklch(15% 0.0458 83.78)",
-          "oklch(27% 0.0786 83.78)",
-          "oklch(38% 0.1113 83.78)",
-          "oklch(50% 0.1309 83.78)",
-          "oklch(62% 0.1309 83.78)",
-          "oklch(74% 0.1047 83.78)",
-          "oklch(85% 0.0655 83.78)",
-          "oklch(95% 0.0196 83.78)"
+          "oklch(15% 0.0586 89.02)",
+          "oklch(27% 0.1005 89.02)",
+          "oklch(38% 0.1424 89.02)",
+          "oklch(50% 0.1675 89.02)",
+          "oklch(62% 0.1675 89.02)",
+          "oklch(74% 0.1340 89.02)",
+          "oklch(85% 0.0837 89.02)",
+          "oklch(95% 0.0251 89.02)"
         ]
       },
       "paper": {
@@ -97,46 +142,46 @@
       "muted": {
         "role": "neutral",
         "displayName": "muted",
-        "canonical": "#705060",
+        "canonical": "#68434e",
         "tonalRamp": [
-          "oklch(15% 0.0171 347.68)",
-          "oklch(27% 0.0292 347.68)",
-          "oklch(38% 0.0414 347.68)",
-          "oklch(50% 0.0487 347.68)",
-          "oklch(62% 0.0487 347.68)",
-          "oklch(74% 0.0390 347.68)",
-          "oklch(85% 0.0244 347.68)",
-          "oklch(95% 0.0073 347.68)"
+          "oklch(15% 0.0187 0.25)",
+          "oklch(27% 0.0320 0.25)",
+          "oklch(38% 0.0454 0.25)",
+          "oklch(50% 0.0534 0.25)",
+          "oklch(62% 0.0534 0.25)",
+          "oklch(74% 0.0427 0.25)",
+          "oklch(85% 0.0267 0.25)",
+          "oklch(95% 0.0080 0.25)"
         ]
       },
       "line": {
         "role": "neutral",
         "displayName": "line",
-        "canonical": "#cdbca3",
+        "canonical": "#af8e79",
         "tonalRamp": [
-          "oklch(15% 0.0137 77.56)",
-          "oklch(27% 0.0235 77.56)",
-          "oklch(38% 0.0333 77.56)",
-          "oklch(50% 0.0392 77.56)",
-          "oklch(62% 0.0392 77.56)",
-          "oklch(74% 0.0314 77.56)",
-          "oklch(85% 0.0196 77.56)",
-          "oklch(95% 0.0059 77.56)"
+          "oklch(15% 0.0175 54.13)",
+          "oklch(27% 0.0301 54.13)",
+          "oklch(38% 0.0426 54.13)",
+          "oklch(50% 0.0501 54.13)",
+          "oklch(62% 0.0501 54.13)",
+          "oklch(74% 0.0401 54.13)",
+          "oklch(85% 0.0251 54.13)",
+          "oklch(95% 0.0075 54.13)"
         ]
       },
       "control-border": {
         "role": "neutral",
         "displayName": "control-border",
-        "canonical": "#ac8c8e",
+        "canonical": "#320a2a",
         "tonalRamp": [
-          "oklch(15% 0.0136 13.94)",
-          "oklch(27% 0.0234 13.94)",
-          "oklch(38% 0.0331 13.94)",
-          "oklch(50% 0.0389 13.94)",
-          "oklch(62% 0.0389 13.94)",
-          "oklch(74% 0.0312 13.94)",
-          "oklch(85% 0.0195 13.94)",
-          "oklch(95% 0.0058 13.94)"
+          "oklch(15% 0.0273 336.78)",
+          "oklch(27% 0.0467 336.78)",
+          "oklch(38% 0.0662 336.78)",
+          "oklch(50% 0.0779 336.78)",
+          "oklch(62% 0.0779 336.78)",
+          "oklch(74% 0.0623 336.78)",
+          "oklch(85% 0.0389 336.78)",
+          "oklch(95% 0.0117 336.78)"
         ]
       },
       "focus": {
@@ -169,19 +214,19 @@
           "oklch(95% 0.0223 15.43)"
         ]
       },
-      "wine-hover": {
+      "coral-hover": {
         "role": "accent",
-        "displayName": "wine-hover",
-        "canonical": "#50172d",
+        "displayName": "coral-hover",
+        "canonical": "#d92e35",
         "tonalRamp": [
-          "oklch(15% 0.0309 359.98)",
-          "oklch(27% 0.0529 359.98)",
-          "oklch(38% 0.0749 359.98)",
-          "oklch(50% 0.0882 359.98)",
-          "oklch(62% 0.0882 359.98)",
-          "oklch(74% 0.0705 359.98)",
-          "oklch(85% 0.0441 359.98)",
-          "oklch(95% 0.0132 359.98)"
+          "oklch(15% 0.0720 24.79)",
+          "oklch(27% 0.1235 24.79)",
+          "oklch(38% 0.1750 24.79)",
+          "oklch(50% 0.2058 24.79)",
+          "oklch(62% 0.2058 24.79)",
+          "oklch(74% 0.1647 24.79)",
+          "oklch(85% 0.1029 24.79)",
+          "oklch(95% 0.0309 24.79)"
         ]
       }
     },
@@ -192,7 +237,7 @@
       },
       "wordmark": {
         "displayName": "wordmark",
-        "purpose": "Marca compacta."
+        "purpose": "Marca sobre cartel coral, escala de tablero y edición compacta de 2rem."
       },
       "card-word": {
         "displayName": "card-word",
@@ -209,9 +254,19 @@
     },
     "shadows": [
       {
+        "name": "home-play",
+        "value": "0 calc(var(--u) * 13) 0 var(--ink)",
+        "purpose": "Sombra sólida de Jugar en inicio."
+      },
+      {
+        "name": "wordmark",
+        "value": "calc(var(--u) * 5) calc(var(--u) * 9) 0 var(--ink)",
+        "purpose": "Sombra de texto de marca."
+      },
+      {
         "name": "print-preview",
         "value": "0 8px 26px #3821340a",
-        "purpose": "Solo vista previa de planilla."
+        "purpose": "Vista previa de planilla."
       }
     ],
     "motion": [
@@ -234,8 +289,29 @@
       {
         "name": "short-game",
         "value": "(max-height: 740px) and (min-width: 361px)"
+      },
+      {
+        "name": "short-board",
+        "value": "(max-height: 680px)"
       }
-    ]
+    ],
+    "layout": {
+      "boardWidth": "min(100vw, calc(100svh * .666667), 1024px)",
+      "unit": "calc(var(--board-width) / 1024)",
+      "gameMaxWidth": "448px",
+      "drawerMaxWidth": "400px",
+      "compactHeaderHeight": "84px",
+      "shortCompactHeaderHeight": "72px",
+      "appMinHeight": "100vh; min-height: 100dvh",
+      "appDisplay": "flex",
+      "appFlexDirection": "column",
+      "mainMargin": "0 auto",
+      "mainFlexShrink": 0,
+      "footerMargin": "auto 0 0",
+      "footerWidth": "100%",
+      "footerFlexShrink": 0,
+      "footerBehavior": "Pie al fondo con contenido corto; flujo normal después del contenido largo, sin superposición. El error offline precede al pie, último elemento."
+    }
   },
   "components": [
     {
@@ -244,7 +320,7 @@
       "refersTo": "button-primary",
       "description": "Acción principal",
       "html": "<button class=\"ds-button-primary\">Jugar</button>",
-      "css": ".ds-button-primary{font-family:\"DM Sans\",sans-serif;color:#382134;background:#69243d;color:#fff0ce;border:1px solid transparent;border-radius:9px;padding:13px 22px;min-height:50px;font-weight:700;cursor:pointer}.ds-button-primary:hover{background:#50172d}.ds-button-primary:focus-visible{outline:3px solid #9e2f59;outline-offset:4px}.ds-button-primary:active{opacity:.9}.ds-button-primary:disabled{opacity:.45;cursor:not-allowed}"
+      "css": ".ds-button-primary{font-family:\"DM Sans\",sans-serif;color:#320a2a;background:#f44848;color:#fff0ce;border:3px solid #320a2a;border-radius:12px;padding:13px 22px;min-height:50px;font-size:1.25rem;font-weight:700;cursor:pointer}.ds-button-primary:hover{background:#d92e35}.ds-button-primary:focus-visible{outline:3px solid #9e2f59;outline-offset:4px}.ds-button-primary:active{opacity:.9}.ds-button-primary:disabled{opacity:.45;cursor:not-allowed}"
     },
     {
       "name": "Button secondary",
@@ -252,7 +328,7 @@
       "refersTo": "button-secondary",
       "description": "Acción secundaria",
       "html": "<button class=\"ds-button-secondary\">Jugar</button>",
-      "css": ".ds-button-secondary{font-family:\"DM Sans\",sans-serif;color:#382134;background:transparent;color:#382134;border:1px solid #ac8c8e;border-radius:9px;padding:13px 22px;min-height:50px;font-weight:700;cursor:pointer}.ds-button-secondary:hover{background:#f4e0b9}.ds-button-secondary:focus-visible{outline:3px solid #9e2f59;outline-offset:4px}.ds-button-secondary:active{opacity:.9}.ds-button-secondary:disabled{opacity:.45;cursor:not-allowed}"
+      "css": ".ds-button-secondary{font-family:\"DM Sans\",sans-serif;color:#320a2a;background:#f8c51e;color:#320a2a;border:3px solid #320a2a;border-radius:12px;padding:13px 22px;min-height:50px;font-weight:700;cursor:pointer}.ds-button-secondary:hover{background:#ffda57}.ds-button-secondary:focus-visible{outline:3px solid #9e2f59;outline-offset:4px}.ds-button-secondary:active{opacity:.9}.ds-button-secondary:disabled{opacity:.45;cursor:not-allowed}"
     },
     {
       "name": "Duration",
@@ -260,7 +336,7 @@
       "refersTo": "duration-control",
       "description": "Duración numérica con unidad visible.",
       "html": "<label class=\"ds-duration\">Tiempo por ronda <span><input aria-label=\"Segundos por ronda\" type=\"number\" min=\"10\" max=\"600\" value=\"60\"> seg</span></label>",
-      "css": ".ds-duration{font-family:\"DM Sans\",sans-serif;color:#382134;display:flex;gap:20px;align-items:center;font-size:.9rem;font-weight:600}.ds-duration span{background:#fff9ed;border:1px solid #ac8c8e;border-radius:9px;padding:10px;font-size:.8rem;color:#705060}.ds-duration input{font:700 1rem \"DM Sans\",sans-serif;width:55px;background:transparent;border:0;color:#382134;text-align:right}.ds-duration input:focus-visible{outline:3px solid #9e2f59;outline-offset:4px}.ds-duration input:hover{background:#fff0ce}.ds-duration input:active{background:#fff0ce}"
+      "css": ".ds-duration{font-family:\"DM Sans\",sans-serif;color:#320a2a;display:flex;gap:20px;align-items:center;font-size:.9rem;font-weight:600}.ds-duration span{background:#fff9ed;border:2px solid #320a2a;border-radius:15px;padding:10px;font-size:.8rem;color:#68434e}.ds-duration input{font:700 1.5rem \"DM Sans\",sans-serif;width:70px;min-height:34px;background:transparent;border:0;color:#320a2a;text-align:right}.ds-duration input:focus-visible{outline:3px solid #9e2f59;outline-offset:4px}.ds-duration input:hover{background:#fff0ce}.ds-duration input:active{background:#fff0ce}"
     },
     {
       "name": "Paper card",
@@ -268,7 +344,7 @@
       "refersTo": "playing-card",
       "description": "Carta tipográfica; placa opcional.",
       "html": "<section class=\"ds-card\"><small>Un poco de todo</small><h1>Paciencia</h1></section>",
-      "css": ".ds-card{font-family:\"DM Sans\",sans-serif;color:#382134;position:relative;box-sizing:border-box;width:100%;max-width:330px;min-height:330px;padding:38px 26px 30px;border:2px solid #69243d;border-radius:14px;background:#fff9ed;color:#69243d;display:flex;align-items:center;justify-content:center}.ds-card:before{content:\"\";position:absolute;inset:7px;border:1px solid #cdbca3;border-radius:7px;pointer-events:none}.ds-card small{position:absolute;top:19px;left:20px;right:20px;text-align:center;color:#705060;font-size:.65rem}.ds-card h1{font:800 clamp(2.3rem,8vw,3.4rem)/1.1 Fraunces,Georgia,serif;letter-spacing:-.035em;overflow-wrap:anywhere;max-width:100%;text-align:center}"
+      "css": ".ds-card{font-family:\"DM Sans\",sans-serif;color:#320a2a;position:relative;box-sizing:border-box;width:100%;max-width:330px;min-height:330px;padding:38px 26px 30px;border:3px solid #320a2a;border-radius:14px;background:#fff9ed;color:#320a2a;display:flex;align-items:center;justify-content:center}.ds-card:before{content:\"\";position:absolute;inset:7px;border:1px solid #088683;border-radius:7px;pointer-events:none}.ds-card small{position:absolute;top:19px;left:20px;right:20px;text-align:center;color:#320a2a;font-size:.7rem}.ds-card h1{font:800 clamp(2.3rem,8vw,3.4rem)/1.1 Fraunces,Georgia,serif;letter-spacing:-.035em;overflow-wrap:anywhere;max-width:100%;text-align:center}"
     },
     {
       "name": "Category row",
@@ -276,15 +352,15 @@
       "refersTo": "category-drawer",
       "description": "Selección nativa dentro del panel lateral.",
       "html": "<label class=\"ds-category\"><input type=\"checkbox\" checked>Un poco de todo</label>",
-      "css": ".ds-category{font-family:\"DM Sans\",sans-serif;color:#382134;display:flex;gap:12px;align-items:center;min-height:52px;border-bottom:1px solid #cdbca3;font-size:.9rem;background:#fff0ce;cursor:pointer}.ds-category input{width:19px;height:19px;accent-color:#69243d;margin:0 3px}.ds-category input:focus-visible{outline:3px solid #9e2f59;outline-offset:4px}.ds-category:hover{background:#f4e0b9}.ds-category:active{background:#f4e0b9}"
+      "css": ".ds-category{font-family:\"DM Sans\",sans-serif;color:#320a2a;display:flex;gap:12px;align-items:center;min-height:52px;border-bottom:1px solid #af8e79;font-size:.9rem;background:#fff0ce;cursor:pointer}.ds-category input{width:19px;height:19px;accent-color:#08736f;margin:0 3px}.ds-category input:focus-visible{outline:3px solid #9e2f59;outline-offset:4px}.ds-category:hover{background:#f4e0b9}.ds-category:active{background:#f4e0b9}"
     },
     {
       "name": "Compact action",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Configurar o cambiar carta.",
+      "description": "Configurar mostaza, con borde de tinta; las acciones del juego conservan su edición compacta.",
       "html": "<button class=\"ds-compact\">Configurar →</button>",
-      "css": ".ds-compact{font-family:\"DM Sans\",sans-serif;color:#382134;display:inline-flex;align-items:center;min-height:44px;border:0;border-radius:7px;background:transparent;color:#69243d;padding:8px;font-size:.8rem;font-weight:700;cursor:pointer}.ds-compact:hover{background:#69243d0c}.ds-compact:focus-visible{outline:3px solid #9e2f59;outline-offset:4px}.ds-compact:active{background:#69243d0c}.ds-compact:disabled{opacity:.45;cursor:not-allowed}"
+      "css": ".ds-compact{font-family:\"DM Sans\",sans-serif;color:#320a2a;display:inline-flex;align-items:center;min-height:44px;border:2px solid #320a2a;border-radius:12px;background:#f8c51e;color:#320a2a;padding:8px;font-size:.8rem;font-weight:700;cursor:pointer}.ds-compact:hover{background:#ffda57}.ds-compact:focus-visible{outline:3px solid #9e2f59;outline-offset:4px}.ds-compact:active{background:#ffda57}.ds-compact:disabled{opacity:.45;cursor:not-allowed}"
     },
     {
       "name": "App options",
@@ -292,32 +368,39 @@
       "refersTo": "button-secondary",
       "description": "Estado offline e instalación en details.",
       "html": "<details class=\"ds-tools\"><summary>Opciones de la app</summary><p>Lista para jugar sin conexión</p><button>Instalar app</button></details>",
-      "css": ".ds-tools{font-family:\"DM Sans\",sans-serif;color:#382134;background:#fff9ed;border:1px solid #ac8c8e;border-radius:12px;padding:16px;font-size:.8rem}.ds-tools summary{min-height:44px;cursor:pointer}.ds-tools button{font:700 .8rem \"DM Sans\",sans-serif;border:0;background:transparent;min-height:44px;padding:8px 0;cursor:pointer}.ds-tools summary:hover,.ds-tools button:hover{background:#69243d0c}.ds-tools summary:focus-visible{outline:3px solid #9e2f59;outline-offset:4px}.ds-tools button:focus-visible{outline:3px solid #9e2f59;outline-offset:4px}.ds-tools button:active{opacity:.9}"
+      "css": ".ds-tools{font-family:\"DM Sans\",sans-serif;color:#320a2a;background:#fff9ed;border:1px solid #320a2a;border-radius:12px;padding:16px;font-size:.8rem}.ds-tools summary{min-height:44px;cursor:pointer}.ds-tools button{font:700 .8rem \"DM Sans\",sans-serif;border:0;background:transparent;min-height:44px;padding:8px 0;cursor:pointer}.ds-tools summary:hover,.ds-tools button:hover{background:#320a2a0c}.ds-tools summary:focus-visible{outline:3px solid #9e2f59;outline-offset:4px}.ds-tools button:focus-visible{outline:3px solid #9e2f59;outline-offset:4px}.ds-tools button:active{opacity:.9}"
+    },
+    {
+      "name": "Speech label",
+      "kind": "custom",
+      "description": "Rótulo verde de la preparación.",
+      "html": "<h2 class=\"ds-speech\"><span>Categorías</span></h2>",
+      "css": ".ds-speech{position:relative;display:inline-block;background:#088683;color:#fff0ce;border:3px solid #320a2a;padding:8px 20px;font:800 1.8rem/1.05 Fraunces,Georgia,serif;letter-spacing:-.035em;transform:skew(-8deg,-2deg);margin:0 0 24px}.ds-speech span{display:block;transform:skewX(8deg)}.ds-speech:after{content:\"\";position:absolute;left:2%;bottom:-13px;border-top:14px solid #320a2a;border-right:14px solid transparent}"
     }
   ],
   "narrative": {
-    "northStar": "Diva retro, juego claro",
-    "overview": "La identidad confirmada de OfCourse es vintage bizarra argentina: humor de diva televisiva, desparpajo y glamour exagerado, con Moria como referencia explícita. El nombre se escribe junto, con O y C mayúsculas; «Coincidir suma» acompaña la marca de forma sutil.\n\nEl celular es el mazo de una juntada alrededor de una mesa. La carta de papel y el reloj concentran la atención; la preparación se resuelve con categorías, duración y una acción. La expresión teatral vive en Fraunces, el ícono y las placas vectoriales, con controles claros y poco ruido visual.",
+    "northStar": "Imprenta party",
+    "overview": "OfCourse adopta la dirección Imprenta party elegida por el usuario: tapa de juego de mesa retro argentino, grandes bloques de color, globos de imprenta, marcos de tinta y una diva propia. Verde petróleo, coral, mostaza y crema intensifican su origen vintage bizarro argentino. El nombre se escribe junto, con O y C mayúsculas; «Coincidir suma» acompaña la marca en un globo mostaza más pequeño.\n\nLa teatralidad se concentra en la cabecera y la preparación. Categorías, duración y Jugar siguen siendo controles reales, accesibles y directos. Durante la ronda, la cabecera se reduce y la carta de papel con reloj debajo recupera el protagonismo; las respuestas y los puntajes siguen en papel.",
     "keyCharacteristics": [
-      "Crema y vino con carta de papel claro.",
-      "Una columna para preparar y jugar, también en escritorio.",
-      "Reloj debajo de la carta y avance manual.",
-      "Ilustraciones vectoriales propias, exactas y disponibles offline."
+      "Cabecera verde de borde a borde, cartel coral inclinado y diva sobre sello crema.",
+      "Fraunces de gran tamaño, contornos de tinta y mostaza para acciones secundarias.",
+      "Preparación en una columna con escala de tablero adaptable.",
+      "Carta de papel y reloj debajo, con cabecera compacta durante el juego."
     ],
     "rules": [],
     "dos": [
-      "Do conservar la carta visible al vencer el reloj para comparar y puntuar en papel.",
-      "Do usar selección nativa con marca de verificación y errores junto al control.",
-      "Do mantener foco visible de 3px, controles principales de al menos 50px y acciones compactas de 44px.",
-      "Do conservar la identidad de diva retro en marca, tipografía e ilustraciones, con «Coincidir suma» discreto.",
+      "Do conservar el verde petróleo, coral y mostaza como bloques visibles de la dirección Imprenta party.",
+      "Do reducir la cabecera a 84px durante el juego y a 72px en pantallas de hasta 680px de alto.",
+      "Do mantener la carta visible al vencer el reloj para comparar y puntuar en papel.",
+      "Do usar selección nativa, foco visible de 3px y errores persistentes junto al control.",
       "Do comprobar la caché antes de anunciar disponibilidad offline y ofrecer actualizaciones fuera de partidas."
     ],
     "donts": [
-      "Don't reintroducir un hero, cartel decorativo o dos columnas en el inicio.",
-      "Don't convertir la carta de papel en una superficie vino ni agregar decoración que compita con la consigna.",
+      "Don't volver a una cabecera neutra o reducir la identidad a pequeños acentos de color.",
+      "Don't usar el boceto aprobado como fondo de una interfaz falsa ni rasterizar los controles.",
+      "Don't convertir la carta de papel en un bloque oscuro ni competir con la consigna durante la ronda.",
       "Don't ocultar errores en mensajes efímeros ni depender solo del color para comunicar selección.",
-      "Don't agregar respuestas o puntajes digitales ni mostrar contenido del catálogo o IA como HTML.",
-      "Don't generar imágenes durante la partida ni ilustrar asociaciones que sugieran respuestas."
+      "Don't agregar respuestas o puntajes digitales ni generar imágenes durante la partida."
     ]
   }
 }
