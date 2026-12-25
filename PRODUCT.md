@@ -82,3 +82,10 @@ Detalles en `docs/ARQUITECTURA.md`, `docs/PLAN.md` y `docs/GUIA_DESPLIEGUE.md`.
 El catálogo tiene 200 tarjetas en 9 categorías, incluyendo 40 personajes argentinos como Messi, Maradona, Fangio, Colapinto, Minguito, Francella, Susana Giménez y Mirtha Legrand.
 
 Cada ronda tiene «Cambiar tarjeta» arriba de la consigna. Solo funciona con el cronómetro detenido (antes de empezar o al terminar). Mantiene la ronda, prepara el tiempo completo y evita reutilizar tarjetas mostradas, descartadas o reservadas para otras rondas. La reserva usa las categorías elegidas y se guarda con la partida; funciona offline. La IA prepara una tanda de 12 consignas para contar con recambios de la temática propia.
+
+
+## Pantalla encendida durante el cronómetro
+
+La app solicita Screen Wake Lock mientras corre una ronda y la página está visible. Lo libera al terminar, salir de la partida, ocultar la app o abandonar la página. Al volver a una ronda vigente o restaurarla después de recargar, vuelve a solicitar el bloqueo. Nunca prolonga una ronda vencida.
+
+El estado se informa junto al juego: confirmación de pantalla encendida o aviso si el navegador/sistema no admite la solicitud. Requiere un contexto seguro (HTTPS o localhost); el sistema puede rechazarlo por sus políticas de energía. No se modifican los ajustes globales del celular.

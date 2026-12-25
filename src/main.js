@@ -1,4 +1,5 @@
 import "./style.css";
+import { createScreenWakeLock } from "./screen-wake-lock.js";
 import {
   createDeck,
   normalizeWord,
@@ -61,6 +62,37 @@ let aiBusy = false;
 let mode = "classic";
 let finishCards = [];
 let view = location.hash.slice(1) || "home";
+let screenWakeStatus = "idle";
+const screenWakeLock = createScreenWakeLock({
+  request: navigator.wakeLock
+    ? (type) => navigator.wakeLock.request(type)
+    : undefined,
+  isVisible: () => document.visibilityState === "visible",
+  onChange(status) {
+    screenWakeStatus = status;
+    updateScreenWakeStatus();
+  },
+});
+function syncScreenWakeLock() {
+  void screenWakeLock.setActive(
+    session?.phase === "running" && remainingSeconds(session.deadline) > 0,
+  );
+}
+function screenWakeMessage() {
+  if (session?.phase !== "running") return "";
+  if (screenWakeStatus === "active")
+    return "La pantalla se mantiene encendida durante esta ronda.";
+  if (screenWakeStatus === "unavailable")
+    return "Este navegador no pudo mantener la pantalla encendida automáticamente.";
+  return "";
+}
+function updateScreenWakeStatus() {
+  const node = document.querySelector("#screen-wake-status");
+  if (!node) return;
+  const message = screenWakeMessage();
+  node.textContent = message;
+  node.hidden = !message;
+}
 const persistSession = () => write("ofcourse-session", session);
 function durationValue() {
   return Number.isInteger(prefs.duration) &&
@@ -133,7 +165,7 @@ function game() {
   <section class="playing-card" aria-label="Tarjeta de la ronda"><span class="card-category">${escape(card.category)}</span><h1 class="card-word" tabindex="-1">${escape(card.word)}</h1><p class="card-rule">6 respuestas · una palabra por respuesta</p></section>
   <div class="timer-panel"><span class="timer" id="countdown" role="timer" aria-label="Tiempo restante" aria-live="off">${formatTime(seconds)}</span><div class="timer-info"><strong id="timer-title">${expired ? "¡Tiempo, mi amor!" : session.phase === "ready" ? "¿Todo el mundo listo?" : "Pensá. Escribí. Coincidí."}</strong><span>${expired ? "Lápices abajo. Comparen lo que pusieron." : session.phase === "ready" ? "Arrancamos cuando ustedes digan." : "Sin pistas y sin espiar el papel de al lado."}</span></div></div>
   <div class="game-actions">${session.phase === "ready" ? `<button id="start-timer" class="button button-primary button-wide">${icon("play")}Iniciar tiempo</button>` : expired ? `<button id="next-round" class="button button-primary button-wide">${session.round === 2 ? "Terminar partida" : "Siguiente ronda"}${icon("arrow")}</button>` : '<p class="note">El tiempo está corriendo. Escriban en papel.</p>'}</div>
-  <p class="game-hint">${expired ? "Por cada palabra, anotá 1 punto por cada otra persona que coincidió con vos. Avancen después de sumar." : "No vale la palabra de la tarjeta ni sus derivados. Si sale Luna, lunar no vale."}</p><div id="game-announcement" role="status" class="fine-print"></div></main>`;
+  <p class="game-hint">${expired ? "Por cada palabra, anotá 1 punto por cada otra persona que coincidió con vos. Avancen después de sumar." : "No vale la palabra de la tarjeta ni sus derivados. Si sale Luna, lunar no vale."}</p><p id="screen-wake-status" class="fine-print" role="status" ${screenWakeMessage() ? "" : "hidden"}>${escape(screenWakeMessage())}</p><div id="game-announcement" role="status" class="fine-print"></div></main>`;
 }
 function rules() {
   return `<main id="main" class="content read-content">${back()}<h1 tabindex="-1">Coincidir suma.<br>Así de simple.</h1><p>Acá gana quien piensa como el resto. Un celular compartido, papel y lápiz para cada persona, y ganas de descubrir qué tienen en la cabeza.</p>
@@ -174,6 +206,7 @@ function render(focus = true) {
             : home(),
   );
   bind();
+  syncScreenWakeLock();
   if (focus) {
     document.querySelector("main h1")?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -385,15 +418,35 @@ function tick() {
   if (seconds === 0) {
     session.phase = "expired";
     persistSession();
+    syncScreenWakeLock();
     if (view === "game") {
       render(false);
-      document.querySelector("#game-announcement").textContent =
-        "Terminó el tiempo. Dejen de escribir y comparen sus respuestas.";
+      const announcement = document.querySelector("#game-announcement");
+      if (announcement)
+        announcement.textContent =
+          "Terminó el tiempo. Dejen de escribir y comparen sus respuestas.";
     }
   }
 }
 setInterval(tick, 250);
-document.addEventListener("visibilitychange", tick);
+document.addEventListener("visibilitychange", () => {
+  tick();
+  syncScreenWakeLock();
+  void screenWakeLock.refresh();
+});
+window.addEventListener("focus", () => {
+  tick();
+  syncScreenWakeLock();
+  void screenWakeLock.refresh();
+});
+window.addEventListener("pagehide", () => {
+  void screenWakeLock.suspend();
+});
+window.addEventListener("pageshow", () => {
+  tick();
+  syncScreenWakeLock();
+  void screenWakeLock.resume();
+});
 window.addEventListener("hashchange", () => {
   view = location.hash.slice(1) || "home";
   tick();

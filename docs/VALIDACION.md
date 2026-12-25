@@ -47,3 +47,10 @@ Entrada local: `https://192.168.1.59/ofcourse/`. Se verificaron HTTPS con la CA 
 Se probó una generación real de 12 consignas con `mistral:latest` (34 segundos en la prueba inicial en frío), y una partida desde la interfaz con temática propia y recambio de tarjeta. Se mantiene Mistral como modelo inicial. Una prueba con `gemma3:12b` devolvió error del servicio y no se eligió. Para estas consignas se limita el contexto de Ollama a 4096 tokens y se solicita explícitamente pertinencia temática y español local.
 
 El usuario autorizó expresamente crear el repositorio privado, un token `read:repository`, el secreto de Actions y el despliegue automático. La copia pública sigue sin IA; la conexión de Mercurio es exclusivamente local. La vista temporal de este equipo usa un túnel SSH en `http://127.0.0.1:8098/ofcourse/`. En otros dispositivos, el sitio HTTPS requiere confianza en la CA interna.
+
+
+## Corrección de apagado de pantalla durante la ronda
+
+Se incorporó Screen Wake Lock con adquisición al iniciar o restaurar un cronómetro vigente, liberación al vencer/salir/ocultar la página y recuperación al volver visible. Las solicitudes se serializan para liberar permisos tardíos y evitar bucles ante rechazos. La app informa si el bloqueo está activo o no disponible.
+
+Verificación: 20 pruebas de lógica/API y 14 de navegador aprobadas. Los casos de Wake Lock simulan concesión, rechazo, falta de soporte, cambio de visibilidad, restauración, fin de ronda y solicitudes pendientes. También se revisó la captura móvil con el estado activo. La comprobación automática verifica el ciclo de vida de la API; el apagado físico de un teléfono no se midió desde este entorno.
