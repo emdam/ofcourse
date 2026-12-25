@@ -72,6 +72,6 @@ IA opcional y configurable: categoría personalizada enviada a un servicio Node.
 
 Planilla PDF A4 blanco y negro, dos planillas por hoja, tres rondas de seis palabras y puntaje junto a cada una. Alternativa de copiarla a mano.
 
-Gitea principal y copia sincronizada a GitHub. GitHub Pages para compartir la edición clásica; copia local y servicio IA en Mercurio mediante Docker/Caddy. Publicación y conexión real al modelo pendientes de configuración y validación.
+Gitea principal y copia sincronizada a GitHub. GitHub Pages para compartir la edición clásica; copia local y servicio IA en Mercurio mediante Docker/Caddy. Edición pública desplegada en `https://emdam.github.io/ofcourse/` desde el repositorio `emdam/ofcourse`. La sincronización con Gitea, el despliegue en Mercurio y la conexión real al modelo siguen pendientes de configuración y validación.
 
 Detalles en `docs/ARQUITECTURA.md`, `docs/PLAN.md` y `docs/GUIA_DESPLIEGUE.md`.

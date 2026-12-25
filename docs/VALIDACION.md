@@ -15,10 +15,18 @@ Fecha: 25 de diciembre de 2026.
 
 ## Límites de la verificación
 
-La prueba offline fue en Chrome automatizado; falta instalar y probar la app en el teléfono físico del usuario. Ollama se probó contra un servidor simulado para verificar el contrato HTTP. No se hizo inferencia real contra Mercurio, un proveedor compatible ni Bedrock. Los repositorios, la sincronización y los workflows remotos se prepararon, pero todavía no se ejecutaron en Gitea/GitHub.
+La prueba offline fue en Chrome automatizado; falta instalar y probar la app en el teléfono físico del usuario. Ollama se probó contra un servidor simulado para verificar el contrato HTTP. No se hizo inferencia real contra Mercurio, un proveedor compatible ni Bedrock. Al cerrar la primera versión local, los repositorios y workflows remotos estaban pendientes. La publicación posterior en GitHub se registra debajo; Gitea y Mercurio siguen pendientes.
 
 El servicio de captura auxiliar de Impeccable confirmó título y acción principal visibles y accionables en móvil/escritorio, pero quedó esperando después de guardar las capturas y se cerró. La revisión visual se completó con capturas de las pruebas de Chrome y con el revisor independiente.
 
 ## Revisión final
 
 El revisor de diseño pidió corregir dos ajustes visuales y la atribución de la composición en el contrato. Se corrigieron, se regeneraron las capturas y el Verdict Pass dio `ship` para las correcciones evaluadas, sin regresiones visibles. La documentación conserva la identidad original y registra los tokens implementados. La advertencia automática sobre Fraunces se mantuvo como elección deliberada para el brief retro.
+
+## Publicación en GitHub Pages
+
+El 25 de diciembre de 2026 se creó el repositorio público `https://github.com/emdam/ofcourse` y se publicó `https://emdam.github.io/ofcourse/`. Remoto local: `github`. Rama: `master`. Pages usa GitHub Actions y permite desplegar únicamente esa rama.
+
+El workflow pasó pruebas, build y despliegue. La selección inicial de rama del entorno Pages apuntaba a `main`; se corrigió a `master` conservando la restricción por rama y se reejecutó correctamente.
+
+Verificación pública: pantalla inicial y categorías visibles, ronda de 10 segundos completada sin avance automático, indicador «Lista para jugar sin conexión», y HTTP 200 para HTML, CSS, JavaScript, manifest, íconos, catálogo, PDF y service worker. La configuración pública mantiene IA desactivada. No se desplegó Mercurio ni se configuró aún la réplica de Gitea.

@@ -32,4 +32,4 @@ Se prueban contrato, validación, autenticación y manejo de errores con un prov
 
 ## Estado de entrega
 
-Etapas 1 a 6 completadas para la primera versión local. Etapa 7 preparada con Docker, Compose, workflows y guía; ejecución remota pendiente. Revisión visual: correcciones finales aprobadas por el revisor independiente. El detalle de las comprobaciones y sus límites está en `docs/VALIDACION.md`.
+Etapas 1 a 6 completadas para la primera versión local. Etapa 7 completada para GitHub Pages: repositorio público y despliegue automático verificado. Docker, Compose y guía preparados para Mercurio; la sincronización con Gitea y la ejecución local en el servidor siguen pendientes. Revisión visual: correcciones finales aprobadas por el revisor independiente. El detalle de las comprobaciones y sus límites está en `docs/VALIDACION.md`.
