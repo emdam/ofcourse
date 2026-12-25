@@ -1,6 +1,6 @@
 # Publicación y operación
 
-Todavía no hay repositorios remotos creados ni despliegues. Los archivos de infraestructura son una preparación revisable.
+GitHub configurado: repositorio público `emdam/ofcourse`, remoto local `github`, y Pages mediante GitHub Actions en `https://emdam.github.io/ofcourse/`. La integración de Gitea y Mercurio todavía está pendiente. Los archivos de infraestructura local son una preparación revisable.
 
 ## Desarrollo
 
@@ -8,7 +8,7 @@ Usar Node.js 24 LTS. Ejecutar `npm ci`, `npm run dev`. Para probar offline usar 
 
 ## GitHub Pages
 
-Crear repositorio y sincronizar desde Gitea después de revisar el código. En GitHub, Settings > Pages > Source: GitHub Actions. `.github/workflows/pages.yml` construye con el prefijo informado por Pages. La configuración pública tiene IA desactivada. GitHub Free requiere repositorio público para Pages. No subir `.env` ni claves. Revisar también la visibilidad deseada del código y los activos de marca.
+El repositorio público ya está creado y Pages tiene GitHub Actions como origen. Los pushes a `master` o `main` ejecutan pruebas, construyen y publican. La sincronización desde Gitea se configurará en la siguiente etapa. `.github/workflows/pages.yml` construye con el prefijo informado por Pages. La configuración pública tiene IA desactivada. GitHub Free requiere repositorio público para Pages. No subir `.env` ni claves. Revisar también la visibilidad deseada del código y los activos de marca.
 
 ## Mercurio
 
