@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import {
   chooseCards,
+  createDeck,
+  replaceCurrentCard,
   normalizeWord,
   remainingSeconds,
   validSession,
@@ -13,11 +15,22 @@ const catalog = JSON.parse(
     "utf8",
   ),
 );
-test("el catálogo original contiene 160 consignas únicas y categorías utilizables", () => {
-  assert.equal(catalog.categories.length, 8);
+test("el catálogo contiene 200 consignas únicas y la categoría de personajes argentinos", () => {
+  assert.equal(catalog.categories.length, 9);
   const words = catalog.categories.flatMap((c) => c.cards);
-  assert.equal(words.length, 160);
-  assert.equal(new Set(words.map(normalizeWord)).size, 160);
+  assert.equal(words.length, 200);
+  assert.equal(new Set(words.map(normalizeWord)).size, 200);
+  const characters = catalog.categories.find(
+    (c) => c.id === "personajes-argentinos",
+  );
+  assert.equal(characters.cards.length, 40);
+  for (const name of [
+    "Lionel Messi",
+    "Minguito",
+    "Guillermo Francella",
+    "Mirtha Legrand",
+  ])
+    assert.ok(characters.cards.includes(name));
   for (const c of catalog.categories) {
     assert.ok(c.cards.length >= 3);
     assert.ok(c.cards.every((w) => typeof w === "string" && w.trim()));
@@ -54,4 +67,46 @@ test("se descartan partidas guardadas corruptas o sin fecha de fin", () => {
   assert.equal(validSession({ ...game, round: 4 }), false);
   assert.equal(validSession({ ...game, duration: 0 }), false);
   assert.equal(validSession(null), false);
+});
+
+test("cambiar tarjeta respeta la ronda y agota la reserva sin repetir ni tocar las rondas futuras", () => {
+  const deck = createDeck(catalog.categories, ["personajes-argentinos"]);
+  let game = {
+    cards: deck.slice(0, 3),
+    remainingCards: deck.slice(3),
+    round: 0,
+    duration: 60,
+    phase: "expired",
+    deadline: 10,
+  };
+  const seen = new Set(game.cards.map((c) => normalizeWord(c.word)));
+  const future = game.cards.slice(1);
+  while (game.remainingCards.length) {
+    game = replaceCurrentCard(game);
+    const card = game.cards[0];
+    assert.equal(card.category, "Personajes argentinos");
+    assert.equal(seen.has(normalizeWord(card.word)), false);
+    seen.add(normalizeWord(card.word));
+    assert.equal(game.round, 0);
+    assert.equal(game.phase, "ready");
+    assert.equal(game.deadline, null);
+    assert.equal(game.duration, 60);
+    assert.deepEqual(game.cards.slice(1), future);
+  }
+  assert.equal(seen.size, 40);
+  assert.throws(() => replaceCurrentCard(game), /No quedan tarjetas/);
+});
+test("no se puede cambiar una tarjeta mientras el cronómetro corre", () => {
+  const deck = createDeck(catalog.categories, ["personajes-argentinos"]);
+  const game = {
+    cards: deck.slice(0, 3),
+    remainingCards: deck.slice(3),
+    round: 1,
+    duration: 60,
+    phase: "running",
+    deadline: Date.now() + 10000,
+  };
+  const before = JSON.stringify(game);
+  assert.throws(() => replaceCurrentCard(game), /termine el tiempo/);
+  assert.equal(JSON.stringify(game), before);
 });

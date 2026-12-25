@@ -25,6 +25,10 @@ Sumar la mayor cantidad de puntos escribiendo palabras que también hayan elegid
 5. Lean las respuestas y comparen las coincidencias.
 6. Anoten los puntos al lado de cada palabra y sumen el total de la ronda.
 
+## Cambiar una tarjeta
+
+El botón «Cambiar tarjeta» aparece arriba de la consigna. Pueden usarlo antes de iniciar el tiempo o después de que termine; está deshabilitado mientras corre el cronómetro. Conserva el número de ronda y prepara otra vez la duración completa. Si ya habían escrito, descarten esas respuestas y jueguen nuevamente esa misma ronda. Las tarjetas descartadas no se repiten durante la partida. Si se agota la reserva, pueden continuar con la tarjeta actual.
+
 ## Respuestas permitidas
 
 - Una sola palabra por respuesta. No se permiten frases ni expresiones de varias palabras.

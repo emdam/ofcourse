@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "categories": [
     {
       "id": "de-aca",
@@ -207,6 +207,52 @@
         "Equilibrio",
         "Caos",
         "Descanso"
+      ]
+    },
+    {
+      "id": "personajes-argentinos",
+      "name": "Personajes argentinos",
+      "cards": [
+        "Lionel Messi",
+        "Diego Maradona",
+        "Juan Manuel Fangio",
+        "Franco Colapinto",
+        "Minguito",
+        "Guillermo Francella",
+        "Susana Giménez",
+        "Mirtha Legrand",
+        "Moria Casán",
+        "Ricardo Darín",
+        "Manu Ginóbili",
+        "Dibu Martínez",
+        "Gabriela Sabatini",
+        "Luciana Aymar",
+        "Juan Martín del Potro",
+        "Lionel Scaloni",
+        "Carlos Gardel",
+        "Sandro",
+        "Mercedes Sosa",
+        "Charly García",
+        "Luis Alberto Spinetta",
+        "Fito Páez",
+        "Gustavo Cerati",
+        "Tita Merello",
+        "Tato Bores",
+        "Niní Marshall",
+        "Quino",
+        "Mafalda",
+        "Diego Capusotto",
+        "Adrián Suar",
+        "Marcelo Tinelli",
+        "Florencia Peña",
+        "Lali Espósito",
+        "Tini Stoessel",
+        "Bizarrap",
+        "Duki",
+        "María Elena Walsh",
+        "René Favaloro",
+        "Astor Piazzolla",
+        "Roberto Fontanarrosa"
       ]
     }
   ]

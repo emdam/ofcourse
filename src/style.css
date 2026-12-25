@@ -525,6 +525,17 @@ a svg {
   overflow: hidden;
   animation: deal 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
+.card-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: -8px 0 12px;
+}
+.change-card {
+  min-height: 44px;
+  padding: 9px 14px;
+  gap: 7px;
+  font-size: 0.8rem;
+}
 .playing-card:before {
   content: "";
   position: absolute;

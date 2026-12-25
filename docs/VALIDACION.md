@@ -30,3 +30,9 @@ El 25 de diciembre de 2026 se creó el repositorio público `https://github.com/
 El workflow pasó pruebas, build y despliegue. La selección inicial de rama del entorno Pages apuntaba a `main`; se corrigió a `master` conservando la restricción por rama y se reejecutó correctamente.
 
 Verificación pública: pantalla inicial y categorías visibles, ronda de 10 segundos completada sin avance automático, indicador «Lista para jugar sin conexión», y HTTP 200 para HTML, CSS, JavaScript, manifest, íconos, catálogo, PDF y service worker. La configuración pública mantiene IA desactivada. No se desplegó Mercurio ni se configuró aún la réplica de Gitea.
+
+## Ampliación: personajes argentinos y recambio de tarjetas
+
+Catálogo ampliado a 200 tarjetas en 9 categorías, incluyendo 40 personajes argentinos. Minguito fue confirmado por el usuario. El recambio mantiene la ronda y la duración, está bloqueado durante la cuenta regresiva y evita repetir tarjetas mostradas, descartadas o reservadas para otras rondas. La reserva se conserva al recargar y funciona offline. Las partidas clásicas guardadas por la versión anterior recuperan una reserva compatible al abrirse.
+
+La revisión visual acotada dio `ship`: objetivo táctil de 44 px, botón encima de la tarjeta y nombres legibles en móvil/escritorio. Pruebas de lógica/API y navegador verifican catálogo, agotamiento de reserva, bloqueo, persistencia, recambio offline y modo IA con reserva generada.

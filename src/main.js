@@ -1,5 +1,11 @@
 import "./style.css";
-import { chooseCards, remainingSeconds, validSession } from "./game.js";
+import {
+  createDeck,
+  normalizeWord,
+  replaceCurrentCard,
+  remainingSeconds,
+  validSession,
+} from "./game.js";
 
 const base = import.meta.env.BASE_URL;
 const app = document.querySelector("#app");
@@ -19,6 +25,8 @@ const icons = {
   pencil: '<path d="m15 4 5 5M4 20l5-1L20 8a2.2 2.2 0 0 0-5-5L4 14Z"/>',
   download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
   play: '<path d="m9 5 11 7-11 7Z"/>',
+  refresh:
+    '<path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 7a7 7 0 0 1 11-2l3 7M4 12l3 7a7 7 0 0 0 11-2"/>',
 };
 const icon = (name) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.check}</svg>`;
@@ -121,6 +129,7 @@ function game() {
         : remainingSeconds(session.deadline);
   const expired = session.phase === "expired";
   return `<main id="main" class="content game-content ${expired ? "time-up" : ""}"><div class="game-topline"><span>Ronda ${session.round + 1} de 3</span><div class="round-dots" aria-hidden="true">${[0, 1, 2].map((n) => `<i class="${n <= session.round ? "active" : ""}"></i>`).join("")}</div><button class="text-button" id="leave-game">Salir de la partida</button></div>
+  <div class="card-toolbar"><button class="button button-secondary change-card" id="change-card" ${session.phase === "running" || !session.remainingCards?.length ? "disabled" : ""} title="Cambiar la tarjeta de esta ronda y preparar el tiempo de nuevo">${icon("refresh")}Cambiar tarjeta</button></div>
   <section class="playing-card" aria-label="Tarjeta de la ronda"><span class="card-category">${escape(card.category)}</span><h1 class="card-word" tabindex="-1">${escape(card.word)}</h1><p class="card-rule">6 respuestas · una palabra por respuesta</p></section>
   <div class="timer-panel"><span class="timer" id="countdown" role="timer" aria-label="Tiempo restante" aria-live="off">${formatTime(seconds)}</span><div class="timer-info"><strong id="timer-title">${expired ? "¡Tiempo, mi amor!" : session.phase === "ready" ? "¿Todo el mundo listo?" : "Pensá. Escribí. Coincidí."}</strong><span>${expired ? "Lápices abajo. Comparen lo que pusieron." : session.phase === "ready" ? "Arrancamos cuando ustedes digan." : "Sin pistas y sin espiar el papel de al lado."}</span></div></div>
   <div class="game-actions">${session.phase === "ready" ? `<button id="start-timer" class="button button-primary button-wide">${icon("play")}Iniciar tiempo</button>` : expired ? `<button id="next-round" class="button button-primary button-wide">${session.round === 2 ? "Terminar partida" : "Siguiente ronda"}${icon("arrow")}</button>` : '<p class="note">El tiempo está corriendo. Escriban en papel.</p>'}</div>
@@ -130,6 +139,7 @@ function rules() {
   return `<main id="main" class="content read-content">${back()}<h1 tabindex="-1">Coincidir suma.<br>Así de simple.</h1><p>Acá gana quien piensa como el resto. Un celular compartido, papel y lápiz para cada persona, y ganas de descubrir qué tienen en la cabeza.</p>
  <h2>Antes de arrancar</h2><p>Elijan las categorías y acuerden el tiempo por ronda. Configuren los segundos en la app. La partida tiene <strong>3 rondas</strong>, cada una con una tarjeta distinta.</p>
  <h2>Una ronda, paso a paso</h2><ol><li>Muestren la tarjeta y lean la consigna para todos.</li><li>Cuando estén listos, pulsen <strong>Iniciar tiempo</strong>.</li><li>Cada persona escribe en secreto <strong>hasta 6 palabras</strong> relacionadas con la consigna. Sin pistas ni miradas al papel ajeno.</li><li>Cuando la cuenta llega a cero, <strong>todos dejan de escribir</strong>.</li><li>Lean las respuestas, comparen y anoten los puntos en papel.</li><li>Cuando terminen de sumar, pasen a la siguiente ronda.</li></ol>
+ <h2>¿Otra tarjeta?</h2><p>Usen <strong>Cambiar tarjeta</strong>, arriba de la consigna, mientras el cronómetro esté detenido. Mantiene la ronda y prepara otra vez el tiempo completo. Si ya habían escrito, descarten esas respuestas y vuelvan a empezar la misma ronda. Las tarjetas descartadas no vuelven a salir en esa partida. Si se agota el mazo disponible, pueden seguir con la tarjeta actual.</p>
  <h2>Qué vale y qué no</h2><ul><li><strong>Una sola palabra por respuesta.</strong> Nada de frases ni expresiones de varias palabras.</li><li>La palabra tiene que estar relacionada con la tarjeta.</li><li>No vale la palabra de la tarjeta ni sus derivados: si sale <strong>Luna</strong>, no vale <strong>lunar</strong>.</li><li>Repetir una palabra en tu lista no suma otra vez. Los espacios vacíos valen cero.</li></ul>
  <h2>¿Cuándo coinciden?</h2><p>Cuando escribieron la misma palabra. No importan el orden, las mayúsculas ni las tildes. Los sinónimos y las formas distintas se cuentan por separado: <strong>auto/coche</strong> y <strong>perro/perros</strong> no coinciden.</p><p>Las dudas sobre validez y errores de escritura las resuelve el grupo antes de sumar. La app no evalúa respuestas.</p>
  <h2>Los puntos van al lado</h2><p>Cada palabra válida vale <strong>1 punto por cada otra persona</strong> que escribió lo mismo que vos.</p><div class="score-example"><div><strong>0</strong><span>La pusiste solo vos</span></div><div><strong>1</strong><span>Vos y otra persona</span></div><div><strong>2</strong><span>Vos y otras dos</span></div></div><p>Si tres personas pusieron «noche», cada una anota <strong>2</strong> al lado de esa palabra. Las respuestas inválidas valen cero.</p>
@@ -181,6 +191,18 @@ function bind() {
   document
     .querySelector("#setup-form")
     ?.addEventListener("change", capturePreferences);
+  document.querySelector("#change-card")?.addEventListener("click", () => {
+    try {
+      session = replaceCurrentCard(session);
+      persistSession();
+      render(false);
+      document.querySelector("#change-card")?.focus({ preventScroll: true });
+      document.querySelector("#game-announcement").textContent =
+        "Tarjeta cambiada. La ronda sigue siendo la misma. Inicien el tiempo cuando estén listos.";
+    } catch (error) {
+      document.querySelector("#game-announcement").textContent = error.message;
+    }
+  });
   document.querySelector("#start-timer")?.addEventListener("click", () => {
     session.phase = "running";
     session.deadline = Date.now() + session.duration * 1000;
@@ -261,9 +283,12 @@ async function startGame(event) {
   capturePreferences();
   try {
     let cards;
-    if (mode === "classic")
-      cards = chooseCards(catalog.categories, values.getAll("category"));
-    else {
+    let remainingCards;
+    if (mode === "classic") {
+      const deck = createDeck(catalog.categories, values.getAll("category"));
+      cards = deck.slice(0, 3);
+      remainingCards = deck.slice(3);
+    } else {
       if (!navigator.onLine)
         throw new Error(
           "La generación con IA necesita conexión. Podés jugar con el mazo incluido.",
@@ -288,7 +313,7 @@ async function startGame(event) {
         },
         body: JSON.stringify({
           category: values.get("theme").trim(),
-          count: 3,
+          count: 12,
         }),
         signal: AbortSignal.timeout(60000),
         cache: "no-store",
@@ -301,7 +326,8 @@ async function startGame(event) {
         );
       if (
         !Array.isArray(body.cards) ||
-        body.cards.length !== 3 ||
+        body.cards.length < 3 ||
+        body.cards.length > 30 ||
         body.cards.some(
           (w) => typeof w !== "string" || !w.trim() || w.length > 100,
         )
@@ -309,12 +335,31 @@ async function startGame(event) {
         throw new Error(
           "El servicio devolvió tarjetas inválidas. Probá otra vez.",
         );
-      cards = body.cards.map((word) => ({
+      const uniqueWords = [
+        ...new Map(
+          body.cards.map((word) => [normalizeWord(word), word.trim()]),
+        ).values(),
+      ];
+      if (uniqueWords.length < 3)
+        throw new Error(
+          "La IA no devolvió suficientes tarjetas diferentes. Probá otra vez.",
+        );
+      const deck = uniqueWords.map((word) => ({
         word,
         category: values.get("theme").trim(),
       }));
+      cards = deck.slice(0, 3);
+      remainingCards = deck.slice(3);
     }
-    session = { cards, round: 0, duration, phase: "ready", deadline: null };
+    session = {
+      cards,
+      remainingCards,
+      source: mode,
+      round: 0,
+      duration,
+      phase: "ready",
+      deadline: null,
+    };
     persistSession();
     go("game");
   } catch (cause) {
@@ -433,6 +478,24 @@ async function init() {
     const response = await fetch(`${base}data/catalog.json`);
     if (!response.ok) throw new Error("catalog");
     catalog = await response.json();
+    if (session && !session.remainingCards) {
+      // Recover a reserve for classic games saved before card replacement existed.
+      const categoryIds = catalog.categories
+        .filter((category) =>
+          session.cards.some((card) => card.category === category.name),
+        )
+        .map((category) => category.id);
+      const used = new Set(
+        session.cards.map((card) => normalizeWord(card.word)),
+      );
+      session.remainingCards =
+        categoryIds.length && session.source !== "ai"
+          ? createDeck(catalog.categories, categoryIds).filter(
+              (card) => !used.has(normalizeWord(card.word)),
+            )
+          : [];
+      persistSession();
+    }
     try {
       const configResponse = await fetch(`${base}config.json`, {
         cache: "no-cache",

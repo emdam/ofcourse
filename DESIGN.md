@@ -106,7 +106,7 @@ Botones y campos de 9 px de radio, categorías en píldoras y tarjeta de juego d
 
 ## Components
 
-Acciones de al menos 50 px de alto, categorías seleccionables, duración numérica, tres indicadores de ronda y avance manual. La tarjeta entra en 450 ms; la preferencia de movimiento reducido desactiva animaciones y transiciones. Foco visible explícito. Estados offline y errores se comunican con texto.
+Acciones principales de al menos 50 px de alto y un recambio compacto de 44 px arriba de la tarjeta. El botón «Cambiar tarjeta» se deshabilita mientras corre el cronómetro. Categorías seleccionables, duración numérica, tres indicadores de ronda y avance manual. La tarjeta entra en 450 ms; la preferencia de movimiento reducido desactiva animaciones y transiciones. Foco visible explícito. Estados offline y errores se comunican con texto.
 
 ## Do's and Don'ts
 

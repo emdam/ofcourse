@@ -6,12 +6,7 @@ export function normalizeWord(value) {
     .toLocaleLowerCase("es-AR");
 }
 
-export function chooseCards(
-  categories,
-  selected,
-  count = 3,
-  random = Math.random,
-) {
+export function createDeck(categories, selected, random = Math.random) {
   const unique = new Map();
   for (const category of categories.filter((item) =>
     selected.includes(item.id),
@@ -22,13 +17,43 @@ export function chooseCards(
     }
   }
   const pool = [...unique.values()];
-  if (pool.length < count)
+  if (pool.length < 3)
     throw new Error("Elegí categorías con al menos tres tarjetas diferentes.");
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
+  return pool;
+}
+
+export function chooseCards(
+  categories,
+  selected,
+  count = 3,
+  random = Math.random,
+) {
+  const pool = createDeck(categories, selected, random);
+  if (pool.length < count)
+    throw new Error("Elegí categorías con suficientes tarjetas diferentes.");
   return pool.slice(0, count);
+}
+
+export function replaceCurrentCard(session) {
+  if (session.phase === "running")
+    throw new Error("Esperá a que termine el tiempo para cambiar la tarjeta.");
+  if (!session.remainingCards?.length)
+    throw new Error(
+      "No quedan tarjetas nuevas. Podés seguir con esta o empezar otra partida.",
+    );
+  return {
+    ...session,
+    cards: session.cards.map((card, index) =>
+      index === session.round ? session.remainingCards.at(-1) : card,
+    ),
+    remainingCards: session.remainingCards.slice(0, -1),
+    phase: "ready",
+    deadline: null,
+  };
 }
 
 export function remainingSeconds(deadline, now = Date.now()) {
@@ -36,17 +61,20 @@ export function remainingSeconds(deadline, now = Date.now()) {
 }
 
 export function validSession(value) {
+  const validCard = (card) =>
+    card &&
+    typeof card.word === "string" &&
+    card.word.length > 0 &&
+    card.word.length <= 100 &&
+    typeof card.category === "string";
   return (
     !!value &&
     Array.isArray(value.cards) &&
     value.cards.length === 3 &&
-    value.cards.every(
-      (card) =>
-        typeof card.word === "string" &&
-        card.word.length > 0 &&
-        card.word.length <= 100 &&
-        typeof card.category === "string",
-    ) &&
+    value.cards.every(validCard) &&
+    (value.remainingCards === undefined ||
+      (Array.isArray(value.remainingCards) &&
+        value.remainingCards.every(validCard))) &&
     Number.isInteger(value.round) &&
     value.round >= 0 &&
     value.round <= 2 &&

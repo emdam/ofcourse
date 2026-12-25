@@ -151,7 +151,24 @@ test("IA opcional genera una categoría personalizada y muestra texto seguro", a
     route.fulfill({ json: { ai: { enabled: true, endpoint: "/api/cards" } } }),
   );
   await page.route("**/api/cards", (route) =>
-    route.fulfill({ json: { cards: ["Pileta", "Mosquito", "Reposera"] } }),
+    route.fulfill({
+      json: {
+        cards: [
+          "Pileta",
+          "Mosquito",
+          "Reposera",
+          "Vereda",
+          "Helado",
+          "Ventilador",
+          "Siesta",
+          "Playa",
+          "Río",
+          "Calor",
+          "Sombrilla",
+          "Ojotas",
+        ],
+      },
+    }),
   );
   await page.goto("./");
   await page.getByRole("button", { name: "Crear con IA" }).click();
@@ -160,6 +177,11 @@ test("IA opcional genera una categoría personalizada y muestra texto seguro", a
     .getByRole("button", { name: "Que empiece la coincidencia" })
     .click();
   await expect(page.locator(".card-word")).toHaveText("Pileta");
+  await expect(page.locator(".card-category")).toHaveText("Verano argentino");
+  await page
+    .getByRole("button", { name: "Cambiar tarjeta", exact: true })
+    .click();
+  await expect(page.locator(".card-word")).not.toHaveText("Pileta");
   await expect(page.locator(".card-category")).toHaveText("Verano argentino");
 });
 test("pantalla pequeña y modo clásico público sin opción IA", async ({
@@ -175,4 +197,101 @@ test("pantalla pequeña y modo clásico público sin opción IA", async ({
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+});
+
+test("cambia personajes sin repetir, conserva el cambio al recargar y bloquea el botón con el reloj corriendo", async ({
+  page,
+}) => {
+  await page.goto("./");
+  for (const checkbox of await page.locator("[name=category]").all())
+    await checkbox.uncheck();
+  await page.getByLabel("Personajes argentinos", { exact: true }).check();
+  await page.getByLabel("Tiempo por ronda").fill("10");
+  await page
+    .getByRole("button", { name: "Que empiece la coincidencia" })
+    .click();
+  const seen = new Set([await page.locator(".card-word").innerText()]);
+  const change = page.getByRole("button", {
+    name: "Cambiar tarjeta",
+    exact: true,
+  });
+  for (let i = 0; i < 3; i++) {
+    await expect(change).toBeEnabled();
+    await change.click();
+    const next = await page.locator(".card-word").innerText();
+    expect(seen.has(next)).toBe(false);
+    seen.add(next);
+    await expect(page.locator(".card-category")).toHaveText(
+      "Personajes argentinos",
+    );
+    await expect(page.getByText("Ronda 1 de 3")).toBeVisible();
+  }
+  const word = await page.locator(".card-word").innerText();
+  await page.reload();
+  await expect(page.locator(".card-word")).toHaveText(word);
+  await page.getByRole("button", { name: "Iniciar tiempo" }).click();
+  await expect(change).toBeDisabled();
+  await page.evaluate(() => {
+    const game = JSON.parse(localStorage.getItem("ofcourse-session"));
+    game.deadline = Date.now() - 1000;
+    localStorage.setItem("ofcourse-session", JSON.stringify(game));
+  });
+  await page.reload();
+  await expect(change).toBeEnabled();
+  await change.click();
+  await expect(page.locator("#countdown")).toHaveText("0:10");
+  await expect(
+    page.getByRole("button", { name: "Iniciar tiempo" }),
+  ).toBeVisible();
+  await expect(page.getByText("Ronda 1 de 3")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Siguiente ronda" }),
+  ).toHaveCount(0);
+});
+test("el cambio de tarjeta también funciona sin conexión", async ({
+  page,
+  context,
+}) => {
+  await page.goto("./");
+  await expect(page.locator("#offline-status")).toContainText(
+    "Lista para jugar sin conexión",
+    { timeout: 20000 },
+  );
+  await page
+    .getByRole("button", { name: "Que empiece la coincidencia" })
+    .click();
+  const before = await page.locator(".card-word").innerText();
+  await context.setOffline(true);
+  await page
+    .getByRole("button", { name: "Cambiar tarjeta", exact: true })
+    .click();
+  await expect(page.locator(".card-word")).not.toHaveText(before);
+  const changed = await page.locator(".card-word").innerText();
+  await page.reload();
+  await expect(page.locator(".card-word")).toHaveText(changed);
+});
+
+test("permite cambiar tarjetas en partidas guardadas por la versión anterior", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await page
+    .getByRole("button", { name: "Que empiece la coincidencia" })
+    .click();
+  const before = await page.locator(".card-word").innerText();
+  await page.evaluate(() => {
+    const game = JSON.parse(localStorage.getItem("ofcourse-session"));
+    delete game.remainingCards;
+    delete game.source;
+    localStorage.setItem("ofcourse-session", JSON.stringify(game));
+  });
+  await page.reload();
+  const change = page.getByRole("button", {
+    name: "Cambiar tarjeta",
+    exact: true,
+  });
+  await expect(change).toBeEnabled();
+  await change.click();
+  await expect(page.locator(".card-word")).not.toHaveText(before);
+  await expect(page.getByText("Ronda 1 de 3")).toBeVisible();
 });
