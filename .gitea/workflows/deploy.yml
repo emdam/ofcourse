@@ -1,0 +1,48 @@
+name: Desplegar OfCourse en Mercurio
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Actualizar checkout de producción
+        shell: sh
+        env:
+          OFCOURSE_DEPLOY_TOKEN: ${{ secrets.OFCOURSE_DEPLOY_TOKEN }}
+        run: |
+          set -eu
+          test -n "$OFCOURSE_DEPLOY_TOKEN"
+          docker run --rm \
+            --entrypoint sh \
+            -e OFCOURSE_DEPLOY_TOKEN \
+            -e GIT_TERMINAL_PROMPT=0 \
+            -e GIT_CONFIG_COUNT=1 \
+            -e GIT_CONFIG_KEY_0=safe.directory \
+            -e GIT_CONFIG_VALUE_0=/home/dmercuri/server/www/ofcourse \
+            -v /home/dmercuri/server/www/ofcourse:/home/dmercuri/server/www/ofcourse \
+            -w /home/dmercuri/server/www/ofcourse \
+            alpine/git -ec '
+              test "$(git rev-parse --abbrev-ref HEAD)" = master
+              test "$(git remote get-url origin)" = http://192.168.1.59:3001/dmercuri/ofcourse.git
+              git -c credential.helper= \
+                -c credential.helper='"'"'!f() { printf "%s\n" "username=dmercuri" "password=$OFCOURSE_DEPLOY_TOKEN"; }; f'"'"' \
+                pull --ff-only origin master
+            '
+
+      - name: Construir y recrear servicios
+        shell: sh
+        run: |
+          set -eu
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -v /home/dmercuri/server/www/ofcourse:/home/dmercuri/server/www/ofcourse \
+            -v /home/dmercuri/server/data/ofcourse:/home/dmercuri/server/data/ofcourse:ro \
+            -w /home/dmercuri/server/www/ofcourse \
+            docker:24-cli \
+            docker compose --env-file /home/dmercuri/server/data/ofcourse/.env \
+              -p ofcourse -f compose.mercurio.yaml \
+              up -d --build --force-recreate --wait --wait-timeout 180

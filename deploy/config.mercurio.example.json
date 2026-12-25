@@ -1,0 +1,6 @@
+{
+  "ai": {
+    "enabled": true,
+    "endpoint": "/ofcourse/api/cards"
+  }
+}

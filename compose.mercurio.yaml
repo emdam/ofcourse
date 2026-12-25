@@ -1,0 +1,53 @@
+services:
+  web:
+    build:
+      context: .
+      target: web
+      args:
+        BASE_PATH: ${APP_BASE_PATH:-/ofcourse/}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8097}:80"
+    volumes:
+      - ${OFCOURSE_DATA_DIR:-/home/dmercuri/server/data/ofcourse}/config.json:/srv/config.json:ro
+    networks:
+      default:
+      edge:
+        aliases:
+          - ofcourse-web
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+  api:
+    build:
+      context: .
+      target: api
+    env_file:
+      - ${OFCOURSE_DATA_DIR:-/home/dmercuri/server/data/ofcourse}/.env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - --input-type=module
+        - -e
+        - "const r=await fetch('http://127.0.0.1:3000/api/health');if(!r.ok)process.exit(1)"
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    restart: unless-stopped
+
+networks:
+  edge:
+    external: true
+    name: infra_default

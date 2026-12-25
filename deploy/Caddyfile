@@ -1,4 +1,5 @@
- :80 {
+:80 {
+  uri strip_prefix /ofcourse
   root * /srv
   handle /api/* {
     reverse_proxy api:3000

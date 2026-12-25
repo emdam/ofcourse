@@ -12,6 +12,22 @@ El repositorio público ya está creado y Pages tiene GitHub Actions como origen
 
 ## Mercurio
 
+La preparación específica está en `compose.mercurio.yaml`. Usa el prefijo `/ofcourse/`, el puerto de diagnóstico `127.0.0.1:8097` y la red existente `infra_default` para que Caddy alcance el alias `ofcourse-web`. El backend queda en la red privada del proyecto, con salida a Ollama en el host. La web también acepta directamente el prefijo para poder verificarla mediante un túnel SSH local.
+
+El checkout se ubica en `/home/dmercuri/server/www/ofcourse`; la configuración mutable queda afuera, en `/home/dmercuri/server/data/ofcourse/.env` y `config.json`. Las plantillas están en `deploy/mercurio.env.example` y `deploy/config.mercurio.example.json`. No se modifica `public/config.json`: GitHub conserva la IA apagada.
+
+El modelo inicial propuesto y probado es `mistral:latest`, mediante Ollama. Se puede cambiar `AI_MODEL` en el archivo del servidor y recrear el backend.
+
+La entrada prevista es `https://192.168.1.59/ofcourse/`, dentro del sitio HTTPS existente. Caddy quita el prefijo y envía solo esa ruta a OfCourse; el sitio principal conserva su destino. El HTTPS usa la CA interna de Mercurio: cada dispositivo debe confiar en esa CA para instalar la PWA sin advertencias.
+
+Para desplegar o actualizar esta variante:
+
+```sh
+docker compose --env-file /home/dmercuri/server/data/ofcourse/.env \
+  -p ofcourse -f compose.mercurio.yaml \
+  up -d --build --force-recreate --wait --wait-timeout 180
+```
+
 1. Copiar `.env.example` a `.env`; IA puede permanecer desactivada. Para activarla definir proveedor, modelo y URL. En Docker, `localhost` apunta al contenedor: para IA en el host usar una dirección accesible desde el contenedor, por ejemplo `host.docker.internal`, verificando la escucha del servicio.
 2. Cambiar `deploy/config.local.json` a `enabled: true` solo cuando la API esté configurada.
 3. Verificar que el puerto propuesto 8097 esté libre; cambiar `WEB_PORT` si hace falta.
@@ -23,7 +39,7 @@ Para empezar, el puerto del frontend se publica solo en `127.0.0.1`; la API no p
 
 ## Automatización local
 
-El workflow Gitea incluido solo valida. Antes de agregar despliegue automático: confirmar alcance del runner existente, checkout en `/home/dmercuri/server/www/ofcourse`, secreto específico de lectura para el pull y permisos. Mantener remoto sin credenciales, `git pull --ff-only` y proyecto Compose `ofcourse`. No ejecutar comandos de despliegue desde cada commit antes de verificar esta preparación.
+El workflow `.gitea/workflows/deploy.yml` usa el runner existente y el secreto `OFCOURSE_DEPLOY_TOKEN`, con acceso de lectura al repositorio. Actualiza el checkout con `git pull --ff-only`, construye (incluidas las pruebas de lógica/API) y recrea los servicios con el proyecto Compose `ofcourse`. El token se entrega solo al contenedor temporal de Git; no se incluye en la URL del remoto ni en la configuración de la app. Antes de activarlo hay que verificar alcance del runner, secreto, checkout y archivos de configuración externos. La réplica automática desde Gitea hacia GitHub requiere una credencial propia y no queda implícita en este workflow; también se puede mantener la copia pública con un push al remoto `github`.
 
 ## Actualizaciones, logs y recuperación
 
