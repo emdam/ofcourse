@@ -1,6 +1,6 @@
 # Publicación y operación
 
-GitHub configurado: repositorio público `emdam/ofcourse`, remoto local `github`, y Pages mediante GitHub Actions en `https://emdam.github.io/ofcourse/`. Gitea contiene el repositorio privado `dmercuri/ofcourse` y despliega en Mercurio mediante su runner existente. La ruta local es `https://192.168.1.59/ofcourse/`. La copia pública de GitHub se mantiene mediante el remoto `github`; no se configuró una réplica automática con credenciales de escritura.
+GitHub configurado: repositorio público `emdam/ofcourse`, remoto local `github`, y Pages mediante GitHub Actions en `https://emdam.github.io/ofcourse/`. Gitea contiene el repositorio privado `dmercuri/ofcourse` y despliega en Mercurio mediante su runner existente. La entrada local canónica es `https://192.168.1.59:8443/ofcourse/`, en un origen HTTPS separado de Loro. La copia pública de GitHub se mantiene mediante el remoto `github`; no se configuró una réplica automática con credenciales de escritura.
 
 ## Desarrollo
 
@@ -18,7 +18,7 @@ El checkout se ubica en `/home/dmercuri/server/www/ofcourse`; la configuración 
 
 La integración usa Ollama. Se puede cambiar `AI_MODEL` en el archivo del servidor y recrear el backend; el modelo elegido y las pruebas reales se registran en `docs/VALIDACION.md`.
 
-La entrada prevista es `https://192.168.1.59/ofcourse/`, dentro del sitio HTTPS existente. Caddy quita el prefijo y envía solo esa ruta a OfCourse; el sitio principal conserva su destino. El HTTPS usa la CA interna de Mercurio: cada dispositivo debe confiar en esa CA para instalar la PWA sin advertencias.
+La entrada canónica es `https://192.168.1.59:8443/ofcourse/`. El Caddy central publica exclusivamente `192.168.1.59:8443:8443/tcp` además de sus puertos existentes y añade el sitio de `deploy/mercurio-isolated.caddy`. Caddy quita el prefijo y envía esa ruta a OfCourse; el sitio principal y Loro conservan su destino. El HTTPS usa la CA interna de Mercurio: cada dispositivo debe confiar en esa CA para instalar la PWA sin advertencias.
 
 Para desplegar o actualizar esta variante:
 
@@ -56,7 +56,18 @@ Bedrock usa el SDK oficial y su cadena de credenciales del servidor. La API comp
 - Runner: `mercurio-runner`, ya registrado a nivel de instancia; no se cambió su alcance.
 - Secreto: `OFCOURSE_DEPLOY_TOKEN`, token específico con alcance `read:repository`, creado con aprobación explícita del usuario. Sus valores no se guardan en el código.
 - Servicios: `ofcourse-web-1` y `ofcourse-api-1`, con comprobaciones de salud.
-- Caddy: ruta `/ofcourse/` dentro del sitio HTTPS existente; se conservó el proxy del sitio raíz. Hay un backup `Caddyfile.before-ofcourse-*` junto al archivo original.
+- Caddy: OfCourse tiene su entrada en `https://192.168.1.59:8443/ofcourse/`. La ruta histórica del puerto 443 se conserva por compatibilidad, pero puede estar controlada por el service worker de Loro. El puerto 8443 usa otro origen y mantiene la misma CA interna. Backups de Caddyfile y Compose se conservan en Mercurio.
 - La configuración activa y las credenciales quedan en el directorio externo de datos; el checkout puede actualizarse sin sobrescribirlas.
 
 Para una recuperación, revisar primero los logs y la configuración externa. Si hace falta revertir código, seleccionar una versión anterior en el checkout y ejecutar Compose. Para retirar la ruta, restaurar la sección de Caddy desde el backup y validar antes de recargar, conservando cambios posteriores ajenos a OfCourse.
+
+
+## Aislamiento respecto de Loro (26 de diciembre de 2026)
+
+El service worker de Loro tiene alcance `/` en `https://192.168.1.59` y puede responder a una navegación fallida de `/ofcourse/` con su página offline. La dirección dedicada usa el puerto HTTPS 8443: un origen diferente, sin necesidad de modificar DNS/hosts del celular ni depender de un servicio DNS externo. La raíz de ese puerto redirige a `/ofcourse/`; otras rutas no se envían a Loro. Los recursos, API y service worker de OfCourse permanecen en el mismo origen nuevo.
+
+La configuración vive en el Caddy y Compose centrales de Mercurio, fuera del checkout de la app. Los despliegues de OfCourse mantienen el alias `ofcourse-web` y el prefijo, por lo que no deben sobrescribir esta configuración. La nueva dirección no instala una CA en el teléfono: sigue siendo necesario confiar en la CA interna para una PWA plenamente funcional.
+
+El almacenamiento depende del origen: mazos Personalizado y partidas del puerto 443 o de GitHub no se trasladan automáticamente al puerto 8443. Exportar e importar el mazo permite moverlo sin borrar datos de Loro. No usar Clear-Site-Data ni borrar los datos globales del sitio para resolver esta colisión.
+
+Para retirar solo esta entrada, quitar el bloque dedicado del Caddyfile y el mapeo `192.168.1.59:8443:8443`, validar y recrear únicamente Caddy. Conservar las demás rutas y cambios posteriores; no restaurar un backup completo sin revisar diferencias.

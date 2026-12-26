@@ -1,0 +1,15 @@
+# Add this site to Mercurio's existing Caddyfile; keep the other sites.
+# Publish 192.168.1.59:8443:8443/tcp on the central Caddy service.
+# A different HTTPS port is a different origin: Loro's root service worker
+# and browser storage on port 443 cannot control this app.
+https://192.168.1.59:8443 {
+    tls internal
+    redir / /ofcourse/ 302
+    redir /ofcourse /ofcourse/ 308
+    handle_path /ofcourse/* {
+        reverse_proxy ofcourse-web:80
+    }
+    handle {
+        respond "OfCourse: abrí /ofcourse/" 404
+    }
+}

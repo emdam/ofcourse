@@ -30,3 +30,8 @@ Propuesta aceptada: Gitea principal, réplica unidireccional hacia GitHub. GitHu
 `src/custom-editor.js` ofrece edición, vista previa, importación/combinación/reemplazo y exportación dentro del panel de categorías. Un borrador no se guarda hasta confirmar Guardar; salir con cambios pide descartarlos. Vaciar o restablecer requiere confirmación. Se limita a 500 tarjetas de 100 caracteres y archivos de 256 KB; el contenido se representa como texto.
 
 Errores de almacenamiento conservan el borrador y permiten exportarlo. Un mazo corrupto o de versión desconocida se bloquea para evitar sobrescritura silenciosa: puede descargarse la copia original y restablecerse explícitamente. El service worker distribuye los módulos con el resto de la app; actualizar la caché estática no elimina localStorage. No hay sincronización entre orígenes/dispositivos ni persistencia remota.
+
+
+## Origen dedicado en Mercurio
+
+Entrada canónica `https://192.168.1.59:8443/ofcourse/`, separada del origen de Loro en el puerto 443. El Caddy central termina TLS con su CA interna y enruta exclusivamente OfCourse hacia `ofcourse-web:80`; no expone la API ni Ollama directamente. Se conserva el prefijo `/ofcourse/`, el endpoint relativo y el build existente. La separación de origen aísla service workers y almacenamiento. No se modifica la aplicación Loro ni sus datos. Ver `deploy/mercurio-isolated.caddy` y la guía de despliegue.
