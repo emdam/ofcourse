@@ -105,3 +105,12 @@ Las confirmaciones y errores se integran al estilo de la app. Estado offline e i
 El usuario eligió el segundo boceto para devolver carácter a la app: verde petróleo, coral, mostaza, crema y marcos de tinta. El inicio usa un encabezado de imprenta con la diva propia, rótulos en globos y una acción Jugar dominante. Durante la ronda el encabezado se compacta para preservar carta y reloj. No cambia el alcance del juego ni la selección de categorías. Los recursos visuales se incluyen en la descarga offline.
 
 El pie de navegación permanece al borde inferior cuando sobra espacio y sigue al contenido cuando la página es más larga, sin taparlo.
+
+
+## Ayudas de categorías e ilustraciones ampliadas
+
+Cada categoría ofrece un botón de información independiente de su checkbox. Despliega una explicación breve y tres ejemplos reales de tarjetas, dentro del panel existente y de a una categoría por vez. Consultar o cerrar la ayuda no cambia la selección. El catálogo guarda las descripciones y ejemplos y permite usarlos offline.
+
+El inicio centra su grupo de preparación entre la cabecera y el pie, con un pequeño abanico decorativo de tres cartas. Se elimina la línea divisoria entre categorías y duración. En pantallas bajas el adorno se reduce u oculta para preservar los controles. El pie sigue al borde inferior sin tapar páginas largas.
+
+El mazo dispone de 24 ilustraciones propias: se agregan Empanada, Alfajor, Obelisco, Pizza, Café, Chocolate, Montaña, Perro, Gato, Flor, Televisión, Radio, Valija, Bicicleta, Guitarra y Tijera a las ocho anteriores. Se mantiene la asociación exacta de palabra y la alternativa tipográfica para consignas sin dibujo.

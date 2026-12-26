@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "categories": [
     {
       "id": "de-aca",
@@ -25,6 +25,12 @@
         "Choripán",
         "Murga",
         "Bombilla"
+      ],
+      "description": "Costumbres, comidas y símbolos argentinos.",
+      "examples": [
+        "Mate",
+        "Empanada",
+        "Obelisco"
       ]
     },
     {
@@ -51,6 +57,12 @@
         "Postre",
         "Especias",
         "Receta"
+      ],
+      "description": "Comidas, bebidas y momentos de mesa.",
+      "examples": [
+        "Pizza",
+        "Café",
+        "Brindis"
       ]
     },
     {
@@ -77,6 +89,12 @@
         "Apuro",
         "Sorpresa",
         "Rutina"
+      ],
+      "description": "Situaciones y experiencias cotidianas.",
+      "examples": [
+        "Mudanza",
+        "Oficina",
+        "Insomnio"
       ]
     },
     {
@@ -103,6 +121,12 @@
         "Ballena",
         "Flor",
         "Semilla"
+      ],
+      "description": "Naturaleza, animales y paisajes.",
+      "examples": [
+        "Luna",
+        "Bosque",
+        "Mariposa"
       ]
     },
     {
@@ -129,6 +153,12 @@
         "Circo",
         "Diva",
         "Meme"
+      ],
+      "description": "Entretenimiento, medios y ficción.",
+      "examples": [
+        "Cine",
+        "Robot",
+        "Telenovela"
       ]
     },
     {
@@ -155,6 +185,12 @@
         "Estadio",
         "Ruta",
         "Frontera"
+      ],
+      "description": "Lugares y espacios para asociar.",
+      "examples": [
+        "Aeropuerto",
+        "Biblioteca",
+        "Boliche"
       ]
     },
     {
@@ -181,6 +217,12 @@
         "Corcho",
         "Guitarra",
         "Perfume"
+      ],
+      "description": "Objetos de todos los días.",
+      "examples": [
+        "Paraguas",
+        "Valija",
+        "Guitarra"
       ]
     },
     {
@@ -207,6 +249,12 @@
         "Equilibrio",
         "Caos",
         "Descanso"
+      ],
+      "description": "Ideas, sensaciones y conceptos.",
+      "examples": [
+        "Suerte",
+        "Paciencia",
+        "Caos"
       ]
     },
     {
@@ -253,6 +301,12 @@
         "René Favaloro",
         "Astor Piazzolla",
         "Roberto Fontanarrosa"
+      ],
+      "description": "Figuras del deporte, la cultura y la televisión.",
+      "examples": [
+        "Lionel Messi",
+        "Minguito",
+        "Susana Giménez"
       ]
     }
   ]

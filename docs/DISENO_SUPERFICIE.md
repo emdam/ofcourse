@@ -10,7 +10,7 @@ OWN-WORLD: Dirección Imprenta party elegida por el usuario. Verde petróleo, co
 
 STORY: Reconocer el juego por su marca, configurar categorías en panel lateral y segundos, iniciar tres rondas. Carta y reloj conservan protagonismo durante el juego; reglas, papel, instalación y errores siguen disponibles.
 
-FIRST VIEWPORT: Encabezado verde de borde a borde con cartel coral, diva sobre sello crema y OfCourse grande. Coincidir suma en un globo mostaza más pequeño. Categorías y Tiempo por ronda en rótulos verdes; Configurar mostaza, Jugar coral con marco de tinta. Pie mostaza pegado al borde inferior cuando el contenido es corto, en flujo normal cuando la página requiere desplazamiento. Contenido compacto con escala adaptable. En la partida, encabezado reducido para no empujar carta ni reloj.
+FIRST VIEWPORT: Encabezado verde de borde a borde con cartel coral, diva sobre sello crema y OfCourse grande. Coincidir suma en un globo mostaza más pequeño. Categorías y Tiempo por ronda en rótulos verdes; Configurar mostaza, Jugar coral con marco de tinta. Pie mostaza pegado al borde inferior cuando el contenido es corto, en flujo normal cuando la página requiere desplazamiento. Bloque de preparación centrado entre header y footer, con pequeño abanico de cartas arriba, sin línea divisoria entre categorías y duración. El formulario limita su escala a 560px y reduce u oculta el adorno en pantallas bajas. En la partida, encabezado reducido para no empujar carta ni reloj.
 
 FORM: seed: none (pinned). El usuario eligió «El 2», el boceto Imprenta party, tras comparar tres propuestas visuales. Referencia aprobada: exec-424177d2-82d0-4181-8ef4-cea5559fde4c.png. Se mantiene su composición y se adapta a controles reales y tamaños de dispositivo; no se usa el boceto como captura ni como fondo de una interfaz falsa.
 
@@ -22,4 +22,9 @@ Categorías usa borrador y confirmación con Listo; cerrar o Escape descartan. E
 
 ## Cartas e ilustraciones
 
-Se mantienen las ocho placas vectoriales propias y su coincidencia exacta de consigna, con fallback tipográfico. La nueva paleta y los marcos se aplican al mazo. No se generan imágenes durante una partida ni se agregan respuestas sugeridas.
+Se amplían a 24 las placas vectoriales propias y su coincidencia exacta de consigna, con fallback tipográfico. La nueva paleta y los marcos se aplican al mazo. No se generan imágenes durante una partida ni se agregan respuestas sugeridas.
+
+
+## Iteración aprobada: ayudas y mazo
+
+El usuario aprobó «Ok, avanza» sobre la propuesta de centrar el bloque con un abanico de tres cartas, quitar la línea negra y agregar un botón de información por categoría. La ayuda se despliega dentro del mismo panel, una a la vez, sin modificar selección ni abrir otro modal. Cada categoría incluye descripción y tres ejemplos reales de tarjetas en el catálogo. Se agregan 16 ilustraciones con la técnica vectorial existente y sin objetos ajenos a la consigna. La cabecera Imprenta party, la ronda, el reloj y el footer al borde inferior conservan su comportamiento.

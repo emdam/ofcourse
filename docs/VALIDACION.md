@@ -75,3 +75,14 @@ Verificación: build de producción, 20 pruebas de lógica/API y 18 E2E aprobada
 
 
 El pie mostaza queda al borde inferior en pantallas con contenido corto mediante un contenedor flex con altura mínima de viewport; en Reglas y otras páginas largas conserva su lugar después del contenido, sin superponerlo. Una prueba verifica el borde inferior en 390×844 y 1440×1100 y la separación respecto de Reglas. El contenido conserva ancho explícito para no encoger la carta al usar flex.
+
+
+## Inicio centrado, ayudas y 24 ilustraciones
+
+Se aplicó el plan aprobado: preparación centrada con pequeño abanico de cartas, sin línea negra entre categorías y tiempo, y footer al borde inferior. El adorno se reduce en pantallas bajas y se oculta por debajo de 560px de alto. Se conserva la identidad Imprenta party.
+
+Las nueve categorías incluyen descripción y tres ejemplos reales en catálogo versión 3, sin modificar las 200 consignas. El botón de información es independiente del checkbox y controla una región con aria-expanded/aria-controls. Una sola explicación se despliega a la vez, sin abrir otro modal ni alterar selección. El área desplazable reserva margen para el foco.
+
+Se añadieron 16 placas SVG originales a la biblioteca existente, con 24 ilustraciones totales. No se agregaron rasters ni servicios de imagen; los dibujos y la ayuda se distribuyen con el contenido offline. Se inspeccionó una lámina completa de las 24 placas y una Empanada dentro de la ronda real.
+
+Verificación: build de producción aprobado, 22 pruebas de lógica/API y 21 de navegador aprobadas. Casos nuevos cubren asociación exacta, ejemplos pertenecientes al catálogo, ayuda con teclado, una expansión a la vez, selección inalterada, ayuda e ilustración nueva offline, centrado entre cabecera y pie y uso en 320×568. También siguen pasando partida completa, recuperación, cambio de tarjeta, modo IA opcional y Screen Wake Lock. La revisión visual dio ship para la ampliación tras examinar móvil, escritorio, pantalla baja, ayudas y todas las placas.

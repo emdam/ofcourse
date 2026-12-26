@@ -20,6 +20,7 @@ const escape = (value) =>
       ],
   );
 const icons = {
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.2"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
   settings: '<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="var(--cream)"/><circle cx="15" cy="17" r="3" fill="var(--cream)"/>',
   star: '<path d="m12 1 2.5 7.5L23 7l-6 6 4 8-8-4-6 6 1.5-8.5L1 12l8-2Z" fill="currentColor" stroke="none"/>',
@@ -148,7 +149,7 @@ function offlineLabel() {
 }
 function home() {
   const selected = selectedCategories();
-  return `<main id="main" class="content home-content"><h1 class="sr-only" tabindex="-1">Preparar partida</h1>
+  return `<main id="main" class="content home-content"><h1 class="sr-only" tabindex="-1">Preparar partida</h1><div class="home-stack"><div class="home-deck" aria-hidden="true">${["Mate", "Pelota", "Luna"].map((word) => `<span class="mini-card">${cardIllustration(word)}</span>`).join("")}</div>
   ${session ? '<a class="resume-link" href="#game">Retomar partida en curso' + icon("arrow") + '</a>' : ""}
   <form id="setup-form" class="setup">
   ${configuration.ai?.enabled ? `<div class="mode-switch" aria-label="Origen de las tarjetas"><button type="button" data-mode="classic" aria-pressed="${mode === "classic"}">Mazo incluido</button><button type="button" data-mode="ai" aria-pressed="${mode === "ai"}">Crear con IA</button></div>` : ""}
@@ -156,7 +157,7 @@ function home() {
   <div class="duration-row"><label for="duration"><span>Tiempo por ronda</span></label><div class="duration-control"><input id="duration" name="duration" type="number" min="10" max="600" step="1" value="${durationValue()}" required inputmode="numeric"><span>seg.</span></div></div>
   <p class="error" id="setup-error" role="alert"></p>
   <button class="button button-primary button-wide" type="submit" ${aiBusy ? "disabled" : ""}>${icon("star")}<span>${aiBusy ? "Generando…" : "Jugar"}</span>${icon("star")}</button>
-  </form></main>`;
+  </form></div></main>`;
 }
 function game() {
   if (!session) return home();
@@ -250,7 +251,32 @@ function confirmAction(title, action, trigger = document.activeElement) {
 }
 function configureCategories(event) {
   const selected = selectedCategories();
-  const dialog = openDialog(`<div class="drawer-heading"><div><h2 id="dialog-title">Categorías</h2><p id="draft-count" aria-live="polite"></p></div><button class="icon-button" data-close aria-label="Cerrar categorías">${icon("close")}</button></div><div class="drawer-options"><label class="category-option all-categories"><input id="all-categories" type="checkbox">Todas</label>${catalog.categories.map((category) => `<label class="category-option"><input type="checkbox" name="category" value="${escape(category.id)}" ${selected.includes(category.id) ? "checked" : ""}><span>${escape(category.name)}</span></label>`).join("")}</div><div class="drawer-bottom"><p id="category-error" class="error" role="status"></p><button class="button button-primary button-wide" id="apply-categories">Listo</button></div>`, "category-drawer", event.currentTarget);
+  const rows = catalog.categories.map((category, index) => {
+    const detailsId = `category-details-${index}`;
+    const buttonId = `category-info-${index}`;
+    const checkboxId = `category-check-${index}`;
+    const description = category.description || `Consignas de ${category.name}.`;
+    const examples = Array.isArray(category.examples) && category.examples.length
+      ? category.examples.slice(0, 3)
+      : category.cards.slice(0, 3);
+    return `<div class="category-item"><div class="category-row"><label class="category-option" for="${checkboxId}"><input id="${checkboxId}" type="checkbox" name="category" value="${escape(category.id)}" ${selected.includes(category.id) ? "checked" : ""}><span>${escape(category.name)}</span></label><button type="button" class="category-info icon-button" id="${buttonId}" aria-label="Sobre ${escape(category.name)}" aria-expanded="false" aria-controls="${detailsId}">${icon("info")}</button></div><div class="category-details" id="${detailsId}" role="region" aria-labelledby="${buttonId}" hidden><p>${escape(description)}</p><p class="category-examples"><strong>Tarjetas como:</strong> ${examples.map(escape).join(", ")}.</p></div></div>`;
+  }).join("");
+  const dialog = openDialog(`<div class="drawer-heading"><div><h2 id="dialog-title">Categorías</h2><p id="draft-count" aria-live="polite"></p></div><button class="icon-button" data-close aria-label="Cerrar categorías">${icon("close")}</button></div><div class="drawer-options"><label class="category-option all-categories"><input id="all-categories" type="checkbox">Todas</label>${rows}</div><div class="drawer-bottom"><p id="category-error" class="error" role="status"></p><button class="button button-primary button-wide" id="apply-categories">Listo</button></div>`, "category-drawer", event.currentTarget);
+  dialog.querySelectorAll(".category-info").forEach((button) => {
+    button.addEventListener("click", () => {
+      const willOpen = button.getAttribute("aria-expanded") !== "true";
+      dialog.querySelectorAll(".category-info").forEach((other) => {
+        other.setAttribute("aria-expanded", "false");
+        dialog.querySelector(`#${other.getAttribute("aria-controls")}`).hidden = true;
+      });
+      if (willOpen) {
+        button.setAttribute("aria-expanded", "true");
+        const details = dialog.querySelector(`#${button.getAttribute("aria-controls")}`);
+        details.hidden = false;
+        details.scrollIntoView({ block: "nearest" });
+      }
+    });
+  });
   const boxes = [...dialog.querySelectorAll('[name="category"]')];
   const all = dialog.querySelector("#all-categories");
   const apply = dialog.querySelector("#apply-categories");

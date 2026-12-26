@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-25T21:26:47.995052+00:00",
+  "generatedAt": "2026-12-26T00:10:32.515687+00:00",
   "title": "Design System: OfCourse",
   "extensions": {
     "colorMeta": {
@@ -293,6 +293,14 @@
       {
         "name": "short-board",
         "value": "(max-height: 680px)"
+      },
+      {
+        "name": "short-home-decoration",
+        "value": "(max-height: 720px)"
+      },
+      {
+        "name": "hide-home-decoration",
+        "value": "(max-height: 560px)"
       }
     ],
     "layout": {
@@ -310,7 +318,28 @@
       "footerMargin": "auto 0 0",
       "footerWidth": "100%",
       "footerFlexShrink": 0,
-      "footerBehavior": "Pie al fondo con contenido corto; flujo normal después del contenido largo, sin superposición. El error offline precede al pie, último elemento."
+      "footerBehavior": "Pie al fondo con contenido corto; flujo normal después del contenido largo, sin superposición. El error offline precede al pie, último elemento.",
+      "formWidth": "min(var(--board-width), 560px, calc(100svh * .58))",
+      "formUnit": "calc(var(--form-width) / 1024)",
+      "homeFlex": "1 0 auto",
+      "homeDirection": "column",
+      "homeJustifyContent": "center",
+      "homePadding": "22px calc(var(--u) * 33) 28px",
+      "categorySummaryBorder": "0",
+      "categorySummaryPaddingBottom": "0",
+      "categorySummaryMarginBottom": "clamp(20px, 3vh, 28px)",
+      "homeDeckSize": "164px 90px",
+      "homeDeckMargin": "0 auto 22px",
+      "drawerListPadding": "8px",
+      "drawerListMargin": "-8px",
+      "categoryRowColumns": "minmax(0, 1fr) 44px",
+      "categoryRowGap": "8px"
+    },
+    "illustrations": {
+      "count": 24,
+      "format": "Inline flat SVG",
+      "matching": "Exact normalized prompt, including AI cards; typographic fallback.",
+      "availability": "Bundled offline; no additional raster or runtime image generation."
     }
   },
   "components": [
@@ -350,9 +379,9 @@
       "name": "Category row",
       "kind": "input",
       "refersTo": "category-drawer",
-      "description": "Selección nativa dentro del panel lateral.",
-      "html": "<label class=\"ds-category\"><input type=\"checkbox\" checked>Un poco de todo</label>",
-      "css": ".ds-category{font-family:\"DM Sans\",sans-serif;color:#320a2a;display:flex;gap:12px;align-items:center;min-height:52px;border-bottom:1px solid #af8e79;font-size:.9rem;background:#fff0ce;cursor:pointer}.ds-category input{width:19px;height:19px;accent-color:#08736f;margin:0 3px}.ds-category input:focus-visible{outline:3px solid #9e2f59;outline-offset:4px}.ds-category:hover{background:#f4e0b9}.ds-category:active{background:#f4e0b9}"
+      "description": "Checkbox y botón de ayuda separados; una explicación abierta sin cambiar selección, con tres tarjetas reales del catálogo.",
+      "html": "<div class=\"ds-category-item\"><div class=\"ds-category-row\"><label class=\"ds-category\"><input type=\"checkbox\" checked>Costumbres argentinas</label><button class=\"ds-category-info\" type=\"button\" aria-label=\"Sobre costumbres argentinas\" aria-expanded=\"true\" aria-controls=\"ds-category-help\">ⓘ</button></div><div class=\"ds-category-details\" id=\"ds-category-help\" role=\"region\" aria-label=\"Sobre costumbres argentinas\"><p>Costumbres, comidas y símbolos argentinos.</p><p class=\"ds-category-examples\"><strong>Tarjetas como:</strong> Mate, Empanada, Obelisco.</p></div></div>",
+      "css": ".ds-category{font-family:\"DM Sans\",sans-serif;color:#320a2a;display:flex;gap:12px;align-items:center;min-height:52px;font-size:.9rem;background:#fff0ce;cursor:pointer}.ds-category input{width:19px;height:19px;accent-color:#08736f;margin:0 3px}.ds-category input:focus-visible{outline:3px solid #9e2f59;outline-offset:4px}.ds-category:hover{background:#f4e0b9}.ds-category:active{background:#f4e0b9}.ds-category-item{background:#fff0ce;border-bottom:1px solid #af8e79;font-family:\"DM Sans\",sans-serif;color:#320a2a}.ds-category-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center}.ds-category-info{display:flex;align-items:center;justify-content:center;width:44px;min-height:44px;border:0;border-radius:7px;background:transparent;color:#08736f;font:700 1rem \"DM Sans\",sans-serif;cursor:pointer}.ds-category-info[aria-expanded=\"true\"]{background:#f8c51e;color:#320a2a}.ds-category-info:hover{background:#320a2a0c}.ds-category-info:focus-visible{outline:3px solid #9e2f59;outline-offset:4px}.ds-category-info:active{background:#f8c51e}.ds-category-details{padding:0 8px 15px 34px;font-size:.85rem;line-height:1.5}.ds-category-details p{margin:0 0 8px}.ds-category-details p:last-child{margin-bottom:0}.ds-category-examples{color:#68434e;font-size:.8rem}"
     },
     {
       "name": "Compact action",
@@ -376,6 +405,13 @@
       "description": "Rótulo verde de la preparación.",
       "html": "<h2 class=\"ds-speech\"><span>Categorías</span></h2>",
       "css": ".ds-speech{position:relative;display:inline-block;background:#088683;color:#fff0ce;border:3px solid #320a2a;padding:8px 20px;font:800 1.8rem/1.05 Fraunces,Georgia,serif;letter-spacing:-.035em;transform:skew(-8deg,-2deg);margin:0 0 24px}.ds-speech span{display:block;transform:skewX(8deg)}.ds-speech:after{content:\"\";position:absolute;left:2%;bottom:-13px;border-top:14px solid #320a2a;border-right:14px solid transparent}"
+    },
+    {
+      "name": "Home card fan",
+      "kind": "custom",
+      "description": "Pequeño abanico decorativo sobre el formulario; se reduce hasta 720px de alto y se oculta hasta 560px.",
+      "html": "<div class=\"ds-home-deck\" aria-hidden=\"true\"><span class=\"ds-mini-card\"><svg viewBox=\"0 0 80 80\"><path d=\"M25 25h30v23q0 20-15 20T25 48Z\" fill=\"#f8c51e\" stroke=\"#320a2a\" stroke-width=\"2\"/><path d=\"m44 29 9-23\" stroke=\"#320a2a\" stroke-width=\"3\"/></svg></span><span class=\"ds-mini-card\"><svg viewBox=\"0 0 80 80\"><circle cx=\"40\" cy=\"40\" r=\"25\" fill=\"#f8c51e\" stroke=\"#320a2a\" stroke-width=\"2\"/><path d=\"M20 25q20 10 40 30M16 47l48-13\" fill=\"none\" stroke=\"#320a2a\" stroke-width=\"2\"/></svg></span><span class=\"ds-mini-card\"><svg viewBox=\"0 0 80 80\"><path d=\"M49 14a27 27 0 1 0 11 45A29 29 0 0 1 49 14Z\" fill=\"#f8c51e\" stroke=\"#320a2a\" stroke-width=\"2\"/></svg></span></div>",
+      "css": ".ds-home-deck{position:relative;width:164px;height:90px;margin:0 auto 22px;pointer-events:none}.ds-mini-card{position:absolute;left:calc(50% - 29px);bottom:0;box-sizing:border-box;width:58px;height:78px;border:2px solid #320a2a;border-radius:8px;background:#fff9ed;display:flex;align-items:center;justify-content:center}.ds-mini-card:before{content:\"\";position:absolute;inset:4px;border:1px solid #088683;border-radius:3px}.ds-mini-card:first-child{transform:translateX(-37px) rotate(-19deg);background:#f8c51e}.ds-mini-card:nth-child(2){transform:translateX(37px) rotate(17deg);background:#f0b0a7}.ds-mini-card:last-child{transform:translateY(-7px) rotate(-3deg)}.ds-mini-card svg{width:88%;height:76%}@media(max-height:720px){.ds-home-deck{height:64px;margin-bottom:14px;transform:scale(.8);transform-origin:center bottom}}@media(max-height:560px){.ds-home-deck{display:none}}"
     }
   ],
   "narrative": {

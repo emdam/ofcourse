@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { cardIllustration, illustratedWords } from "../../src/card-art.js";
 async function completeRound(page) {
   await page.getByRole("button", { name: "Iniciar" }).click();
   await page.evaluate(() => {
@@ -150,6 +151,15 @@ test("capturas móvil y escritorio, sin overflow ni errores del navegador", asyn
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+  await page.setViewportSize({ width: 1200, height: 1000 });
+  await page.setContent(`<html lang="es"><head><style>
+    :root { --ink:#320a2a; --wine:#320a2a; --paper:#fff9ed; --yellow:#f8c51e; --pink:#f0b0a7; --teal:#088683; }
+    body { background:#fff0ce; color:var(--ink); font-family:Arial,sans-serif; margin:24px; }
+    h1 { font-size:22px; } main { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; }
+    figure { background:var(--paper); border:2px solid var(--ink); border-radius:10px; margin:0; padding:10px; text-align:center; }
+    svg { width:146px; height:145px; display:block; margin:auto; } figcaption { font-size:15px; padding-top:8px; }
+  </style></head><body><h1>OfCourse · 24 ilustraciones del catálogo</h1><main>${illustratedWords.map((word) => `<figure>${cardIllustration(word)}<figcaption>${word}</figcaption></figure>`).join("")}</main></body></html>`);
+  await page.screenshot({ path: ".impeccable/review/card-art-gallery.png", fullPage: true });
   expect(errors).toEqual([]);
 });
 
@@ -379,4 +389,73 @@ test("el pie queda abajo en pantallas altas y no tapa el contenido largo", async
   const footer = await page.locator(".site-footer").boundingBox();
   const main = await page.locator("main").boundingBox();
   expect(footer.y).toBeGreaterThanOrEqual(main.y + main.height - 1);
+});
+
+
+test("la información de categorías se despliega sin cambiar la selección y se usa con teclado", async ({ page }) => {
+  await page.goto("./");
+  await page.getByRole("button", { name: "Configurar", exact: true }).click();
+  const first = page.getByRole("button", { name: "Sobre Bien de acá", exact: true });
+  await first.focus();
+  await first.press("Enter");
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("region", { name: "Sobre Bien de acá", exact: true })).toContainText("Mate, Empanada, Obelisco");
+  await expect(page.getByLabel("Bien de acá", { exact: true })).toBeChecked();
+  await expect(page.locator("#draft-count")).toHaveText("9 de 9 elegidas");
+  await page.screenshot({ path: ".impeccable/review/category-help-mobile.png", fullPage: true, animations: "disabled" });
+  const details = await page.getByRole("region", { name: "Sobre Bien de acá", exact: true }).boundingBox();
+  expect(details.x).toBeGreaterThanOrEqual(0);
+  expect(details.x + details.width).toBeLessThanOrEqual(390);
+  const second = page.getByRole("button", { name: "Sobre Comer y tomar", exact: true });
+  await second.click();
+  await expect(first).toHaveAttribute("aria-expanded", "false");
+  await expect(second).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("region", { name: "Sobre Bien de acá", exact: true })).toBeHidden();
+  await second.click();
+  await expect(second).toHaveAttribute("aria-expanded", "false");
+  await page.getByRole("button", { name: "Sobre Personajes argentinos", exact: true }).click();
+  await expect(page.getByRole("region", { name: "Sobre Personajes argentinos", exact: true })).toContainText("Minguito");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Configurar", exact: true })).toBeFocused();
+  await expect(page.locator("#category-count")).toHaveText("9 de 9 elegidas");
+});
+
+test("la ayuda y las ilustraciones nuevas siguen disponibles sin conexión", async ({ page, context }) => {
+  await page.goto("./");
+  await expect(page.locator("#offline-status")).toContainText("Lista para jugar sin conexión", { timeout: 20000 });
+  await context.setOffline(true);
+  await page.reload();
+  await page.getByRole("button", { name: "Configurar", exact: true }).click();
+  await page.getByRole("button", { name: "Sobre Aire libre", exact: true }).click();
+  await expect(page.getByRole("region", { name: "Sobre Aire libre", exact: true })).toContainText("Luna, Bosque, Mariposa");
+  await page.getByRole("button", { name: "Cerrar categorías" }).click();
+  await page.getByRole("button", { name: "Jugar", exact: true }).click();
+  await page.evaluate(() => {
+    const session = JSON.parse(localStorage.getItem("ofcourse-session"));
+    session.cards[0] = { word: "Empanada", category: "Bien de acá" };
+    localStorage.setItem("ofcourse-session", JSON.stringify(session));
+  });
+  await page.reload();
+  await expect(page.locator(".card-word")).toHaveText("Empanada");
+  await expect(page.locator(".playing-card .card-art")).toBeVisible();
+  await page.screenshot({ path: ".impeccable/review/new-illustration-mobile.png", fullPage: true, animations: "disabled" });
+});
+
+test("la preparación se centra entre cabecera y pie y sigue accesible en pantalla baja", async ({ page }) => {
+  await page.goto("./");
+  await page.evaluate(() => document.fonts.ready);
+  const bounds = await page.evaluate(() => {
+    const header = document.querySelector(".site-header").getBoundingClientRect();
+    const footer = document.querySelector(".site-footer").getBoundingClientRect();
+    const stack = document.querySelector(".home-stack").getBoundingClientRect();
+    return { above: stack.top - header.bottom, below: footer.top - stack.bottom };
+  });
+  expect(Math.abs(bounds.above - bounds.below)).toBeLessThan(20);
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.screenshot({ path: ".impeccable/review/home-small.png", fullPage: true });
+  await expect(page.getByRole("button", { name: "Jugar", exact: true })).toBeInViewport();
+  await page.getByRole("button", { name: "Configurar", exact: true }).click();
+  await page.getByRole("button", { name: "Sobre Personajes argentinos", exact: true }).click();
+  await expect(page.getByRole("region", { name: "Sobre Personajes argentinos", exact: true })).toBeInViewport();
+  await expect(page.getByRole("button", { name: "Listo", exact: true })).toBeInViewport();
 });
