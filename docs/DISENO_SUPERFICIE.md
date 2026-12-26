@@ -33,3 +33,8 @@ El usuario aprobó «Ok, avanza» sobre la propuesta de centrar el bloque con un
 ## Distribución final aprobada
 
 Tras comparar dos bocetos, el usuario eligió configuración → cartas → Jugar y pidió acercar Jugar a las cartas para formar un bloque. El DOM mantiene este orden dentro del mismo formulario. Las opciones se agrupan arriba; el bloque de juego conserva un intervalo corto entre el mazo y la acción, con separación mayor respecto de la configuración. Los rótulos y acciones secundarias reducen su escala; el contador queda en la segunda fila del grupo de categorías. La identidad, el footer y la lógica de juego no cambian.
+
+
+## Personalizado aprobado
+
+El usuario aprobó implementar docs/PLAN_PERSONALIZADO.md. Se suma una categoría virtual local dentro del panel, con acceso a editor de una tarjeta por renglón. El editor, importación y confirmaciones usan vistas del mismo diálogo para no apilar modales. La selección de categorías se mantiene en borrador al editar. Crear o guardar no selecciona automáticamente la categoría. Se valida un mínimo de tres tarjetas únicas en el conjunto seleccionado. Se preservan la composición del inicio, el catálogo público, las partidas y el proveedor IA opcional. El almacenamiento y los archivos de respaldo son locales; los datos del usuario no se agregan a archivos publicados.

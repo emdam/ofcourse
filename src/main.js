@@ -1,4 +1,7 @@
 import "./style.css";
+import { CUSTOM_ID, customCategory, loadCustomCards } from "./custom-cards.js";
+import { mountCustomEditor } from "./custom-editor.js";
+import { validCardList } from "./card-list.js";
 import { cardIllustration } from "./card-art.js";
 import { createScreenWakeLock } from "./screen-wake-lock.js";
 import {
@@ -7,6 +10,7 @@ import {
   replaceCurrentCard,
   remainingSeconds,
   validSession,
+  sessionFromDeck,
 } from "./game.js";
 
 const base = import.meta.env.BASE_URL;
@@ -55,6 +59,7 @@ function write(key, value) {
 }
 let prefs = read("ofcourse-preferences", {});
 if (!prefs || typeof prefs !== "object" || Array.isArray(prefs)) prefs = {};
+let customState = loadCustomCards();
 let session = read("ofcourse-session", null);
 if (!validSession(session)) session = null;
 let catalog;
@@ -112,12 +117,22 @@ function durationValue() {
     ? prefs.duration
     : 60;
 }
+function availableCategories() {
+  return [...catalog.categories, customCategory(customState.cards)];
+}
+function selectableCategories() { return availableCategories().filter((category) => category.cards.length); }
 function selectedCategories() {
   return Array.isArray(prefs.categories)
-    ? prefs.categories.filter((id) =>
-        catalog.categories.some((c) => c.id === id),
-      )
-    : catalog.categories.map((c) => c.id);
+    ? prefs.categories.filter((id) => selectableCategories().some((category) => category.id === id))
+    : catalog.categories.map((category) => category.id);
+}
+function categorySummary() { return `${selectedCategories().length} de ${selectableCategories().length} elegidas`; }
+function selectionError(ids) {
+  if (!ids.length) return "Elegí al menos una categoría.";
+  const words = new Set(availableCategories().filter((category) => ids.includes(category.id)).flatMap((category) => category.cards).map(normalizeWord));
+  if (words.size >= 3) return "";
+  if (ids.length === 1 && ids[0] === CUSTOM_ID) return `Agregá ${3 - words.size} ${3 - words.size === 1 ? "tarjeta" : "tarjetas"} a Personalizado o elegí otra categoría para mezclar.`;
+  return "Elegí categorías con al menos tres tarjetas diferentes.";
 }
 function go(next) {
   if (location.hash === `#${next}`) render();
@@ -153,7 +168,7 @@ function home() {
   ${session ? '<a class="resume-link" href="#game">Retomar partida en curso' + icon("arrow") + '</a>' : ""}
   <form id="setup-form" class="setup"><div class="setup-options">
   ${configuration.ai?.enabled ? `<div class="mode-switch" aria-label="Origen de las tarjetas"><button type="button" data-mode="classic" aria-pressed="${mode === "classic"}">Mazo incluido</button><button type="button" data-mode="ai" aria-pressed="${mode === "ai"}">Crear con IA</button></div>` : ""}
-  ${mode === "classic" ? `<section class="category-summary" aria-label="Categorías"><h2><span>Categorías</span></h2><button type="button" class="configure-button" id="configure-categories" aria-haspopup="dialog" aria-describedby="category-count">Configurar${icon("arrow")}</button><p id="category-count">${selected.length} de ${catalog.categories.length} elegidas</p></section>` : `<div class="ai-form"><label for="ai-category">Inventá tu categoría</label><input id="ai-category" type="text" name="theme" maxlength="100" minlength="2" placeholder="Por ejemplo: verano argentino" required><label for="ai-token">Clave de acceso <small>(si tu servidor la pide)</small></label><input id="ai-token" type="password" name="token" autocomplete="off" placeholder="No se guarda en el dispositivo"><p class="fine-print">Necesita conexión con tu servicio de IA.</p></div>`}
+  ${mode === "classic" ? `<section class="category-summary" aria-label="Categorías"><h2><span>Categorías</span></h2><button type="button" class="configure-button" id="configure-categories" aria-haspopup="dialog" aria-describedby="category-count">Configurar${icon("arrow")}</button><p id="category-count">${categorySummary()}</p></section>` : `<div class="ai-form"><label for="ai-category">Inventá tu categoría</label><input id="ai-category" type="text" name="theme" maxlength="100" minlength="2" placeholder="Por ejemplo: verano argentino" required><label for="ai-token">Clave de acceso <small>(si tu servidor la pide)</small></label><input id="ai-token" type="password" name="token" autocomplete="off" placeholder="No se guarda en el dispositivo"><p class="fine-print">Necesita conexión con tu servicio de IA.</p></div>`}
   <div class="duration-row"><label for="duration"><span>Tiempo por ronda</span></label><div class="duration-control"><input id="duration" name="duration" type="number" min="10" max="600" step="1" value="${durationValue()}" required inputmode="numeric"><span>seg.</span></div></div>
   </div><div class="home-play-block"><div class="home-deck" aria-hidden="true">${["Mate", "Pelota", "Luna"].map((word) => `<span class="mini-card">${cardIllustration(word)}</span>`).join("")}</div>
   <p class="error" id="setup-error" role="alert"></p>
@@ -222,19 +237,21 @@ function render(focus = true) {
     window.scrollTo(0, 0);
   }
 }
-function openDialog(markup, className, trigger) {
+function openDialog(markup, className, trigger, { onDismiss } = {}) {
   const openingPhase = session?.phase;
   const dialog = document.createElement("dialog");
   dialog.className = className;
   dialog.setAttribute("aria-labelledby", "dialog-title");
   dialog.innerHTML = markup;
   app.append(dialog);
+  const dismiss = () => onDismiss ? onDismiss(dialog) : dialog.close();
+  dialog.addEventListener("cancel", (event) => { event.preventDefault(); dismiss(); });
   dialog.addEventListener("click", (event) => {
     if (event.target !== dialog) return;
     const box = dialog.getBoundingClientRect();
-    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dismiss();
   });
-  dialog.querySelectorAll("[data-close]").forEach((button) => button.addEventListener("click", () => dialog.close()));
+  dialog.querySelectorAll("[data-close]").forEach((button) => button.addEventListener("click", dismiss));
   dialog.addEventListener("close", () => {
     dialog.remove();
     if (openingPhase !== session?.phase) render(false);
@@ -251,20 +268,29 @@ function confirmAction(title, action, trigger = document.activeElement) {
   });
 }
 function configureCategories(event) {
-  const selected = selectedCategories();
-  const rows = catalog.categories.map((category, index) => {
-    const detailsId = `category-details-${index}`;
-    const buttonId = `category-info-${index}`;
-    const checkboxId = `category-check-${index}`;
-    const description = category.description || `Consignas de ${category.name}.`;
-    const examples = Array.isArray(category.examples) && category.examples.length
-      ? category.examples.slice(0, 3)
-      : category.cards.slice(0, 3);
-    return `<div class="category-item"><div class="category-row"><label class="category-option" for="${checkboxId}"><input id="${checkboxId}" type="checkbox" name="category" value="${escape(category.id)}" ${selected.includes(category.id) ? "checked" : ""}><span>${escape(category.name)}</span></label><button type="button" class="category-info icon-button" id="${buttonId}" aria-label="Sobre ${escape(category.name)}" aria-expanded="false" aria-controls="${detailsId}">${icon("info")}</button></div><div class="category-details" id="${detailsId}" role="region" aria-labelledby="${buttonId}" hidden><p>${escape(description)}</p><p class="category-examples"><strong>Tarjetas como:</strong> ${examples.map(escape).join(", ")}.</p></div></div>`;
-  }).join("");
-  const dialog = openDialog(`<div class="drawer-heading"><div><h2 id="dialog-title">Categorías</h2><p id="draft-count" aria-live="polite"></p></div><button class="icon-button" data-close aria-label="Cerrar categorías">${icon("close")}</button></div><div class="drawer-options"><label class="category-option all-categories"><input id="all-categories" type="checkbox">Todas</label>${rows}</div><div class="drawer-bottom"><p id="category-error" class="error" role="status"></p><button class="button button-primary button-wide" id="apply-categories">Listo</button></div>`, "category-drawer", event.currentTarget);
-  dialog.querySelectorAll(".category-info").forEach((button) => {
-    button.addEventListener("click", () => {
+  const selected = new Set(selectedCategories());
+  let editor;
+  let inEditor = false;
+  const dialog = openDialog("", "category-drawer", event.currentTarget, {
+    onDismiss: () => inEditor ? editor.requestLeave(true) : dialog.close(),
+  });
+  function showList(focus = "close-categories") {
+    editor?.dispose();
+    editor = null;
+    inEditor = false;
+    const categories = availableCategories();
+    const rows = categories.map((category, index) => {
+      const local = category.id === CUSTOM_ID;
+      const detailsId = `category-details-${index}`;
+      const buttonId = `category-info-${index}`;
+      const checkboxId = `category-check-${index}`;
+      const description = category.description || `Consignas de ${category.name}.`;
+      const examples = Array.isArray(category.examples) ? category.examples.slice(0, 3) : category.cards.slice(0, 3);
+      return `<div class="category-item ${local ? "local-category" : ""}"><div class="category-row"><label class="category-option" for="${checkboxId}"><input id="${checkboxId}" type="checkbox" name="category" value="${escape(category.id)}" aria-label="${escape(category.name)}" ${selected.has(category.id) ? "checked" : ""} ${!category.cards.length ? "disabled" : ""}><span>${escape(category.name)}${local ? `<small class="custom-library-count">${category.cards.length} ${category.cards.length === 1 ? "tarjeta" : "tarjetas"} · en este dispositivo</small>` : ""}</span></label><button type="button" class="category-info icon-button" id="${buttonId}" aria-label="Sobre ${escape(category.name)}" aria-expanded="false" aria-controls="${detailsId}">${icon("info")}</button></div><div class="category-details" id="${detailsId}" role="region" aria-labelledby="${buttonId}" hidden><p>${escape(description)}</p>${examples.length ? `<p class="category-examples"><strong>Tarjetas como:</strong> ${examples.map(escape).join(", ")}.</p>` : ""}</div>${local ? `<button type="button" class="custom-edit-link" id="edit-custom">${icon("pencil")}${customState.locked ? "Recuperar mazo" : category.cards.length ? "Editar tarjetas" : "Crear tarjetas"}</button>` : ""}</div>`;
+    }).join("");
+    dialog.innerHTML = `<div class="drawer-heading"><div><h2 id="dialog-title">Categorías</h2><p id="draft-count" aria-live="polite"></p></div><button type="button" class="icon-button" id="close-categories" aria-label="Cerrar categorías">${icon("close")}</button></div><div class="drawer-options"><label class="category-option all-categories"><input id="all-categories" type="checkbox">Todas</label>${rows}</div><div class="drawer-bottom"><p id="category-error" class="error" role="status"></p><button type="button" class="button button-primary button-wide" id="apply-categories">Listo</button></div>`;
+    dialog.querySelector("#close-categories").addEventListener("click", () => dialog.close());
+    dialog.querySelectorAll(".category-info").forEach((button) => button.addEventListener("click", () => {
       const willOpen = button.getAttribute("aria-expanded") !== "true";
       dialog.querySelectorAll(".category-info").forEach((other) => {
         other.setAttribute("aria-expanded", "false");
@@ -276,29 +302,52 @@ function configureCategories(event) {
         details.hidden = false;
         details.scrollIntoView({ block: "nearest" });
       }
+    }));
+    const boxes = [...dialog.querySelectorAll('[name="category"]:not(:disabled)')];
+    const all = dialog.querySelector("#all-categories");
+    const update = () => {
+      const count = boxes.filter((box) => selected.has(box.value)).length;
+      dialog.querySelector("#draft-count").textContent = `${count} de ${boxes.length} elegidas`;
+      all.checked = count === boxes.length;
+      all.indeterminate = count > 0 && count < boxes.length;
+      const error = selectionError([...selected]);
+      dialog.querySelector("#apply-categories").disabled = !!error;
+      dialog.querySelector("#category-error").textContent = error;
+    };
+    all.addEventListener("change", () => {
+      boxes.forEach((box) => { box.checked = all.checked; if (all.checked) selected.add(box.value); else selected.delete(box.value); });
+      update();
     });
-  });
-  const boxes = [...dialog.querySelectorAll('[name="category"]')];
-  const all = dialog.querySelector("#all-categories");
-  const apply = dialog.querySelector("#apply-categories");
-  const update = () => {
-    const count = boxes.filter((box) => box.checked).length;
-    dialog.querySelector("#draft-count").textContent = `${count} de ${boxes.length} elegidas`;
-    all.checked = count === boxes.length;
-    all.indeterminate = count > 0 && count < boxes.length;
-    apply.disabled = count === 0;
-    dialog.querySelector("#category-error").textContent = count === 0 ? "Elegí al menos una categoría." : "";
-  };
-  all.addEventListener("change", () => { boxes.forEach((box) => { box.checked = all.checked; }); update(); });
-  boxes.forEach((box) => box.addEventListener("change", update));
-  apply.addEventListener("click", () => {
-    prefs.categories = boxes.filter((box) => box.checked).map((box) => box.value);
-    write("ofcourse-preferences", prefs);
-    document.querySelector("#category-count").textContent = `${prefs.categories.length} de ${catalog.categories.length} elegidas`;
-    document.querySelector("#setup-error").textContent = "";
-    dialog.close();
-  });
-  update();
+    boxes.forEach((box) => box.addEventListener("change", () => { if (box.checked) selected.add(box.value); else selected.delete(box.value); update(); }));
+    dialog.querySelector("#apply-categories").addEventListener("click", () => {
+      if (selectionError([...selected])) return;
+      prefs.categories = [...selected];
+      write("ofcourse-preferences", prefs);
+      document.querySelector("#category-count").textContent = categorySummary();
+      document.querySelector("#setup-error").textContent = "";
+      dialog.close();
+    });
+    dialog.querySelector("#edit-custom").addEventListener("click", () => {
+      inEditor = true;
+      editor = mountCustomEditor({
+        dialog, state: customState, escape, icon,
+        onBack: () => showList("edit-custom"), onClose: () => dialog.close(),
+        onSaved: (cards) => {
+          customState = { cards, error: "", raw: null, locked: false };
+          if (!cards.length) {
+            selected.delete(CUSTOM_ID);
+            if (Array.isArray(prefs.categories)) { prefs.categories = prefs.categories.filter((id) => id !== CUSTOM_ID); write("ofcourse-preferences", prefs); }
+          }
+          const count = document.querySelector("#category-count");
+          if (count) count.textContent = categorySummary();
+          showList("edit-custom");
+        },
+      });
+    });
+    update();
+    dialog.querySelector(`#${focus}`)?.focus({ preventScroll: true });
+  }
+  showList();
 }
 function bind() {
   document.querySelector("#configure-categories")?.addEventListener("click", configureCategories);
@@ -395,12 +444,11 @@ async function startGame(event) {
   }
   capturePreferences();
   try {
-    let cards;
-    let remainingCards;
+    let deck;
     if (mode === "classic") {
-      const deck = createDeck(catalog.categories, selectedCategories());
-      cards = deck.slice(0, 3);
-      remainingCards = deck.slice(3);
+      const error = selectionError(selectedCategories());
+      if (error) throw new Error(error);
+      deck = createDeck(availableCategories(), selectedCategories());
     } else {
       if (!navigator.onLine)
         throw new Error(
@@ -449,31 +497,11 @@ async function startGame(event) {
         throw new Error(
           "El servicio devolvió tarjetas inválidas. Probá otra vez.",
         );
-      const uniqueWords = [
-        ...new Map(
-          body.cards.map((word) => [normalizeWord(word), word.trim()]),
-        ).values(),
-      ];
-      if (uniqueWords.length < 3)
-        throw new Error(
-          "La IA no devolvió suficientes tarjetas diferentes. Probá otra vez.",
-        );
-      const deck = uniqueWords.map((word) => ({
-        word,
-        category: values.get("theme").trim(),
-      }));
-      cards = deck.slice(0, 3);
-      remainingCards = deck.slice(3);
+      const uniqueWords = validCardList(body.cards, { maxCards: 30 });
+      if (uniqueWords.length < 3) throw new Error("La IA no devolvió suficientes tarjetas diferentes. Probá otra vez.");
+      deck = uniqueWords.map((word) => ({ word, category: values.get("theme").trim() }));
     }
-    session = {
-      cards,
-      remainingCards,
-      source: mode,
-      round: 0,
-      duration,
-      phase: "ready",
-      deadline: null,
-    };
+    session = sessionFromDeck(deck, duration, mode);
     persistSession();
     go("game");
   } catch (cause) {

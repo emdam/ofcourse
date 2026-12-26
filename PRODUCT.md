@@ -119,3 +119,12 @@ El mazo dispone de 24 ilustraciones propias: se agregan Empanada, Alfajor, Obeli
 ## Distribución final del inicio
 
 Configuración primero: Categorías y Configurar se alinean en una misma fila y el contador queda debajo; duración conserva su campo asociado. Luego aparecen las cartas y Jugar juntos, con una separación breve entre ambos y más aire respecto de las opciones. Se conserva el footer abajo y se comprime el espacio decorativo en pantallas bajas. El ancho del formulario deja de depender de la altura de pantalla y se limita a 520px para mantener lectura y controles cómodos.
+
+
+## Categoría Personalizado
+
+Cada navegador/PWA dispone de un mazo manual local: Personalizado, accesible desde Configurar categorías. Admite nombres y frases breves, una tarjeta por renglón, hasta 500 tarjetas de 100 caracteres. Guarda escritura y tildes y omite repetidas sin distinguir tildes o mayúsculas. La regla de una palabra corresponde a las respuestas de los jugadores.
+
+Funciona offline en la edición pública y en Mercurio, sin IA ni cuentas. Se puede seleccionar sola o mezclada; el conjunto necesita tres tarjetas distintas. Guardar o importar no la selecciona automáticamente. El mazo vacío se puede editar, pero no seleccionar. Editar o vaciar no modifica una partida ya iniciada.
+
+Exportación e importación JSON versionada, combinación predeterminada y reemplazo explícito con vista previa. Los archivos se leen y descargan localmente; no se envían tarjetas al servidor. GitHub Pages, Mercurio y cada dispositivo conservan datos independientes. Las actualizaciones no borran el mazo; limpiar los datos del navegador puede hacerlo. Exportar permite respaldarlo y trasladarlo. Guardar contenido generado por IA sigue fuera de esta primera etapa.

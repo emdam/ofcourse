@@ -85,3 +85,14 @@ export function validSession(value) {
     (value.phase !== "running" || Number.isFinite(value.deadline))
   );
 }
+
+export function sessionFromDeck(deck, duration, source = "classic") {
+  if (!Array.isArray(deck) || deck.length < 3) throw new Error("Elegí categorías con al menos tres tarjetas diferentes.");
+  const session = {
+    cards: deck.slice(0, 3).map((card) => ({ ...card })),
+    remainingCards: deck.slice(3).map((card) => ({ ...card })),
+    source, round: 0, duration, phase: "ready", deadline: null,
+  };
+  if (!validSession(session)) throw new Error("El mazo o la duración no son válidos.");
+  return session;
+}

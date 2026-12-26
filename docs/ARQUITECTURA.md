@@ -21,3 +21,12 @@ El build admite prefijos de ruta como `/ofcourse/`. Catálogo, manifest y servic
 ## Repositorios y publicación
 
 Propuesta aceptada: Gitea principal, réplica unidireccional hacia GitHub. GitHub Actions construye/publica Pages. Gitea valida el proyecto con su workflow independiente. La sincronización de commits no se confunde con un despliegue: la automatización de Mercurio se configura después de verificar runner, permisos y checkout limpio.
+
+
+## Mazo manual local
+
+`src/custom-cards.js` conserva Personalizado en la clave independiente `ofcourse-custom-cards` de localStorage: `{schemaVersion: 1, cards: string[]}`. No modifica el catálogo estático ni requiere una API. `src/card-list.js` comparte normalización y validación entre carga manual e IA; `sessionFromDeck` prepara la misma estructura de partida para ambos orígenes. La sesión contiene una copia del mazo preparado, independiente de cambios posteriores en la biblioteca.
+
+`src/custom-editor.js` ofrece edición, vista previa, importación/combinación/reemplazo y exportación dentro del panel de categorías. Un borrador no se guarda hasta confirmar Guardar; salir con cambios pide descartarlos. Vaciar o restablecer requiere confirmación. Se limita a 500 tarjetas de 100 caracteres y archivos de 256 KB; el contenido se representa como texto.
+
+Errores de almacenamiento conservan el borrador y permiten exportarlo. Un mazo corrupto o de versión desconocida se bloquea para evitar sobrescritura silenciosa: puede descargarse la copia original y restablecerse explícitamente. El service worker distribuye los módulos con el resto de la app; actualizar la caché estática no elimina localStorage. No hay sincronización entre orígenes/dispositivos ni persistencia remota.

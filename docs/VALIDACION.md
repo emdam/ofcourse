@@ -93,3 +93,14 @@ Verificación: build de producción aprobado, 22 pruebas de lógica/API y 21 de 
 Se aplicó la distribución elegida tras los bocetos: opciones arriba, mazo en el medio y Jugar a 20px del mazo (16px en pantallas bajas), formando un bloque de acción. Categorías y Configurar comparten centro vertical y el contador queda en otra fila; duración y su campo también se alinean. Se redujeron rótulos y acciones secundarias conservando tamaños mínimos legibles y objetivos táctiles. No cambian las 24 ilustraciones, ayudas, juego ni IA.
 
 Verificación: 22 pruebas de lógica/API y 21 E2E aprobadas. El caso de layout comprueba centros de título/acción y tiempo/campo, posición del contador, orden opciones–mazo–Jugar, intervalo del bloque, separación del footer y accesibilidad en 320×568. Se inspeccionaron capturas móvil, escritorio y pantalla angosta. El detector de layout antes y después devolvió cero hallazgos. Se conserva el trabajo concurrente no relacionado fuera del commit de esta iteración. La revisión final dio ship para el cambio de distribución.
+
+
+## Personalizado sin servidor
+
+26 de diciembre de 2026. Se incorporó el mazo local editable dentro de Configurar categorías, con importación/exportación JSON, deduplicación, validación y recuperación explícita. No cambia el catálogo público de 9 categorías y 200 tarjetas. Guardar no selecciona el mazo y una sesión iniciada conserva sus tarjetas al editar o vaciar la biblioteca.
+
+Verificación local: 28 pruebas de lógica/API y 29 E2E de Chrome aprobadas. Los casos nuevos cubren selección individual o mezclada, mínimo de tres tarjetas, guardado sin selección automática, persistencia, descarte de borrador con Escape, importación combinada/reemplazo con revisión, descarga de JSON, creación/importación/juego offline sin POST a una API, texto HTML tratado literalmente, errores de cuota sin pérdida de borrador y copia de versión desconocida sin sobrescritura. Se revisaron capturas del editor y de importación en 390px, escritorio 1366px y pantalla pequeña de 320×568, con acciones de guardado accesibles y área central desplazable.
+
+Límite: navegador Chrome automatizado con viewport emulado; no se verificó esta ampliación en un teléfono físico ni se promete sincronización entre navegador/PWA/dispositivos. Guardar las tarjetas creadas por IA queda fuera de esta etapa.
+
+La revisión independiente final dio `ship` para esta extensión tras revisar código y seis capturas (categorías vacías, editor, importación, recuperación, escritorio y pantalla pequeña). El detector devolvió una advertencia sobre Fraunces y 59 recomendaciones de tokens/documentación; se preservó la tipografía de la identidad aprobada.
