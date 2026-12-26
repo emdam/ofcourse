@@ -35,6 +35,11 @@ typography:
     fontWeight: 800
     lineHeight: 1.1
     letterSpacing: "-0.035em"
+  card-category:
+    fontFamily: "DM Sans, sans-serif"
+    fontSize: ".75rem"
+    fontWeight: 700
+    lineHeight: 1.3
   body:
     fontFamily: "DM Sans, sans-serif"
     fontWeight: 400
@@ -73,8 +78,14 @@ components:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
     rounded: "{rounded.playing-card}"
-    padding: "38px 26px 30px"
+    padding: "18px 26px 24px"
     width: "100%"
+  card-category:
+    backgroundColor: "{colors.teal-dark}"
+    textColor: "{colors.cream}"
+    typography: "{typography.card-category}"
+    rounded: "6px"
+    padding: "6px 12px"
   duration-control:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
@@ -131,7 +142,7 @@ La ilustración conserva su paleta propia: tinta berenjena `#241B29`, crema `#FF
 
 Verde petróleo, coral y mostaza contrastan con crema y tinta berenjena: color pleno, marcos fuertes y espíritu de juego de mesa impreso.
 
-- **Verde petróleo** (`teal`): cabecera de borde a borde y rótulos de preparación. `teal-dark` mantiene legibilidad en selección nativa y selector de modo activo.
+- **Verde petróleo** (`teal`): cabecera de borde a borde y rótulos de preparación. `teal-dark` mantiene legibilidad en selección nativa, selector de modo activo y etiqueta de categoría en la carta.
 - **Coral** (`coral`, `coral-hover`): cartel de marca y acción principal; el hover del botón intensifica el coral.
 - **Mostaza** (`yellow`): globo de bajada, Configurar, acciones secundarias, indicador de ronda y pie.
 - **Tinta berenjena** (`ink`): contornos, lectura y consigna. `wine` es un alias de implementación con el mismo valor, ya no un color vino independiente.
@@ -148,7 +159,7 @@ Fraunces 800 es la voz visible del juego; Fraunces 600 italic compone «Coincidi
 - **Rótulos:** Categorías usa Fraunces 800 con `max(20px, calc(var(--u) * 64))`; Configurar usa DM Sans con `max(1rem, calc(var(--u) * 42))`; Tiempo por ronda usa `max(19px, calc(var(--u) * 56))`, preservando el mínimo de lectura en pantallas angostas. Jugar usa 124 unidades del formulario, interlínea 1. Estos tamaños escalan con `--u`.
 - **Lectura:** títulos `display`; subtítulos de 1.65rem con interlínea 1.15; párrafos DM Sans con interlínea 1.6.
 - **Consigna:** `card-word`; sin placa aumenta a `clamp(2.3rem, 8vw, 3.4rem)`, centrada y con ajuste de palabras largas.
-- **Reloj:** `timer`, números tabulares; «¡Tiempo!» pasa a 2.2rem en tinta. Categoría .7rem y controles compactos .75–.8rem.
+- **Reloj:** `timer`, números tabulares; «¡Tiempo!» pasa a 2.2rem en tinta. Etiqueta de categoría `card-category`, .75rem en negrita con interlínea 1.3; controles compactos .75–.8rem.
 
 ## Layout
 
@@ -156,7 +167,7 @@ La cabecera conserva escala de tablero: `--board-width: min(100vw, calc(100svh *
 
 La cabecera inicial mide 457 unidades del tablero. El bloque completo de preparación se centra verticalmente entre cabecera y pie: `flex: 1 0 auto`, columna con `justify-content: center`, relleno superior de 32px, inferior de 48px y laterales de 33 unidades del formulario. La escala del formulario depende solo del ancho, sin encoger por la altura de ventana. El orden es configuración → cartas → Jugar: `.setup-options` reúne categorías y duración, y `.home-play-block` mantiene el abanico cerca del botón con 20px de separación. La distancia entre configuración y bloque de juego es `clamp(32px, 7svh, 64px)`; entre opciones, `clamp(24px, 4svh, 36px)`. No hay divisor negro ni margen inferior en categorías. El título y Configurar comparten la primera fila centrada de una cuadrícula; el conteo ocupa la segunda, con separación vertical de 8px. La separación horizontal es de 20px, o 12px hasta 360px; duración usa 16px, o 12px hasta 360px. Los rótulos admiten varias líneas en anchos pequeños. El abanico ocupa 156×82px y no añade margen exterior. Hasta 720px de alto, el contenido usa rellenos verticales de 16/24px, las opciones se separan 20px, los grupos 24px y cartas/Jugar 16px; el abanico reduce su alto a 58px y escala a .75. Hasta 560px se oculta para priorizar los controles. La partida conserva ancho máximo 448px y laterales de 24px, reducidos a 20px hasta 360px. Su cabecera tiene 84px de alto, o 72px en pantallas de hasta 680px; el arte compacto se limita a 448px. Las páginas de lectura admiten hasta 780px.
 
-La carta ocupa el ancho disponible hasta 330px y altura mínima base de 330px. Hasta 360px de ancho la mínima baja a 300px; en pantallas de hasta 740px de alto y más de 360px de ancho baja a 280px. El reloj queda centrado debajo y las acciones avanzan manualmente. Se respetan áreas seguras en cabecera, pie y panel lateral. El contenedor de la app ocupa al menos la altura de la ventana (`100vh` con `100dvh` como valor moderno) y usa flex vertical. El contenido principal no se comprime; el inicio crece para centrar su grupo salvo hasta 560px de alto, cuando deja de crecer; el pie de ancho completo queda abajo con margen superior automático cuando sobra espacio y continúa en el flujo después del contenido largo, sin superponerse. El error offline aparece antes del pie, que es el último elemento.
+La carta ocupa el ancho disponible hasta 330px y altura mínima base de 330px. Su columna usa relleno de 18px 26px 24px y separación de 16px entre la etiqueta de categoría en flujo normal y el bloque flexible que centra ilustración y consigna; puede crecer con nombres de categoría de varias líneas. Hasta 360px de ancho la mínima baja a 300px y el relleno lateral a 20px; en pantallas de hasta 740px de alto y más de 360px de ancho baja a 280px. El reloj queda centrado debajo y las acciones avanzan manualmente. Se respetan áreas seguras en cabecera, pie y panel lateral. El contenedor de la app ocupa al menos la altura de la ventana (`100vh` con `100dvh` como valor moderno) y usa flex vertical. El contenido principal no se comprime; el inicio crece para centrar su grupo salvo hasta 560px de alto, cuando deja de crecer; el pie de ancho completo queda abajo con margen superior automático cuando sobra espacio y continúa en el flujo después del contenido largo, sin superponerse. El error offline aparece antes del pie, que es el último elemento.
 
 ## Elevation & Depth
 
@@ -170,7 +181,7 @@ La carta entra desde 8px y −1° en .3s; el panel lateral desde la derecha en .
 
 Marcos de tinta de 3px en botones y carta; en preparación los bordes escalan con un mínimo de 2–3px. Botones generales de 12px de radio, campos IA de 9px, acciones compactas de 7px y carta o confirmación de 14px. Configurar, duración y Jugar usan radios de 32, 40 y 67 unidades del tablero. Rótulos verdes sesgados `skew(-8deg, -2deg)` y globo mostaza `skewY(-5deg)` refuerzan la composición impresa.
 
-La carta lleva marco interior verde de 1px a 7px del borde, con radio de 7px. Las categorías son filas con checkbox nativo. El panel lateral llega a los bordes verticales y conserva solo el borde izquierdo de tinta.
+La carta lleva marco interior verde de 1px a 7px del borde, con radio de 7px. Su etiqueta de categoría usa borde de tinta de 2px y radio de 6px. Las categorías son filas con checkbox nativo. El panel lateral llega a los bordes verticales y conserva solo el borde izquierdo de tinta.
 
 ## Components
 
@@ -183,7 +194,7 @@ La carta lleva marco interior verde de 1px a 7px del borde, con radio de 7px. La
 - **Editor de Personalizado:** vista dentro del mismo diálogo de categorías, con Volver a categorías, sin apilar modales ni perder la selección en borrador. Cuerpo desplazable (`flex: 1`, `min-height: 0`, relleno de 8px y margen de −8px) y fila de acciones fuera del área desplazable, siempre disponible. Textarea de papel y tinta, borde de 2px, radio de 9px, mínimo 160px de alto, relleno de 12px, DM Sans de 1rem e interlínea 1.6; admite redimensionar en vertical y conserva el foco de 3px separado 4px. Una tarjeta por renglón, hasta 500 de 100 caracteres: nombres y frases permitidos, espacios limpiados, escritura visible conservada y repetidas omitidas sin distinguir tildes o mayúsculas. Contador de .8rem en negrita con estado accesible; vista previa nativa `details` de las primeras seis entradas. Los ejemplos del placeholder son orientativos y no se guardan por defecto.
 - **Acciones y estados del editor:** Cancelar mostaza y Guardar coral comparten fila con separación de 12px, relleno de 10px y texto de 1rem. Las acciones primarias de todas las vistas del editor usan tinta sobre coral para contraste AA; esta variante `custom-save` no cambia el botón Jugar. Guardar se deshabilita sin cambios, con errores o almacenamiento bloqueado. Errores persistentes junto al campo, anunciados como alerta; un fallo de guardado conserva lo escrito y permite reintentar o exportar, sin anunciar éxito. El contenido guardado ilegible queda protegido en modo de solo lectura, con Exportar copia original y Restablecer mazo. Descartar cambios, vaciar o restablecer pide confirmación en otra vista del mismo panel; Seguir editando recibe foco inicialmente. El foco vuelve al encabezado al cambiar de vista. Reiniciar la partida no elimina el mazo local.
 - **Archivos de Personalizado:** Importar archivo, Exportar y Vaciar mazo son acciones compactas de papel con borde de tinta de 1px, radio de 7px, altura mínima de 44px y hover mostaza. El JSON local versionado se valida hasta 256 KB; la revisión ofrece radios nativos Combinar (predeterminado) o Reemplazar, contador de nuevas/repetidas y hasta ocho entradas de muestra. Aplicar modifica solo el borrador y requiere Guardar para persistir. Exportar descarga el texto válido del borrador, incluso antes de guardarlo. No se envían tarjetas a servicios, no se publican ni sincronizan automáticamente; el respaldo permite trasladarlas entre dispositivos y orígenes. La partida en curso conserva su copia, mientras las ediciones afectan las próximas. No agrega raster ni generación de imágenes: las coincidencias exactas pueden reutilizar el arte existente y las demás consignas son tipográficas. Alcance y reglas de estado: `docs/PLAN_PERSONALIZADO.md`.
-- **Carta de papel:** categoría arriba, placa opcional de 185×170px y consigna centrada. 24 placas vectoriales propias: Luna, Mate, Pelota, Llave, Anteojos, Reloj, Helado, Paraguas, Empanada, Alfajor, Obelisco, Pizza, Café, Chocolate, Montaña, Perro, Gato, Flor, Televisión, Radio, Valija, Bicicleta, Guitarra y Tijera. Asociación exacta tras normalizar tildes y mayúsculas, también con IA; el resto usa composición tipográfica. Representan solo la consigna y funcionan offline como SVG planos incluidos en el bundle. Esta ampliación no agrega imágenes raster ni generación durante la partida; la procedencia del PNG de marca permanece en `public/brand/PROVENANCE.md`.
+- **Carta de papel:** etiqueta de categoría arriba en flujo normal, con fondo `teal-dark`, texto crema, borde de tinta de 2px, radio de 6px y relleno de 6px 12px. DM Sans 700 de .75rem e interlínea 1.3, centrada, ancho máximo del contenido y ajuste de palabras en cualquier punto; conserva completo el nombre, incluso en temáticas propias de varias líneas. Un bloque flexible separado centra la placa opcional de 185×170px y la consigna, a 16px de la etiqueta; el papel conserva relleno de 18px 26px 24px. 24 placas vectoriales propias: Luna, Mate, Pelota, Llave, Anteojos, Reloj, Helado, Paraguas, Empanada, Alfajor, Obelisco, Pizza, Café, Chocolate, Montaña, Perro, Gato, Flor, Televisión, Radio, Valija, Bicicleta, Guitarra y Tijera. Asociación exacta tras normalizar tildes y mayúsculas, también con IA; el resto usa composición tipográfica. Representan solo la consigna y funcionan offline como SVG planos incluidos en el bundle. Esta ampliación no agrega imágenes raster ni generación durante la partida; la procedencia del PNG de marca permanece en `public/brand/PROVENANCE.md`.
 - **Reloj y estado:** reloj debajo de la carta, inicio y avance manual. Cambiar se deshabilita durante la cuenta regresiva; al vencer aparece «¡Tiempo!» sin retirar la consigna. El indicador de teléfono confirma pantalla encendida con descripción accesible; un fallo de Wake Lock permanece visible durante la ronda.
 - **Pie y avisos:** pie mostaza con Reglas, Planilla y Opciones de la app. El menú nativo `details` contiene instalación y estado offline; un fallo offline también permanece visible fuera. Errores contextuales persistentes; los cambios de carta se anuncian a lectores de pantalla. Actualizar se ofrece fuera de partidas. Confirmaciones nativas crema y tinta con acciones coral/mostaza; un diálogo no pierde el vencimiento del reloj.
 

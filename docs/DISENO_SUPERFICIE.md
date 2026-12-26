@@ -38,3 +38,8 @@ Tras comparar dos bocetos, el usuario eligió configuración → cartas → Juga
 ## Personalizado aprobado
 
 El usuario aprobó implementar docs/PLAN_PERSONALIZADO.md. Se suma una categoría virtual local dentro del panel, con acceso a editor de una tarjeta por renglón. El editor, importación y confirmaciones usan vistas del mismo diálogo para no apilar modales. La selección de categorías se mantiene en borrador al editar. Crear o guardar no selecciona automáticamente la categoría. Se valida un mínimo de tres tarjetas únicas en el conjunto seleccionado. Se preservan la composición del inicio, el catálogo público, las partidas y el proveedor IA opcional. El almacenamiento y los archivos de respaldo son locales; los datos del usuario no se agregan a archivos publicados.
+
+
+## Etiqueta de categoría en la carta
+
+Refinamiento solicitado por el usuario: dar un fondo a la categoría de la carta. Se usa una etiqueta verde oscuro con texto crema y borde de tinta, dentro del marco de papel. Mantiene el nombre completo y puede crecer a varias líneas para temáticas propias. La consigna y la ilustración permanecen en un bloque central separado, sin agregar controles ni adornos que compitan con ellas. Conserva la identidad Imprenta party y la lógica de rondas.

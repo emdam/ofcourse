@@ -336,9 +336,10 @@ button svg, a svg, summary svg { width: 20px; height: 20px; flex: none; }
 .game-topline > span { margin-left: 16px; padding: 6px 10px; border: 2px solid var(--ink); background: var(--yellow); color: var(--ink); font-weight: 700; border-radius: 6px; }
 .change-card { padding-right: 0; font-size: .75rem; }
 .change-card svg { width: 16px; height: 16px; }
-.playing-card { position: relative; width: 100%; max-width: 330px; min-height: 330px; margin: auto; background: var(--paper); color: var(--wine); border: 3px solid var(--ink); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 38px 26px 30px; animation: deal .3s cubic-bezier(.16,1,.3,1); }
+.playing-card { position: relative; width: 100%; max-width: 330px; min-height: 330px; margin: auto; background: var(--paper); color: var(--wine); border: 3px solid var(--ink); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 18px 26px 24px; animation: deal .3s cubic-bezier(.16,1,.3,1); }
 .playing-card::before { content: ""; position: absolute; inset: 7px; border: 1px solid var(--teal); border-radius: 7px; pointer-events: none; }
-.card-category { position: absolute; top: 19px; left: 20px; right: 20px; color: var(--ink); font-size: .7rem; text-align: center; }
+.card-category { flex: none; max-width: 100%; padding: 6px 12px; border: 2px solid var(--ink); border-radius: 6px; background: var(--teal-dark); color: var(--cream); font-size: .75rem; line-height: 1.3; font-weight: 700; text-align: center; overflow-wrap: anywhere; text-wrap: balance; }
+.card-face { flex: 1; width: 100%; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .card-art { width: 185px; height: 170px; flex: none; margin: 5px auto 10px; }
 .card-word { font: 800 clamp(2rem, 7vw, 2.8rem)/1.1 Fraunces, Georgia, serif; letter-spacing: -.035em; overflow-wrap: anywhere; margin: 12px 0; max-width: 100%; text-wrap: balance; }
 .type-card .card-word { font-size: clamp(2.3rem, 8vw, 3.4rem); }

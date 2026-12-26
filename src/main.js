@@ -183,7 +183,7 @@ function game() {
   const art = cardIllustration(card.word);
   return `<main id="main" class="content game-content ${expired ? "time-up" : ""}">
   <div class="game-topline"><button class="icon-button" id="leave-game" aria-label="Salir de la partida">${icon("back")}</button><span>Ronda ${session.round + 1}/3</span><button class="change-card" id="change-card" aria-label="Cambiar tarjeta" ${session.phase === "running" || !session.remainingCards?.length ? "disabled" : ""} title="Cambiar tarjeta">${icon("refresh")}Cambiar</button></div>
-  <section class="playing-card ${art ? "illustrated-card" : "type-card"}" aria-label="Tarjeta de la ronda"><span class="card-category">${escape(card.category)}</span>${art}<h1 class="card-word" tabindex="-1">${escape(card.word)}</h1></section>
+  <section class="playing-card ${art ? "illustrated-card" : "type-card"}" aria-label="Tarjeta de la ronda"><span class="card-category">${escape(card.category)}</span><div class="card-face">${art}<h1 class="card-word" tabindex="-1">${escape(card.word)}</h1></div></section>
   <div class="timer-panel"><span class="timer" id="countdown" role="timer" aria-label="${expired ? "Tiempo terminado" : "Tiempo restante"}" aria-live="off">${expired ? "¡Tiempo!" : formatTime(seconds)}</span><span id="screen-wake-status" role="status" hidden></span></div>
   <div class="game-actions">${session.phase === "ready" ? `<button id="start-timer" class="button button-primary button-wide">Iniciar</button>` : expired ? `<button id="next-round" class="button button-primary button-wide">${session.round === 2 ? "Terminar partida" : "Siguiente ronda"}</button>` : ""}</div>
   <div id="game-announcement" role="status" class="sr-only"></div><p id="game-error" class="error" role="alert"></p></main>`;

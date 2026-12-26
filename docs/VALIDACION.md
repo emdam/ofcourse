@@ -104,3 +104,10 @@ Verificación local: 28 pruebas de lógica/API y 29 E2E de Chrome aprobadas. Los
 Límite: navegador Chrome automatizado con viewport emulado; no se verificó esta ampliación en un teléfono físico ni se promete sincronización entre navegador/PWA/dispositivos. Guardar las tarjetas creadas por IA queda fuera de esta etapa.
 
 La revisión independiente final dio `ship` para esta extensión tras revisar código y seis capturas (categorías vacías, editor, importación, recuperación, escritorio y pantalla pequeña). El detector devolvió una advertencia sobre Fraunces y 59 recomendaciones de tokens/documentación; se preservó la tipografía de la identidad aprobada.
+
+
+## Fondo de categoría en la carta
+
+26 de diciembre de 2026. Se reemplazó la categoría flotante por una etiqueta de verde oscuro, texto crema y borde de tinta. El rótulo participa del flujo y admite varias líneas; consigna e ilustración se centran en un bloque separado, sin superposición con categorías largas. Se conserva la carta de papel, sus marcos y el resto del juego.
+
+Build aprobado y 29 pruebas E2E de Chrome aprobadas con un solo worker. La ejecución anterior de tres workers se interrumpió tras timeouts del entorno; no se contó como validación aprobada. Se capturaron seis estados: Hospital y Luna en 390px, pantalla pequeña 320×568, escritorio 1366×950, categoría larga y texto sin espacios. Las comprobaciones de límites confirmaron que etiqueta y contenido no se superponen ni producen desbordamiento horizontal. El revisor visual independiente dio SHIP para este ajuste. El detector devolvió una advertencia de Fraunces y 60 recomendaciones de tokens, conservando la identidad existente. No se integraron las ilustraciones en producción que se están trabajando por separado.
