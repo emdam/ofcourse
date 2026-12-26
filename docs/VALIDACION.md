@@ -86,3 +86,10 @@ Las nueve categorías incluyen descripción y tres ejemplos reales en catálogo 
 Se añadieron 16 placas SVG originales a la biblioteca existente, con 24 ilustraciones totales. No se agregaron rasters ni servicios de imagen; los dibujos y la ayuda se distribuyen con el contenido offline. Se inspeccionó una lámina completa de las 24 placas y una Empanada dentro de la ronda real.
 
 Verificación: build de producción aprobado, 22 pruebas de lógica/API y 21 de navegador aprobadas. Casos nuevos cubren asociación exacta, ejemplos pertenecientes al catálogo, ayuda con teclado, una expansión a la vez, selección inalterada, ayuda e ilustración nueva offline, centrado entre cabecera y pie y uso en 320×568. También siguen pasando partida completa, recuperación, cambio de tarjeta, modo IA opcional y Screen Wake Lock. La revisión visual dio ship para la ampliación tras examinar móvil, escritorio, pantalla baja, ayudas y todas las placas.
+
+
+## Configuración y bloque de juego
+
+Se aplicó la distribución elegida tras los bocetos: opciones arriba, mazo en el medio y Jugar a 20px del mazo (16px en pantallas bajas), formando un bloque de acción. Categorías y Configurar comparten centro vertical y el contador queda en otra fila; duración y su campo también se alinean. Se redujeron rótulos y acciones secundarias conservando tamaños mínimos legibles y objetivos táctiles. No cambian las 24 ilustraciones, ayudas, juego ni IA.
+
+Verificación: 22 pruebas de lógica/API y 21 E2E aprobadas. El caso de layout comprueba centros de título/acción y tiempo/campo, posición del contador, orden opciones–mazo–Jugar, intervalo del bloque, separación del footer y accesibilidad en 320×568. Se inspeccionaron capturas móvil, escritorio y pantalla angosta. El detector de layout antes y después devolvió cero hallazgos. Se conserva el trabajo concurrente no relacionado fuera del commit de esta iteración. La revisión final dio ship para el cambio de distribución.

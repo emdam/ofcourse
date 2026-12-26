@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-26T00:10:32.515687+00:00",
+  "generatedAt": "2026-12-26T00:31:00.948035+00:00",
   "title": "Design System: OfCourse",
   "extensions": {
     "colorMeta": {
@@ -319,21 +319,40 @@
       "footerWidth": "100%",
       "footerFlexShrink": 0,
       "footerBehavior": "Pie al fondo con contenido corto; flujo normal después del contenido largo, sin superposición. El error offline precede al pie, último elemento.",
-      "formWidth": "min(var(--board-width), 560px, calc(100svh * .58))",
+      "formWidth": "min(100vw, 520px)",
       "formUnit": "calc(var(--form-width) / 1024)",
       "homeFlex": "1 0 auto",
       "homeDirection": "column",
       "homeJustifyContent": "center",
-      "homePadding": "22px calc(var(--u) * 33) 28px",
+      "homePadding": "32px calc(var(--u) * 33) 48px",
       "categorySummaryBorder": "0",
       "categorySummaryPaddingBottom": "0",
-      "categorySummaryMarginBottom": "clamp(20px, 3vh, 28px)",
-      "homeDeckSize": "164px 90px",
-      "homeDeckMargin": "0 auto 22px",
+      "categorySummaryMarginBottom": "0",
+      "homeDeckSize": "156px 82px",
+      "homeDeckMargin": "0 auto",
       "drawerListPadding": "8px",
       "drawerListMargin": "-8px",
       "categoryRowColumns": "minmax(0, 1fr) 44px",
-      "categoryRowGap": "8px"
+      "categoryRowGap": "8px",
+      "homeShortPadding": "16px calc(var(--u) * 33) 24px",
+      "homeOrder": "setup-options → home-play-block (fan → Jugar)",
+      "setupGap": "clamp(32px, 7svh, 64px)",
+      "setupOptionsGap": "clamp(24px, 4svh, 36px)",
+      "homePlayBlockGap": "20px",
+      "homeShortSetupGap": "24px",
+      "homeShortOptionsGap": "20px",
+      "homeShortPlayBlockGap": "16px",
+      "categorySummaryAlignItems": "center",
+      "categorySummaryColumnGap": "20px; 12px up to 360px",
+      "categorySummaryRowGap": "8px",
+      "categorySummaryRows": "Title + Configure in first row; count in second row",
+      "homeShortDeckHeight": "58px",
+      "homeShortDeckScale": ".75",
+      "homeButtonMinHeight": "max(72px, calc(var(--u) * 200))",
+      "homeButtonFontSize": "calc(var(--u) * 124)",
+      "categoryLabelFontSize": "max(20px, calc(var(--u) * 64))",
+      "configureFontSize": "max(1rem, calc(var(--u) * 42))",
+      "durationLabelFontSize": "max(19px, calc(var(--u) * 56))"
     },
     "illustrations": {
       "count": 24,
@@ -409,9 +428,9 @@
     {
       "name": "Home card fan",
       "kind": "custom",
-      "description": "Pequeño abanico decorativo sobre el formulario; se reduce hasta 720px de alto y se oculta hasta 560px.",
+      "description": "Abanico decorativo inmediatamente sobre Jugar, después de la configuración; separación de 20px o 16px hasta 720px de alto. Se oculta hasta 560px.",
       "html": "<div class=\"ds-home-deck\" aria-hidden=\"true\"><span class=\"ds-mini-card\"><svg viewBox=\"0 0 80 80\"><path d=\"M25 25h30v23q0 20-15 20T25 48Z\" fill=\"#f8c51e\" stroke=\"#320a2a\" stroke-width=\"2\"/><path d=\"m44 29 9-23\" stroke=\"#320a2a\" stroke-width=\"3\"/></svg></span><span class=\"ds-mini-card\"><svg viewBox=\"0 0 80 80\"><circle cx=\"40\" cy=\"40\" r=\"25\" fill=\"#f8c51e\" stroke=\"#320a2a\" stroke-width=\"2\"/><path d=\"M20 25q20 10 40 30M16 47l48-13\" fill=\"none\" stroke=\"#320a2a\" stroke-width=\"2\"/></svg></span><span class=\"ds-mini-card\"><svg viewBox=\"0 0 80 80\"><path d=\"M49 14a27 27 0 1 0 11 45A29 29 0 0 1 49 14Z\" fill=\"#f8c51e\" stroke=\"#320a2a\" stroke-width=\"2\"/></svg></span></div>",
-      "css": ".ds-home-deck{position:relative;width:164px;height:90px;margin:0 auto 22px;pointer-events:none}.ds-mini-card{position:absolute;left:calc(50% - 29px);bottom:0;box-sizing:border-box;width:58px;height:78px;border:2px solid #320a2a;border-radius:8px;background:#fff9ed;display:flex;align-items:center;justify-content:center}.ds-mini-card:before{content:\"\";position:absolute;inset:4px;border:1px solid #088683;border-radius:3px}.ds-mini-card:first-child{transform:translateX(-37px) rotate(-19deg);background:#f8c51e}.ds-mini-card:nth-child(2){transform:translateX(37px) rotate(17deg);background:#f0b0a7}.ds-mini-card:last-child{transform:translateY(-7px) rotate(-3deg)}.ds-mini-card svg{width:88%;height:76%}@media(max-height:720px){.ds-home-deck{height:64px;margin-bottom:14px;transform:scale(.8);transform-origin:center bottom}}@media(max-height:560px){.ds-home-deck{display:none}}"
+      "css": ".ds-home-deck{position:relative;width:156px;height:82px;margin:0 auto;pointer-events:none}.ds-mini-card{position:absolute;left:calc(50% - 29px);bottom:0;box-sizing:border-box;width:58px;height:78px;border:2px solid #320a2a;border-radius:8px;background:#fff9ed;display:flex;align-items:center;justify-content:center}.ds-mini-card:before{content:\"\";position:absolute;inset:4px;border:1px solid #088683;border-radius:3px}.ds-mini-card:first-child{transform:translateX(-37px) rotate(-19deg);background:#f8c51e}.ds-mini-card:nth-child(2){transform:translateX(37px) rotate(17deg);background:#f0b0a7}.ds-mini-card:last-child{transform:translateY(-7px) rotate(-3deg)}.ds-mini-card svg{width:88%;height:76%}@media(max-height:720px){.ds-home-deck{height:58px;margin:0 auto;transform:scale(.75);transform-origin:center bottom}}@media(max-height:560px){.ds-home-deck{display:none}}"
     }
   ],
   "narrative": {

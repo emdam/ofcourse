@@ -441,16 +441,28 @@ test("la ayuda y las ilustraciones nuevas siguen disponibles sin conexión", asy
   await page.screenshot({ path: ".impeccable/review/new-illustration-mobile.png", fullPage: true, animations: "disabled" });
 });
 
-test("la preparación se centra entre cabecera y pie y sigue accesible en pantalla baja", async ({ page }) => {
+test("la configuración se alinea y cartas con Jugar forman un bloque accesible", async ({ page }) => {
   await page.goto("./");
   await page.evaluate(() => document.fonts.ready);
   const bounds = await page.evaluate(() => {
-    const header = document.querySelector(".site-header").getBoundingClientRect();
-    const footer = document.querySelector(".site-footer").getBoundingClientRect();
-    const stack = document.querySelector(".home-stack").getBoundingClientRect();
-    return { above: stack.top - header.bottom, below: footer.top - stack.bottom };
+    const box = (selector) => {
+      const rect = document.querySelector(selector).getBoundingClientRect();
+      return { top: rect.top, bottom: rect.bottom, center: rect.top + rect.height / 2 };
+    };
+    return {
+      title: box(".category-summary h2"), configure: box("#configure-categories"),
+      count: box("#category-count"), options: box(".setup-options"),
+      deck: box(".home-deck"), play: box(".home-play-block button[type=submit]"),
+      label: box(".duration-row label"), duration: box(".duration-control"), footer: box(".site-footer"),
+    };
   });
-  expect(Math.abs(bounds.above - bounds.below)).toBeLessThan(20);
+  expect(Math.abs(bounds.title.center - bounds.configure.center)).toBeLessThan(2);
+  expect(bounds.count.top).toBeGreaterThan(bounds.title.bottom);
+  expect(Math.abs(bounds.label.center - bounds.duration.center)).toBeLessThan(2);
+  expect(bounds.deck.top).toBeGreaterThan(bounds.options.bottom);
+  expect(bounds.play.top - bounds.deck.bottom).toBeGreaterThanOrEqual(12);
+  expect(bounds.play.top - bounds.deck.bottom).toBeLessThanOrEqual(24);
+  expect(bounds.play.bottom).toBeLessThan(bounds.footer.top);
   await page.setViewportSize({ width: 320, height: 568 });
   await page.screenshot({ path: ".impeccable/review/home-small.png", fullPage: true });
   await expect(page.getByRole("button", { name: "Jugar", exact: true })).toBeInViewport();

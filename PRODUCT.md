@@ -114,3 +114,8 @@ Cada categoría ofrece un botón de información independiente de su checkbox. D
 El inicio centra su grupo de preparación entre la cabecera y el pie, con un pequeño abanico decorativo de tres cartas. Se elimina la línea divisoria entre categorías y duración. En pantallas bajas el adorno se reduce u oculta para preservar los controles. El pie sigue al borde inferior sin tapar páginas largas.
 
 El mazo dispone de 24 ilustraciones propias: se agregan Empanada, Alfajor, Obelisco, Pizza, Café, Chocolate, Montaña, Perro, Gato, Flor, Televisión, Radio, Valija, Bicicleta, Guitarra y Tijera a las ocho anteriores. Se mantiene la asociación exacta de palabra y la alternativa tipográfica para consignas sin dibujo.
+
+
+## Distribución final del inicio
+
+Configuración primero: Categorías y Configurar se alinean en una misma fila y el contador queda debajo; duración conserva su campo asociado. Luego aparecen las cartas y Jugar juntos, con una separación breve entre ambos y más aire respecto de las opciones. Se conserva el footer abajo y se comprime el espacio decorativo en pantallas bajas. El ancho del formulario deja de depender de la altura de pantalla y se limita a 520px para mantener lectura y controles cómodos.

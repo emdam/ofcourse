@@ -149,15 +149,16 @@ function offlineLabel() {
 }
 function home() {
   const selected = selectedCategories();
-  return `<main id="main" class="content home-content"><h1 class="sr-only" tabindex="-1">Preparar partida</h1><div class="home-stack"><div class="home-deck" aria-hidden="true">${["Mate", "Pelota", "Luna"].map((word) => `<span class="mini-card">${cardIllustration(word)}</span>`).join("")}</div>
+  return `<main id="main" class="content home-content"><h1 class="sr-only" tabindex="-1">Preparar partida</h1><div class="home-stack">
   ${session ? '<a class="resume-link" href="#game">Retomar partida en curso' + icon("arrow") + '</a>' : ""}
-  <form id="setup-form" class="setup">
+  <form id="setup-form" class="setup"><div class="setup-options">
   ${configuration.ai?.enabled ? `<div class="mode-switch" aria-label="Origen de las tarjetas"><button type="button" data-mode="classic" aria-pressed="${mode === "classic"}">Mazo incluido</button><button type="button" data-mode="ai" aria-pressed="${mode === "ai"}">Crear con IA</button></div>` : ""}
-  ${mode === "classic" ? `<section class="category-summary" aria-label="Categorías"><div><h2><span>Categorías</span></h2><p id="category-count">${selected.length} de ${catalog.categories.length} elegidas</p></div><button type="button" class="configure-button" id="configure-categories" aria-haspopup="dialog">Configurar${icon("arrow")}</button></section>` : `<div class="ai-form"><label for="ai-category">Inventá tu categoría</label><input id="ai-category" type="text" name="theme" maxlength="100" minlength="2" placeholder="Por ejemplo: verano argentino" required><label for="ai-token">Clave de acceso <small>(si tu servidor la pide)</small></label><input id="ai-token" type="password" name="token" autocomplete="off" placeholder="No se guarda en el dispositivo"><p class="fine-print">Necesita conexión con tu servicio de IA.</p></div>`}
+  ${mode === "classic" ? `<section class="category-summary" aria-label="Categorías"><h2><span>Categorías</span></h2><button type="button" class="configure-button" id="configure-categories" aria-haspopup="dialog" aria-describedby="category-count">Configurar${icon("arrow")}</button><p id="category-count">${selected.length} de ${catalog.categories.length} elegidas</p></section>` : `<div class="ai-form"><label for="ai-category">Inventá tu categoría</label><input id="ai-category" type="text" name="theme" maxlength="100" minlength="2" placeholder="Por ejemplo: verano argentino" required><label for="ai-token">Clave de acceso <small>(si tu servidor la pide)</small></label><input id="ai-token" type="password" name="token" autocomplete="off" placeholder="No se guarda en el dispositivo"><p class="fine-print">Necesita conexión con tu servicio de IA.</p></div>`}
   <div class="duration-row"><label for="duration"><span>Tiempo por ronda</span></label><div class="duration-control"><input id="duration" name="duration" type="number" min="10" max="600" step="1" value="${durationValue()}" required inputmode="numeric"><span>seg.</span></div></div>
+  </div><div class="home-play-block"><div class="home-deck" aria-hidden="true">${["Mate", "Pelota", "Luna"].map((word) => `<span class="mini-card">${cardIllustration(word)}</span>`).join("")}</div>
   <p class="error" id="setup-error" role="alert"></p>
   <button class="button button-primary button-wide" type="submit" ${aiBusy ? "disabled" : ""}>${icon("star")}<span>${aiBusy ? "Generando…" : "Jugar"}</span>${icon("star")}</button>
-  </form></div></main>`;
+  </div></form></div></main>`;
 }
 function game() {
   if (!session) return home();
